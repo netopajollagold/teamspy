@@ -1,0 +1,7124 @@
+{
+  "season": 2027,
+  "as_of": "2026-12-14",
+  "competitions": [
+    {
+      "name": "Brasileirão Série A",
+      "group": "Nacionais",
+      "source": "https://ge.globo.com/sp/campinas-e-regiao/futebol/noticia/2026/12/03/brasileirao-tera-160-clubes-nas-series-a-b-c-e-d-em-2027-veja-times-e-calendario.ghtml",
+      "note": "Relação publicada pelo ge em 03/12/2026; sujeita a confirmação e alterações.",
+      "count": 20
+    },
+    {
+      "name": "Brasileirão Série B",
+      "group": "Nacionais",
+      "source": "https://ge.globo.com/sp/campinas-e-regiao/futebol/noticia/2026/12/03/brasileirao-tera-160-clubes-nas-series-a-b-c-e-d-em-2027-veja-times-e-calendario.ghtml",
+      "note": "Relação publicada pelo ge em 03/12/2026; sujeita a confirmação e alterações.",
+      "count": 20
+    },
+    {
+      "name": "Brasileirão Série C",
+      "group": "Nacionais",
+      "source": "https://ge.globo.com/sp/campinas-e-regiao/futebol/noticia/2026/12/03/brasileirao-tera-160-clubes-nas-series-a-b-c-e-d-em-2027-veja-times-e-calendario.ghtml",
+      "note": "Relação publicada pelo ge em 03/12/2026; sujeita a confirmação e alterações.",
+      "count": 24
+    },
+    {
+      "name": "Brasileirão Série D",
+      "group": "Nacionais",
+      "source": "https://ge.globo.com/sp/campinas-e-regiao/futebol/noticia/2026/12/03/brasileirao-tera-160-clubes-nas-series-a-b-c-e-d-em-2027-veja-times-e-calendario.ghtml",
+      "note": "Relação publicada pelo ge em 03/12/2026; sujeita a confirmação e alterações.",
+      "count": 96
+    },
+    {
+      "name": "Copa do Brasil",
+      "group": "Nacionais",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/copa-brasil/copa-do-brasil-2027-tera-128-clubes-confira-os-participantes",
+      "note": "Classificados divulgados pela CBF em 07/12/2026; sujeitos à confirmação de participação.",
+      "count": 128
+    },
+    {
+      "name": "Campeonato Acreano",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-acreano",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 8
+    },
+    {
+      "name": "Campeonato Alagoano",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-alagoano",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 8
+    },
+    {
+      "name": "Campeonato Amapaense",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-amapaense",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 8
+    },
+    {
+      "name": "Campeonato Amazonense",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-amazonense",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 8
+    },
+    {
+      "name": "Campeonato Baiano",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-baiano",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 10
+    },
+    {
+      "name": "Campeonato Cearense",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-cearense",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 10
+    },
+    {
+      "name": "Campeonato Brasiliense",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-brasiliense",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 10
+    },
+    {
+      "name": "Campeonato Capixaba",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-capixaba",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 10
+    },
+    {
+      "name": "Campeonato Goiano",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-goiano",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 12
+    },
+    {
+      "name": "Campeonato Maranhense",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-maranhense",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 8
+    },
+    {
+      "name": "Campeonato Mato-Grossense",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-mato-grossense",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 10
+    },
+    {
+      "name": "Campeonato Sul-Mato-Grossense",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-sul-mato-grossense",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 10
+    },
+    {
+      "name": "Campeonato Mineiro",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-mineiro",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 12
+    },
+    {
+      "name": "Campeonato Paraense",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-paraense",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 12
+    },
+    {
+      "name": "Campeonato Paraibano",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-paraibano",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 10
+    },
+    {
+      "name": "Campeonato Paranaense",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-paranaense",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 12
+    },
+    {
+      "name": "Campeonato Pernambucano",
+      "group": "Estaduais",
+      "source": "https://ge.globo.com/pe/caruaru-regiao/futebol/campeonato-pernambucano/noticia/2026/12/12/fpf-divulga-tabela-do-campeonato-pernambucano-2027-confira.ghtml",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 31
+    },
+    {
+      "name": "Campeonato Piauiense",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-piauiense",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 8
+    },
+    {
+      "name": "Campeonato Carioca",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-carioca",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 12
+    },
+    {
+      "name": "Campeonato Potiguar",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-potiguar",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 8
+    },
+    {
+      "name": "Campeonato Gaúcho",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-gaucho",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 12
+    },
+    {
+      "name": "Campeonato Rondoniense",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-rondoniense",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 8
+    },
+    {
+      "name": "Campeonato Roraimense",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-roraimense",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 7
+    },
+    {
+      "name": "Campeonato Catarinense",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-catarinense",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 10
+    },
+    {
+      "name": "Campeonato Paulista",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-paulista",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 16
+    },
+    {
+      "name": "Campeonato Sergipano",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-sergipano",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 10
+    },
+    {
+      "name": "Campeonato Tocantinense",
+      "group": "Estaduais",
+      "source": "https://aijoga.com.br/campeonato/campeonato-tocantinense",
+      "note": "Referência: tabelas/rodadas publicadas para 2027 (PE inclui os dois turnos). Sujeita a correção e confirmação federativa.",
+      "count": 8
+    },
+    {
+      "name": "Libertadores",
+      "group": "Internacionais",
+      "source": "https://ge.globo.com/mg/futebol/libertadores/noticia/2026/12/02/libertadores-2027-veja-todos-os-classificados-e-vagas-ainda-em-aberto.ghtml",
+      "note": "Clubes brasileiros classificados inicialmente em 02/12/2026; pode haver alterações.",
+      "count": 8
+    },
+    {
+      "name": "Copa Sul-Americana",
+      "group": "Internacionais",
+      "source": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/copa-sul-americana/noticia/2026/12/02/copa-sul-americana-veja-os-times-classificados-para-a-edicao-de-2027.ghtml",
+      "note": "Clubes brasileiros classificados inicialmente em 02/12/2026; pode haver alterações.",
+      "count": 6
+    },
+    {
+      "name": "Supercopa Rei",
+      "group": "Nacionais e regionais",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/campeonato-brasileiro/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa do Nordeste",
+      "group": "Nacionais e regionais",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/campeonato-brasileiro/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa Verde",
+      "group": "Nacionais e regionais",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/campeonato-brasileiro/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa Norte",
+      "group": "Nacionais e regionais",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/campeonato-brasileiro/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa Centro-Oeste",
+      "group": "Nacionais e regionais",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/campeonato-brasileiro/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa Sul-Sudeste",
+      "group": "Nacionais e regionais",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/campeonato-brasileiro/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Recopa Sul-Americana",
+      "group": "Internacionais",
+      "source": "",
+      "note": "Busca direta pelo torneio; não há lista de participantes validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa Intercontinental da FIFA",
+      "group": "Internacionais",
+      "source": "",
+      "note": "Busca direta pelo torneio; não há lista de participantes validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Mundial de Clubes da FIFA",
+      "group": "Internacionais",
+      "source": "",
+      "note": "Busca direta pelo torneio; não há lista de participantes validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Taça Guanabara",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Taça Rio",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa Rio",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa Paulista",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa Santa Catarina",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa Paraná",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa Alagoas",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa FGF",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa Espírito Santo",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa Federação Gaúcha",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa FMF",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Copa Fares Lopes",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Campeonato Carioca Série A2",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Campeonato Paulista Série A2",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Campeonato Paulista Série A3",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Campeonato Paulista Série A4",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Campeonato Mineiro Módulo II",
+      "group": "Outras copas e divisões estaduais",
+      "source": "",
+      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
+      "count": 0
+    },
+    {
+      "name": "Clubes da UF · AC",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 10
+    },
+    {
+      "name": "Clubes da UF · AL",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 9
+    },
+    {
+      "name": "Clubes da UF · AP",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 8
+    },
+    {
+      "name": "Clubes da UF · AM",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 9
+    },
+    {
+      "name": "Clubes da UF · BA",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 13
+    },
+    {
+      "name": "Clubes da UF · CE",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 15
+    },
+    {
+      "name": "Clubes da UF · DF",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 10
+    },
+    {
+      "name": "Clubes da UF · ES",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 12
+    },
+    {
+      "name": "Clubes da UF · GO",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 17
+    },
+    {
+      "name": "Clubes da UF · MA",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 11
+    },
+    {
+      "name": "Clubes da UF · MT",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 12
+    },
+    {
+      "name": "Clubes da UF · MS",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 11
+    },
+    {
+      "name": "Clubes da UF · MG",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 17
+    },
+    {
+      "name": "Clubes da UF · PA",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 13
+    },
+    {
+      "name": "Clubes da UF · PB",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 11
+    },
+    {
+      "name": "Clubes da UF · PR",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 12
+    },
+    {
+      "name": "Clubes da UF · PE",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 31
+    },
+    {
+      "name": "Clubes da UF · PI",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 10
+    },
+    {
+      "name": "Clubes da UF · RJ",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 18
+    },
+    {
+      "name": "Clubes da UF · RN",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 9
+    },
+    {
+      "name": "Clubes da UF · RS",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 16
+    },
+    {
+      "name": "Clubes da UF · RO",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 9
+    },
+    {
+      "name": "Clubes da UF · RR",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 7
+    },
+    {
+      "name": "Clubes da UF · SC",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 15
+    },
+    {
+      "name": "Clubes da UF · SP",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 30
+    },
+    {
+      "name": "Clubes da UF · SE",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 11
+    },
+    {
+      "name": "Clubes da UF · TO",
+      "group": "Clubes por estado",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
+      "count": 9
+    }
+  ],
+  "teams": [
+    {
+      "key": "AC:humaita",
+      "uf": "AC",
+      "short": "Humaitá",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Acreano",
+        "Clubes da UF · AC"
+      ],
+      "name": "Humaitá",
+      "aliases": [
+        "Humaitá"
+      ],
+      "query": "(\"Humaitá\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AC:independencia",
+      "uf": "AC",
+      "short": "Independência",
+      "competitions": [
+        "Campeonato Acreano",
+        "Clubes da UF · AC"
+      ],
+      "name": "Independência",
+      "aliases": [
+        "Independência"
+      ],
+      "query": "(\"Independência\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AC:rio branco",
+      "uf": "AC",
+      "short": "Rio Branco",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Acreano",
+        "Clubes da UF · AC"
+      ],
+      "name": "Rio Branco (AC)",
+      "aliases": [
+        "Rio Branco-AC",
+        "Rio Branco do Acre"
+      ],
+      "query": "(\"Rio Branco-AC\" OR \"Rio Branco do Acre\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AC:galvez",
+      "uf": "AC",
+      "short": "Galvez",
+      "competitions": [
+        "Copa do Brasil",
+        "Campeonato Acreano",
+        "Clubes da UF · AC"
+      ],
+      "name": "Galvez",
+      "aliases": [
+        "Galvez"
+      ],
+      "query": "(\"Galvez\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AC:sao francisco",
+      "uf": "AC",
+      "short": "São Francisco",
+      "competitions": [
+        "Clubes da UF · AC"
+      ],
+      "name": "São Francisco",
+      "aliases": [
+        "São Francisco"
+      ],
+      "query": "(\"São Francisco\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AC:vasco",
+      "uf": "AC",
+      "short": "Vasco",
+      "competitions": [
+        "Clubes da UF · AC"
+      ],
+      "name": "Vasco-AC",
+      "aliases": [
+        "Vasco",
+        "Vasco-AC"
+      ],
+      "query": "(\"Vasco\" OR \"Vasco-AC\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AL:crb",
+      "uf": "AL",
+      "short": "CRB",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Alagoano",
+        "Clubes da UF · AL"
+      ],
+      "name": "CRB",
+      "aliases": [
+        "CRB"
+      ],
+      "query": "(\"CRB\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AL:csa",
+      "uf": "AL",
+      "short": "CSA",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Alagoano",
+        "Clubes da UF · AL"
+      ],
+      "name": "CSA",
+      "aliases": [
+        "CSA"
+      ],
+      "query": "(\"CSA\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AL:asa",
+      "uf": "AL",
+      "short": "ASA",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Alagoano",
+        "Clubes da UF · AL"
+      ],
+      "name": "ASA",
+      "aliases": [
+        "ASA"
+      ],
+      "query": "(\"ASA\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AL:cse",
+      "uf": "AL",
+      "short": "CSE",
+      "competitions": [
+        "Copa do Brasil",
+        "Clubes da UF · AL"
+      ],
+      "name": "CSE",
+      "aliases": [
+        "CSE"
+      ],
+      "query": "(\"CSE\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AL:penedense",
+      "uf": "AL",
+      "short": "Penedense",
+      "competitions": [
+        "Campeonato Alagoano",
+        "Clubes da UF · AL"
+      ],
+      "name": "Penedense",
+      "aliases": [
+        "Penedense"
+      ],
+      "query": "(\"Penedense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AL:cruzeiro",
+      "uf": "AL",
+      "short": "Cruzeiro",
+      "competitions": [
+        "Campeonato Alagoano",
+        "Clubes da UF · AL"
+      ],
+      "name": "Cruzeiro-AL",
+      "aliases": [
+        "Cruzeiro-AL",
+        "Cruzeiro AL"
+      ],
+      "query": "(\"Cruzeiro-AL\" OR \"Cruzeiro AL\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AL:murici",
+      "uf": "AL",
+      "short": "Murici",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Alagoano",
+        "Clubes da UF · AL"
+      ],
+      "name": "Murici",
+      "aliases": [
+        "Murici"
+      ],
+      "query": "(\"Murici\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AM:amazonas",
+      "uf": "AM",
+      "short": "Amazonas",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Amazonense",
+        "Clubes da UF · AM"
+      ],
+      "name": "Amazonas",
+      "aliases": [
+        "Amazonas"
+      ],
+      "query": "(\"Amazonas\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AM:manaus",
+      "uf": "AM",
+      "short": "Manaus",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Amazonense",
+        "Clubes da UF · AM"
+      ],
+      "name": "Manaus",
+      "aliases": [
+        "Manaus"
+      ],
+      "query": "(\"Manaus\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AM:manauara",
+      "uf": "AM",
+      "short": "Manauara",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Amazonense",
+        "Clubes da UF · AM"
+      ],
+      "name": "Manauara",
+      "aliases": [
+        "Manauara"
+      ],
+      "query": "(\"Manauara\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AM:nacional",
+      "uf": "AM",
+      "short": "Nacional",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Amazonense",
+        "Clubes da UF · AM"
+      ],
+      "name": "Nacional-AM",
+      "aliases": [
+        "Nacional-AM",
+        "Nacional de Manaus"
+      ],
+      "query": "(\"Nacional-AM\" OR \"Nacional de Manaus\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AM:princesa do solimoes",
+      "uf": "AM",
+      "short": "Princesa do Solimões",
+      "competitions": [
+        "Campeonato Amazonense",
+        "Clubes da UF · AM"
+      ],
+      "name": "Princesa do Solimões",
+      "aliases": [
+        "Princesa do Solimões"
+      ],
+      "query": "(\"Princesa do Solimões\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AM:sao raimundo",
+      "uf": "AM",
+      "short": "São Raimundo",
+      "competitions": [
+        "Clubes da UF · AM"
+      ],
+      "name": "São Raimundo (AM)",
+      "aliases": [
+        "São Raimundo-AM",
+        "São Raimundo AM",
+        "São Raimundo (AM)"
+      ],
+      "query": "(\"São Raimundo-AM\" OR \"São Raimundo AM\" OR \"São Raimundo (AM)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AP:trem",
+      "uf": "AP",
+      "short": "Trem",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Amapaense",
+        "Clubes da UF · AP"
+      ],
+      "name": "Trem",
+      "aliases": [
+        "Trem"
+      ],
+      "query": "(\"Trem\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AP:oratorio",
+      "uf": "AP",
+      "short": "Oratório",
+      "competitions": [
+        "Copa do Brasil",
+        "Campeonato Amapaense",
+        "Clubes da UF · AP"
+      ],
+      "name": "Oratório",
+      "aliases": [
+        "Oratório"
+      ],
+      "query": "(\"Oratório\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AP:independente",
+      "uf": "AP",
+      "short": "Independente",
+      "competitions": [
+        "Campeonato Amapaense",
+        "Clubes da UF · AP"
+      ],
+      "name": "Independente",
+      "aliases": [
+        "Independente"
+      ],
+      "query": "(\"Independente\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "BA:bahia",
+      "uf": "BA",
+      "short": "Bahia",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Baiano",
+        "Libertadores",
+        "Clubes da UF · BA"
+      ],
+      "name": "Bahia",
+      "aliases": [
+        "Bahia"
+      ],
+      "query": "(\"Bahia\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Bahia.png"
+    },
+    {
+      "key": "BA:vitoria",
+      "uf": "BA",
+      "short": "Vitória",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Baiano",
+        "Clubes da UF · BA"
+      ],
+      "name": "Vitória",
+      "aliases": [
+        "Vitória",
+        "EC Vitória",
+        "Vitória da Bahia"
+      ],
+      "query": "(\"Vitória\" OR \"EC Vitória\" OR \"Vitória da Bahia\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Vit%C3%B3ria.png"
+    },
+    {
+      "key": "BA:jacuipense",
+      "uf": "BA",
+      "short": "Jacuipense",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Baiano",
+        "Clubes da UF · BA"
+      ],
+      "name": "Jacuipense",
+      "aliases": [
+        "Jacuipense"
+      ],
+      "query": "(\"Jacuipense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "BA:juazeirense",
+      "uf": "BA",
+      "short": "Juazeirense",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Baiano",
+        "Clubes da UF · BA"
+      ],
+      "name": "Juazeirense",
+      "aliases": [
+        "Juazeirense"
+      ],
+      "query": "(\"Juazeirense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "BA:atletico",
+      "uf": "BA",
+      "short": "Atlético",
+      "competitions": [
+        "Clubes da UF · BA"
+      ],
+      "name": "Atlético-BA",
+      "aliases": [
+        "Atlético-BA",
+        "Atlético BA"
+      ],
+      "query": "(\"Atlético-BA\" OR \"Atlético BA\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "BA:porto",
+      "uf": "BA",
+      "short": "Porto",
+      "competitions": [
+        "Copa do Brasil",
+        "Campeonato Baiano",
+        "Clubes da UF · BA"
+      ],
+      "name": "Porto (BA)",
+      "aliases": [
+        "Porto-BA",
+        "Porto BA",
+        "Porto (BA)"
+      ],
+      "query": "(\"Porto-BA\" OR \"Porto BA\" OR \"Porto (BA)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "BA:barcelona",
+      "uf": "BA",
+      "short": "Barcelona",
+      "competitions": [
+        "Campeonato Baiano",
+        "Clubes da UF · BA"
+      ],
+      "name": "Barcelona (BA)",
+      "aliases": [
+        "Barcelona-BA",
+        "Barcelona BA",
+        "Barcelona (BA)"
+      ],
+      "query": "(\"Barcelona-BA\" OR \"Barcelona BA\" OR \"Barcelona (BA)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "BA:jequie",
+      "uf": "BA",
+      "short": "Jequié",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Baiano",
+        "Clubes da UF · BA"
+      ],
+      "name": "Jequié",
+      "aliases": [
+        "Jequié"
+      ],
+      "query": "(\"Jequié\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "BA:bahia de feira",
+      "uf": "BA",
+      "short": "Bahia de Feira",
+      "competitions": [
+        "Clubes da UF · BA"
+      ],
+      "name": "Bahia de Feira",
+      "aliases": [
+        "Bahia de Feira"
+      ],
+      "query": "(\"Bahia de Feira\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "BA:itabuna",
+      "uf": "BA",
+      "short": "Itabuna",
+      "competitions": [
+        "Clubes da UF · BA"
+      ],
+      "name": "Itabuna",
+      "aliases": [
+        "Itabuna"
+      ],
+      "query": "(\"Itabuna\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:fortaleza",
+      "uf": "CE",
+      "short": "Fortaleza",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Cearense",
+        "Clubes da UF · CE"
+      ],
+      "name": "Fortaleza",
+      "aliases": [
+        "Fortaleza"
+      ],
+      "query": "(\"Fortaleza\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:ceara",
+      "uf": "CE",
+      "short": "Ceará",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Cearense",
+        "Clubes da UF · CE"
+      ],
+      "name": "Ceará",
+      "aliases": [
+        "Ceará"
+      ],
+      "query": "(\"Ceará\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:floresta",
+      "uf": "CE",
+      "short": "Floresta",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Cearense",
+        "Clubes da UF · CE"
+      ],
+      "name": "Floresta",
+      "aliases": [
+        "Floresta"
+      ],
+      "query": "(\"Floresta\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:ferroviario",
+      "uf": "CE",
+      "short": "Ferroviário",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Cearense",
+        "Clubes da UF · CE"
+      ],
+      "name": "Ferroviário",
+      "aliases": [
+        "Ferroviário"
+      ],
+      "query": "(\"Ferroviário\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:maracana",
+      "uf": "CE",
+      "short": "Maracanã",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Cearense",
+        "Clubes da UF · CE"
+      ],
+      "name": "Maracanã",
+      "aliases": [
+        "Maracanã"
+      ],
+      "query": "(\"Maracanã\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:iguatu",
+      "uf": "CE",
+      "short": "Iguatu",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Cearense",
+        "Clubes da UF · CE"
+      ],
+      "name": "Iguatu",
+      "aliases": [
+        "Iguatu"
+      ],
+      "query": "(\"Iguatu\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:atletico",
+      "uf": "CE",
+      "short": "Atlético",
+      "competitions": [
+        "Clubes da UF · CE"
+      ],
+      "name": "Atlético-CE",
+      "aliases": [
+        "Atlético-CE",
+        "Atlético CE"
+      ],
+      "query": "(\"Atlético-CE\" OR \"Atlético CE\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:tirol",
+      "uf": "CE",
+      "short": "Tirol",
+      "competitions": [
+        "Clubes da UF · CE"
+      ],
+      "name": "Tirol",
+      "aliases": [
+        "Tirol"
+      ],
+      "query": "(\"Tirol\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:horizonte",
+      "uf": "CE",
+      "short": "Horizonte",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Cearense",
+        "Clubes da UF · CE"
+      ],
+      "name": "Horizonte",
+      "aliases": [
+        "Horizonte"
+      ],
+      "query": "(\"Horizonte\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:pacajus",
+      "uf": "CE",
+      "short": "Pacajus",
+      "competitions": [
+        "Clubes da UF · CE"
+      ],
+      "name": "Pacajus",
+      "aliases": [
+        "Pacajus"
+      ],
+      "query": "(\"Pacajus\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:caucaia",
+      "uf": "CE",
+      "short": "Caucaia",
+      "competitions": [
+        "Clubes da UF · CE"
+      ],
+      "name": "Caucaia",
+      "aliases": [
+        "Caucaia"
+      ],
+      "query": "(\"Caucaia\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:icasa",
+      "uf": "CE",
+      "short": "Icasa",
+      "competitions": [
+        "Copa do Brasil",
+        "Campeonato Cearense",
+        "Clubes da UF · CE"
+      ],
+      "name": "Icasa",
+      "aliases": [
+        "Icasa"
+      ],
+      "query": "(\"Icasa\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:crato",
+      "uf": "CE",
+      "short": "Crato",
+      "competitions": [
+        "Clubes da UF · CE"
+      ],
+      "name": "Crato",
+      "aliases": [
+        "Crato"
+      ],
+      "query": "(\"Crato\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "DF:ceilandia",
+      "uf": "DF",
+      "short": "Ceilândia",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Brasiliense",
+        "Clubes da UF · DF"
+      ],
+      "name": "Ceilândia",
+      "aliases": [
+        "Ceilândia"
+      ],
+      "query": "(\"Ceilândia\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "DF:capital",
+      "uf": "DF",
+      "short": "Capital",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Brasiliense",
+        "Clubes da UF · DF"
+      ],
+      "name": "Capital-DF",
+      "aliases": [
+        "Capital-DF",
+        "Capital Brasília"
+      ],
+      "query": "(\"Capital-DF\" OR \"Capital Brasília\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "DF:brasiliense",
+      "uf": "DF",
+      "short": "Brasiliense",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Brasiliense",
+        "Clubes da UF · DF"
+      ],
+      "name": "Brasiliense",
+      "aliases": [
+        "Brasiliense"
+      ],
+      "query": "(\"Brasiliense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "DF:gama",
+      "uf": "DF",
+      "short": "Gama",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Brasiliense",
+        "Clubes da UF · DF"
+      ],
+      "name": "Gama",
+      "aliases": [
+        "Gama"
+      ],
+      "query": "(\"Gama\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "DF:real brasilia",
+      "uf": "DF",
+      "short": "Real Brasília",
+      "competitions": [
+        "Campeonato Brasiliense",
+        "Clubes da UF · DF"
+      ],
+      "name": "Real Brasília",
+      "aliases": [
+        "Real Brasília"
+      ],
+      "query": "(\"Real Brasília\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "ES:real noroeste",
+      "uf": "ES",
+      "short": "Real Noroeste",
+      "competitions": [
+        "Campeonato Capixaba",
+        "Clubes da UF · ES"
+      ],
+      "name": "Real Noroeste",
+      "aliases": [
+        "Real Noroeste"
+      ],
+      "query": "(\"Real Noroeste\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "ES:rio branco",
+      "uf": "ES",
+      "short": "Rio Branco",
+      "competitions": [
+        "Campeonato Capixaba",
+        "Clubes da UF · ES"
+      ],
+      "name": "Rio Branco (ES)",
+      "aliases": [
+        "Rio Branco-ES",
+        "Rio Branco Atlético Clube"
+      ],
+      "query": "(\"Rio Branco-ES\" OR \"Rio Branco Atlético Clube\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "ES:vitoria",
+      "uf": "ES",
+      "short": "Vitória",
+      "competitions": [
+        "Copa do Brasil",
+        "Campeonato Capixaba",
+        "Clubes da UF · ES"
+      ],
+      "name": "Vitória-ES",
+      "aliases": [
+        "Vitória-ES",
+        "Vitória ES"
+      ],
+      "query": "(\"Vitória-ES\" OR \"Vitória ES\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "ES:porto vitoria",
+      "uf": "ES",
+      "short": "Porto Vitória",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Capixaba",
+        "Clubes da UF · ES"
+      ],
+      "name": "Porto Vitória",
+      "aliases": [
+        "Porto Vitória"
+      ],
+      "query": "(\"Porto Vitória\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "ES:rio branco vn",
+      "uf": "ES",
+      "short": "Rio Branco VN",
+      "competitions": [
+        "Brasileirão Série D",
+        "Clubes da UF · ES"
+      ],
+      "name": "Rio Branco de Venda Nova",
+      "aliases": [
+        "Rio Branco VN",
+        "Rio Branco de Venda Nova",
+        "Rio Branco de Venda Nova do Imigrante"
+      ],
+      "query": "(\"Rio Branco VN\" OR \"Rio Branco de Venda Nova\" OR \"Rio Branco de Venda Nova do Imigrante\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "ES:nova venecia",
+      "uf": "ES",
+      "short": "Nova Venécia",
+      "competitions": [
+        "Clubes da UF · ES"
+      ],
+      "name": "Nova Venécia",
+      "aliases": [
+        "Nova Venécia"
+      ],
+      "query": "(\"Nova Venécia\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "ES:serra",
+      "uf": "ES",
+      "short": "Serra",
+      "competitions": [
+        "Copa do Brasil",
+        "Campeonato Capixaba",
+        "Clubes da UF · ES"
+      ],
+      "name": "Serra",
+      "aliases": [
+        "Serra"
+      ],
+      "query": "(\"Serra\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "ES:desportiva",
+      "uf": "ES",
+      "short": "Desportiva",
+      "competitions": [
+        "Campeonato Capixaba",
+        "Clubes da UF · ES"
+      ],
+      "name": "Desportiva",
+      "aliases": [
+        "Desportiva Ferroviária",
+        "Desportiva-ES"
+      ],
+      "query": "(\"Desportiva Ferroviária\" OR \"Desportiva-ES\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:atletico",
+      "uf": "GO",
+      "short": "Atlético",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Goiano",
+        "Clubes da UF · GO"
+      ],
+      "name": "Atlético-GO",
+      "aliases": [
+        "Atlético-GO",
+        "Atlético Goianiense",
+        "Dragão goiano"
+      ],
+      "query": "(\"Atlético-GO\" OR \"Atlético Goianiense\" OR \"Dragão goiano\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:goias",
+      "uf": "GO",
+      "short": "Goiás",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Goiano",
+        "Clubes da UF · GO"
+      ],
+      "name": "Goiás",
+      "aliases": [
+        "Goiás"
+      ],
+      "query": "(\"Goiás\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:vila nova",
+      "uf": "GO",
+      "short": "Vila Nova",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Goiano",
+        "Clubes da UF · GO"
+      ],
+      "name": "Vila Nova",
+      "aliases": [
+        "Vila Nova"
+      ],
+      "query": "(\"Vila Nova\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:anapolis",
+      "uf": "GO",
+      "short": "Anápolis",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Goiano",
+        "Clubes da UF · GO"
+      ],
+      "name": "Anápolis",
+      "aliases": [
+        "Anápolis"
+      ],
+      "query": "(\"Anápolis\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:aparecidense",
+      "uf": "GO",
+      "short": "Aparecidense",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Goiano",
+        "Clubes da UF · GO"
+      ],
+      "name": "Aparecidense",
+      "aliases": [
+        "Aparecidense"
+      ],
+      "query": "(\"Aparecidense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:goiatuba",
+      "uf": "GO",
+      "short": "Goiatuba",
+      "competitions": [
+        "Brasileirão Série C",
+        "Campeonato Goiano",
+        "Clubes da UF · GO"
+      ],
+      "name": "Goiatuba",
+      "aliases": [
+        "Goiatuba"
+      ],
+      "query": "(\"Goiatuba\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:crac",
+      "uf": "GO",
+      "short": "CRAC",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Goiano",
+        "Clubes da UF · GO"
+      ],
+      "name": "CRAC",
+      "aliases": [
+        "CRAC"
+      ],
+      "query": "(\"CRAC\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:ipora",
+      "uf": "GO",
+      "short": "Iporá",
+      "competitions": [
+        "Clubes da UF · GO"
+      ],
+      "name": "Iporá",
+      "aliases": [
+        "Iporá"
+      ],
+      "query": "(\"Iporá\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:agro",
+      "uf": "GO",
+      "short": "Agro",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Clubes da UF · GO"
+      ],
+      "name": "Agro (GO)",
+      "aliases": [
+        "Agro EC",
+        "Agro-GO",
+        "Agro Esporte Clube"
+      ],
+      "query": "(\"Agro EC\" OR \"Agro-GO\" OR \"Agro Esporte Clube\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:inhumas",
+      "uf": "GO",
+      "short": "Inhumas",
+      "competitions": [
+        "Clubes da UF · GO"
+      ],
+      "name": "Inhumas",
+      "aliases": [
+        "Inhumas"
+      ],
+      "query": "(\"Inhumas\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:goianesia",
+      "uf": "GO",
+      "short": "Goianésia",
+      "competitions": [
+        "Campeonato Goiano",
+        "Clubes da UF · GO"
+      ],
+      "name": "Goianésia",
+      "aliases": [
+        "Goianésia"
+      ],
+      "query": "(\"Goianésia\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:goiania",
+      "uf": "GO",
+      "short": "Goiânia",
+      "competitions": [
+        "Clubes da UF · GO"
+      ],
+      "name": "Goiânia",
+      "aliases": [
+        "Goiânia"
+      ],
+      "query": "(\"Goiânia\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:gremio anapolis",
+      "uf": "GO",
+      "short": "Grêmio Anápolis",
+      "competitions": [
+        "Clubes da UF · GO"
+      ],
+      "name": "Grêmio Anápolis",
+      "aliases": [
+        "Grêmio Anápolis"
+      ],
+      "query": "(\"Grêmio Anápolis\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MA:sampaio correa",
+      "uf": "MA",
+      "short": "Sampaio Corrêa",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Maranhense",
+        "Clubes da UF · MA"
+      ],
+      "name": "Sampaio Corrêa-MA",
+      "aliases": [
+        "Sampaio Corrêa-MA",
+        "Sampaio Corrêa",
+        "Sampaio MA"
+      ],
+      "query": "(\"Sampaio Corrêa-MA\" OR \"Sampaio Corrêa\" OR \"Sampaio MA\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MA:maranhao",
+      "uf": "MA",
+      "short": "Maranhão",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Maranhense",
+        "Clubes da UF · MA"
+      ],
+      "name": "Maranhão",
+      "aliases": [
+        "Maranhão"
+      ],
+      "query": "(\"Maranhão\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MA:imperatriz",
+      "uf": "MA",
+      "short": "Imperatriz",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Maranhense",
+        "Clubes da UF · MA"
+      ],
+      "name": "Imperatriz",
+      "aliases": [
+        "Imperatriz"
+      ],
+      "query": "(\"Imperatriz\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MA:moto club",
+      "uf": "MA",
+      "short": "Moto Club",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Maranhense",
+        "Clubes da UF · MA"
+      ],
+      "name": "Moto Club",
+      "aliases": [
+        "Moto Club"
+      ],
+      "query": "(\"Moto Club\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MA:iape",
+      "uf": "MA",
+      "short": "IAPE",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Maranhense",
+        "Clubes da UF · MA"
+      ],
+      "name": "IAPE",
+      "aliases": [
+        "IAPE"
+      ],
+      "query": "(\"IAPE\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MA:cordino",
+      "uf": "MA",
+      "short": "Cordino",
+      "competitions": [
+        "Clubes da UF · MA"
+      ],
+      "name": "Cordino",
+      "aliases": [
+        "Cordino"
+      ],
+      "query": "(\"Cordino\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MA:tuntum",
+      "uf": "MA",
+      "short": "Tuntum",
+      "competitions": [
+        "Clubes da UF · MA"
+      ],
+      "name": "Tuntum",
+      "aliases": [
+        "Tuntum"
+      ],
+      "query": "(\"Tuntum\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MA:juventude",
+      "uf": "MA",
+      "short": "Juventude",
+      "competitions": [
+        "Clubes da UF · MA"
+      ],
+      "name": "Juventude (MA)",
+      "aliases": [
+        "Juventude-MA",
+        "Juventude MA",
+        "Juventude (MA)"
+      ],
+      "query": "(\"Juventude-MA\" OR \"Juventude MA\" OR \"Juventude (MA)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:atletico",
+      "uf": "MG",
+      "short": "Atlético",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Mineiro",
+        "Copa Sul-Americana",
+        "Clubes da UF · MG"
+      ],
+      "name": "Atlético-MG",
+      "aliases": [
+        "Atlético-MG",
+        "Atlético Mineiro",
+        "Galo mineiro"
+      ],
+      "query": "(\"Atlético-MG\" OR \"Atlético Mineiro\" OR \"Galo mineiro\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Atl%C3%A9tico%20Mineiro.png"
+    },
+    {
+      "key": "MG:cruzeiro",
+      "uf": "MG",
+      "short": "Cruzeiro",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Mineiro",
+        "Libertadores",
+        "Clubes da UF · MG"
+      ],
+      "name": "Cruzeiro",
+      "aliases": [
+        "Cruzeiro",
+        "Cruzeiro EC",
+        "Raposa"
+      ],
+      "query": "(\"Cruzeiro\" OR \"Cruzeiro EC\" OR \"Raposa\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Cruzeiro.png"
+    },
+    {
+      "key": "MG:america",
+      "uf": "MG",
+      "short": "América",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Mineiro",
+        "Clubes da UF · MG"
+      ],
+      "name": "América-MG",
+      "aliases": [
+        "América-MG",
+        "América Mineiro",
+        "América de Minas"
+      ],
+      "query": "(\"América-MG\" OR \"América Mineiro\" OR \"América de Minas\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:athletic",
+      "uf": "MG",
+      "short": "Athletic",
+      "competitions": [
+        "Brasileirão Série B",
+        "Clubes da UF · MG"
+      ],
+      "name": "Athletic",
+      "aliases": [
+        "Athletic"
+      ],
+      "query": "(\"Athletic\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:tombense",
+      "uf": "MG",
+      "short": "Tombense",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Mineiro",
+        "Clubes da UF · MG"
+      ],
+      "name": "Tombense",
+      "aliases": [
+        "Tombense"
+      ],
+      "query": "(\"Tombense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:pouso alegre",
+      "uf": "MG",
+      "short": "Pouso Alegre",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Mineiro",
+        "Clubes da UF · MG"
+      ],
+      "name": "Pouso Alegre",
+      "aliases": [
+        "Pouso Alegre"
+      ],
+      "query": "(\"Pouso Alegre\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:uberlandia",
+      "uf": "MG",
+      "short": "Uberlândia",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Mineiro",
+        "Clubes da UF · MG"
+      ],
+      "name": "Uberlândia",
+      "aliases": [
+        "Uberlândia"
+      ],
+      "query": "(\"Uberlândia\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:democrata gv",
+      "uf": "MG",
+      "short": "Democrata GV",
+      "competitions": [
+        "Campeonato Mineiro",
+        "Clubes da UF · MG"
+      ],
+      "name": "Democrata GV",
+      "aliases": [
+        "Democrata GV"
+      ],
+      "query": "(\"Democrata GV\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:betim",
+      "uf": "MG",
+      "short": "Betim",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Mineiro",
+        "Clubes da UF · MG"
+      ],
+      "name": "Betim",
+      "aliases": [
+        "Betim"
+      ],
+      "query": "(\"Betim\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:patrocinense",
+      "uf": "MG",
+      "short": "Patrocinense",
+      "competitions": [
+        "Clubes da UF · MG"
+      ],
+      "name": "Patrocinense",
+      "aliases": [
+        "Patrocinense"
+      ],
+      "query": "(\"Patrocinense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:itabirito",
+      "uf": "MG",
+      "short": "Itabirito",
+      "competitions": [
+        "Campeonato Mineiro",
+        "Clubes da UF · MG"
+      ],
+      "name": "Itabirito",
+      "aliases": [
+        "Itabirito"
+      ],
+      "query": "(\"Itabirito\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:democrata sl",
+      "uf": "MG",
+      "short": "Democrata SL",
+      "competitions": [
+        "Clubes da UF · MG"
+      ],
+      "name": "Democrata SL",
+      "aliases": [
+        "Democrata SL"
+      ],
+      "query": "(\"Democrata SL\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:ipatinga",
+      "uf": "MG",
+      "short": "Ipatinga",
+      "competitions": [
+        "Clubes da UF · MG"
+      ],
+      "name": "Ipatinga",
+      "aliases": [
+        "Ipatinga"
+      ],
+      "query": "(\"Ipatinga\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:villa nova",
+      "uf": "MG",
+      "short": "Villa Nova",
+      "competitions": [
+        "Campeonato Mineiro",
+        "Clubes da UF · MG"
+      ],
+      "name": "Villa Nova",
+      "aliases": [
+        "Villa Nova"
+      ],
+      "query": "(\"Villa Nova\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:caldense",
+      "uf": "MG",
+      "short": "Caldense",
+      "competitions": [
+        "Clubes da UF · MG"
+      ],
+      "name": "Caldense",
+      "aliases": [
+        "Caldense"
+      ],
+      "query": "(\"Caldense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:urt",
+      "uf": "MG",
+      "short": "URT",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Mineiro",
+        "Clubes da UF · MG"
+      ],
+      "name": "URT",
+      "aliases": [
+        "URT"
+      ],
+      "query": "(\"URT\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MS:operario",
+      "uf": "MS",
+      "short": "Operário",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Sul-Mato-Grossense",
+        "Clubes da UF · MS"
+      ],
+      "name": "Operário-MS",
+      "aliases": [
+        "Operário-MS",
+        "Operário de Campo Grande"
+      ],
+      "query": "(\"Operário-MS\" OR \"Operário de Campo Grande\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MS:ivinhema",
+      "uf": "MS",
+      "short": "Ivinhema",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Sul-Mato-Grossense",
+        "Clubes da UF · MS"
+      ],
+      "name": "Ivinhema",
+      "aliases": [
+        "Ivinhema"
+      ],
+      "query": "(\"Ivinhema\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MS:costa rica",
+      "uf": "MS",
+      "short": "Costa Rica",
+      "competitions": [
+        "Clubes da UF · MS"
+      ],
+      "name": "Costa Rica",
+      "aliases": [
+        "Costa Rica"
+      ],
+      "query": "(\"Costa Rica\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MS:dourados",
+      "uf": "MS",
+      "short": "Dourados",
+      "competitions": [
+        "Campeonato Sul-Mato-Grossense",
+        "Clubes da UF · MS"
+      ],
+      "name": "Dourados",
+      "aliases": [
+        "Dourados"
+      ],
+      "query": "(\"Dourados\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MS:fc pantanal",
+      "uf": "MS",
+      "short": "FC Pantanal",
+      "competitions": [
+        "Campeonato Sul-Mato-Grossense",
+        "Clubes da UF · MS"
+      ],
+      "name": "FC Pantanal",
+      "aliases": [
+        "FC Pantanal"
+      ],
+      "query": "(\"FC Pantanal\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MT:cuiaba",
+      "uf": "MT",
+      "short": "Cuiabá",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Mato-Grossense",
+        "Clubes da UF · MT"
+      ],
+      "name": "Cuiabá",
+      "aliases": [
+        "Cuiabá EC",
+        "Cuiabá",
+        "Dourado"
+      ],
+      "query": "(\"Cuiabá EC\" OR \"Cuiabá\" OR \"Dourado\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MT:mixto",
+      "uf": "MT",
+      "short": "Mixto",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Mato-Grossense",
+        "Clubes da UF · MT"
+      ],
+      "name": "Mixto",
+      "aliases": [
+        "Mixto"
+      ],
+      "query": "(\"Mixto\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MT:operario",
+      "uf": "MT",
+      "short": "Operário",
+      "competitions": [
+        "Campeonato Mato-Grossense",
+        "Clubes da UF · MT"
+      ],
+      "name": "Operário-MT",
+      "aliases": [
+        "Operário-MT",
+        "CEOV",
+        "Operário de Várzea Grande"
+      ],
+      "query": "(\"Operário-MT\" OR \"CEOV\" OR \"Operário de Várzea Grande\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MT:uniao",
+      "uf": "MT",
+      "short": "União",
+      "competitions": [
+        "Campeonato Mato-Grossense",
+        "Clubes da UF · MT"
+      ],
+      "name": "União Rondonópolis",
+      "aliases": [
+        "União Rondonópolis",
+        "União-MT",
+        "União de Rondonópolis"
+      ],
+      "query": "(\"União Rondonópolis\" OR \"União-MT\" OR \"União de Rondonópolis\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MT:luverdense",
+      "uf": "MT",
+      "short": "Luverdense",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Mato-Grossense",
+        "Clubes da UF · MT"
+      ],
+      "name": "Luverdense",
+      "aliases": [
+        "Luverdense"
+      ],
+      "query": "(\"Luverdense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MT:primavera",
+      "uf": "MT",
+      "short": "Primavera",
+      "competitions": [
+        "Clubes da UF · MT"
+      ],
+      "name": "Primavera (MT)",
+      "aliases": [
+        "Primavera-MT",
+        "Primavera MT",
+        "Primavera (MT)"
+      ],
+      "query": "(\"Primavera-MT\" OR \"Primavera MT\" OR \"Primavera (MT)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MT:nova mutum",
+      "uf": "MT",
+      "short": "Nova Mutum",
+      "competitions": [
+        "Campeonato Mato-Grossense",
+        "Clubes da UF · MT"
+      ],
+      "name": "Nova Mutum",
+      "aliases": [
+        "Nova Mutum"
+      ],
+      "query": "(\"Nova Mutum\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MT:acao",
+      "uf": "MT",
+      "short": "Ação",
+      "competitions": [
+        "Clubes da UF · MT"
+      ],
+      "name": "Ação",
+      "aliases": [
+        "Ação"
+      ],
+      "query": "(\"Ação\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PA:remo",
+      "uf": "PA",
+      "short": "Remo",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Paraense",
+        "Clubes da UF · PA"
+      ],
+      "name": "Remo",
+      "aliases": [
+        "Clube do Remo",
+        "Remo"
+      ],
+      "query": "(\"Clube do Remo\" OR \"Remo\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Remo.png"
+    },
+    {
+      "key": "PA:paysandu",
+      "uf": "PA",
+      "short": "Paysandu",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Paraense",
+        "Clubes da UF · PA"
+      ],
+      "name": "Paysandu",
+      "aliases": [
+        "Paysandu",
+        "Papão"
+      ],
+      "query": "(\"Paysandu\" OR \"Papão\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PA:aguia de maraba",
+      "uf": "PA",
+      "short": "Águia de Marabá",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Paraense",
+        "Clubes da UF · PA"
+      ],
+      "name": "Águia de Marabá",
+      "aliases": [
+        "Águia de Marabá",
+        "Águia Marabá"
+      ],
+      "query": "(\"Águia de Marabá\" OR \"Águia Marabá\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PA:tuna luso",
+      "uf": "PA",
+      "short": "Tuna Luso",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Paraense",
+        "Clubes da UF · PA"
+      ],
+      "name": "Tuna Luso",
+      "aliases": [
+        "Tuna Luso"
+      ],
+      "query": "(\"Tuna Luso\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PA:castanhal",
+      "uf": "PA",
+      "short": "Castanhal",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Paraense",
+        "Clubes da UF · PA"
+      ],
+      "name": "Castanhal",
+      "aliases": [
+        "Castanhal"
+      ],
+      "query": "(\"Castanhal\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PA:cameta",
+      "uf": "PA",
+      "short": "Cametá",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Paraense",
+        "Clubes da UF · PA"
+      ],
+      "name": "Cametá",
+      "aliases": [
+        "Cametá"
+      ],
+      "query": "(\"Cametá\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PA:bragantino",
+      "uf": "PA",
+      "short": "Bragantino",
+      "competitions": [
+        "Clubes da UF · PA"
+      ],
+      "name": "Bragantino",
+      "aliases": [
+        "Bragantino"
+      ],
+      "query": "(\"Bragantino\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PB:botafogo",
+      "uf": "PB",
+      "short": "Botafogo",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Paraibano",
+        "Clubes da UF · PB"
+      ],
+      "name": "Botafogo-PB",
+      "aliases": [
+        "Botafogo-PB",
+        "Botafogo da Paraíba",
+        "Belo"
+      ],
+      "query": "(\"Botafogo-PB\" OR \"Botafogo da Paraíba\" OR \"Belo\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PB:sousa",
+      "uf": "PB",
+      "short": "Sousa",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Paraibano",
+        "Clubes da UF · PB"
+      ],
+      "name": "Sousa",
+      "aliases": [
+        "Sousa"
+      ],
+      "query": "(\"Sousa\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PB:treze",
+      "uf": "PB",
+      "short": "Treze",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Paraibano",
+        "Clubes da UF · PB"
+      ],
+      "name": "Treze",
+      "aliases": [
+        "Treze"
+      ],
+      "query": "(\"Treze\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PB:serra branca",
+      "uf": "PB",
+      "short": "Serra Branca",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Paraibano",
+        "Clubes da UF · PB"
+      ],
+      "name": "Serra Branca",
+      "aliases": [
+        "Serra Branca"
+      ],
+      "query": "(\"Serra Branca\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PB:campinense",
+      "uf": "PB",
+      "short": "Campinense",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Paraibano",
+        "Clubes da UF · PB"
+      ],
+      "name": "Campinense",
+      "aliases": [
+        "Campinense"
+      ],
+      "query": "(\"Campinense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PB:nacional",
+      "uf": "PB",
+      "short": "Nacional",
+      "competitions": [
+        "Campeonato Paraibano",
+        "Clubes da UF · PB"
+      ],
+      "name": "Nacional de Patos",
+      "aliases": [
+        "Nacional de Patos",
+        "Nacional-PB"
+      ],
+      "query": "(\"Nacional de Patos\" OR \"Nacional-PB\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PB:sao paulo crystal",
+      "uf": "PB",
+      "short": "São Paulo Crystal",
+      "competitions": [
+        "Clubes da UF · PB"
+      ],
+      "name": "São Paulo Crystal",
+      "aliases": [
+        "São Paulo Crystal"
+      ],
+      "query": "(\"São Paulo Crystal\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:sport",
+      "uf": "PE",
+      "short": "Sport",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Sport",
+      "aliases": [
+        "Sport Recife",
+        "Sport Club do Recife",
+        "Sport-PE",
+        "Sport"
+      ],
+      "query": "(\"Sport Recife\" OR \"Sport Club do Recife\" OR \"Sport-PE\" OR \"Sport\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:nautico",
+      "uf": "PE",
+      "short": "Náutico",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Náutico (PE)",
+      "aliases": [
+        "Náutico-PE",
+        "Náutico PE",
+        "Náutico (PE)"
+      ],
+      "query": "(\"Náutico-PE\" OR \"Náutico PE\" OR \"Náutico (PE)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:retro",
+      "uf": "PE",
+      "short": "Retrô",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Retrô",
+      "aliases": [
+        "Retrô"
+      ],
+      "query": "(\"Retrô\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:santa cruz",
+      "uf": "PE",
+      "short": "Santa Cruz",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Santa Cruz-PE",
+      "aliases": [
+        "Santa Cruz-PE",
+        "Santa Cruz de Recife",
+        "Santa Cruz"
+      ],
+      "query": "(\"Santa Cruz-PE\" OR \"Santa Cruz de Recife\" OR \"Santa Cruz\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:central",
+      "uf": "PE",
+      "short": "Central",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Central",
+      "aliases": [
+        "Central de Caruaru",
+        "Central-PE",
+        "Central SC"
+      ],
+      "query": "(\"Central de Caruaru\" OR \"Central-PE\" OR \"Central SC\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:maguary",
+      "uf": "PE",
+      "short": "Maguary",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Maguary",
+      "aliases": [
+        "Maguary"
+      ],
+      "query": "(\"Maguary\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:petrolina",
+      "uf": "PE",
+      "short": "Petrolina",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Petrolina",
+      "aliases": [
+        "Petrolina"
+      ],
+      "query": "(\"Petrolina\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:decisao",
+      "uf": "PE",
+      "short": "Decisão",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Decisão",
+      "aliases": [
+        "Decisão"
+      ],
+      "query": "(\"Decisão\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:afogados",
+      "uf": "PE",
+      "short": "Afogados",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Afogados",
+      "aliases": [
+        "Afogados"
+      ],
+      "query": "(\"Afogados\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:salgueiro",
+      "uf": "PE",
+      "short": "Salgueiro",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Salgueiro",
+      "aliases": [
+        "Salgueiro"
+      ],
+      "query": "(\"Salgueiro\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PI:altos",
+      "uf": "PI",
+      "short": "Altos",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Piauiense",
+        "Clubes da UF · PI"
+      ],
+      "name": "Altos",
+      "aliases": [
+        "Altos"
+      ],
+      "query": "(\"Altos\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PI:fluminense",
+      "uf": "PI",
+      "short": "Fluminense",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Piauiense",
+        "Clubes da UF · PI"
+      ],
+      "name": "Fluminense-PI",
+      "aliases": [
+        "Fluminense-PI",
+        "Fluminense PI"
+      ],
+      "query": "(\"Fluminense-PI\" OR \"Fluminense PI\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PI:parnahyba",
+      "uf": "PI",
+      "short": "Parnahyba",
+      "competitions": [
+        "Clubes da UF · PI"
+      ],
+      "name": "Parnahyba",
+      "aliases": [
+        "Parnahyba"
+      ],
+      "query": "(\"Parnahyba\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PI:piaui",
+      "uf": "PI",
+      "short": "Piauí",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Piauiense",
+        "Clubes da UF · PI"
+      ],
+      "name": "Piauí",
+      "aliases": [
+        "Piauí"
+      ],
+      "query": "(\"Piauí\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PI:river",
+      "uf": "PI",
+      "short": "River",
+      "competitions": [
+        "Campeonato Piauiense",
+        "Clubes da UF · PI"
+      ],
+      "name": "River",
+      "aliases": [
+        "River"
+      ],
+      "query": "(\"River\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PI:quatro de julho",
+      "uf": "PI",
+      "short": "Quatro de Julho",
+      "competitions": [
+        "Clubes da UF · PI"
+      ],
+      "name": "Quatro de Julho",
+      "aliases": [
+        "Quatro de Julho"
+      ],
+      "query": "(\"Quatro de Julho\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PR:athletico",
+      "uf": "PR",
+      "short": "Athletico",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Paranaense",
+        "Libertadores",
+        "Clubes da UF · PR"
+      ],
+      "name": "Athletico-PR",
+      "aliases": [
+        "Athletico",
+        "Athletico-PR",
+        "Athletico Paranaense",
+        "Furacão"
+      ],
+      "query": "(\"Athletico\" OR \"Athletico-PR\" OR \"Athletico Paranaense\" OR \"Furacão\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Athletico%20Paranaense.png"
+    },
+    {
+      "key": "PR:coritiba",
+      "uf": "PR",
+      "short": "Coritiba",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Paranaense",
+        "Copa Sul-Americana",
+        "Clubes da UF · PR"
+      ],
+      "name": "Coritiba",
+      "aliases": [
+        "Coritiba"
+      ],
+      "query": "(\"Coritiba\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Coritiba.png"
+    },
+    {
+      "key": "PR:operario",
+      "uf": "PR",
+      "short": "Operário",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Paranaense",
+        "Clubes da UF · PR"
+      ],
+      "name": "Operário-PR",
+      "aliases": [
+        "Operário-PR",
+        "Operário Ferroviário",
+        "Operário de Ponta Grossa"
+      ],
+      "query": "(\"Operário-PR\" OR \"Operário Ferroviário\" OR \"Operário de Ponta Grossa\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PR:londrina",
+      "uf": "PR",
+      "short": "Londrina",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Paranaense",
+        "Clubes da UF · PR"
+      ],
+      "name": "Londrina",
+      "aliases": [
+        "Londrina"
+      ],
+      "query": "(\"Londrina\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PR:maringa",
+      "uf": "PR",
+      "short": "Maringá",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Paranaense",
+        "Clubes da UF · PR"
+      ],
+      "name": "Maringá",
+      "aliases": [
+        "Maringá"
+      ],
+      "query": "(\"Maringá\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PR:fc cascavel",
+      "uf": "PR",
+      "short": "FC Cascavel",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Paranaense",
+        "Clubes da UF · PR"
+      ],
+      "name": "FC Cascavel",
+      "aliases": [
+        "FC Cascavel"
+      ],
+      "query": "(\"FC Cascavel\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PR:cianorte",
+      "uf": "PR",
+      "short": "Cianorte",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Paranaense",
+        "Clubes da UF · PR"
+      ],
+      "name": "Cianorte",
+      "aliases": [
+        "Cianorte"
+      ],
+      "query": "(\"Cianorte\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PR:azuriz",
+      "uf": "PR",
+      "short": "Azuriz",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Paranaense",
+        "Clubes da UF · PR"
+      ],
+      "name": "Azuriz",
+      "aliases": [
+        "Azuriz"
+      ],
+      "query": "(\"Azuriz\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PR:sao joseense",
+      "uf": "PR",
+      "short": "São Joseense",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Paranaense",
+        "Clubes da UF · PR"
+      ],
+      "name": "São Joseense",
+      "aliases": [
+        "São Joseense"
+      ],
+      "query": "(\"São Joseense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PR:parana",
+      "uf": "PR",
+      "short": "Paraná",
+      "competitions": [
+        "Copa do Brasil",
+        "Campeonato Paranaense",
+        "Clubes da UF · PR"
+      ],
+      "name": "Paraná",
+      "aliases": [
+        "Paraná"
+      ],
+      "query": "(\"Paraná\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RJ:flamengo",
+      "uf": "RJ",
+      "short": "Flamengo",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Carioca",
+        "Libertadores",
+        "Clubes da UF · RJ"
+      ],
+      "name": "Flamengo",
+      "aliases": [
+        "Flamengo",
+        "CR Flamengo",
+        "Mengão"
+      ],
+      "query": "(\"Flamengo\" OR \"CR Flamengo\" OR \"Mengão\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Flamengo.png"
+    },
+    {
+      "key": "RJ:vasco da gama",
+      "uf": "RJ",
+      "short": "Vasco da Gama",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Carioca",
+        "Copa Sul-Americana",
+        "Clubes da UF · RJ"
+      ],
+      "name": "Vasco da Gama",
+      "aliases": [
+        "Vasco da Gama",
+        "Vasco",
+        "Vasco SAF"
+      ],
+      "query": "(\"Vasco da Gama\" OR \"Vasco\" OR \"Vasco SAF\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Vasco%20da%20Gama.png"
+    },
+    {
+      "key": "RJ:fluminense",
+      "uf": "RJ",
+      "short": "Fluminense",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Carioca",
+        "Libertadores",
+        "Clubes da UF · RJ"
+      ],
+      "name": "Fluminense",
+      "aliases": [
+        "Fluminense",
+        "Flu",
+        "Fluminense FC"
+      ],
+      "query": "(\"Fluminense\" OR \"Flu\" OR \"Fluminense FC\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Fluminense.png"
+    },
+    {
+      "key": "RJ:botafogo",
+      "uf": "RJ",
+      "short": "Botafogo",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Carioca",
+        "Clubes da UF · RJ"
+      ],
+      "name": "Botafogo-RJ",
+      "aliases": [
+        "Botafogo",
+        "Botafogo RJ",
+        "Botafogo de Futebol e Regatas",
+        "Glorioso"
+      ],
+      "query": "(\"Botafogo\" OR \"Botafogo RJ\" OR \"Botafogo de Futebol e Regatas\" OR \"Glorioso\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Botafogo.png"
+    },
+    {
+      "key": "RJ:volta redonda",
+      "uf": "RJ",
+      "short": "Volta Redonda",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Carioca",
+        "Clubes da UF · RJ"
+      ],
+      "name": "Volta Redonda",
+      "aliases": [
+        "Volta Redonda",
+        "Voltaço",
+        "Volta Redonda FC"
+      ],
+      "query": "(\"Volta Redonda\" OR \"Voltaço\" OR \"Volta Redonda FC\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RJ:nova iguacu",
+      "uf": "RJ",
+      "short": "Nova Iguaçu",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Carioca",
+        "Clubes da UF · RJ"
+      ],
+      "name": "Nova Iguaçu",
+      "aliases": [
+        "Nova Iguaçu"
+      ],
+      "query": "(\"Nova Iguaçu\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RJ:portuguesa",
+      "uf": "RJ",
+      "short": "Portuguesa",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Carioca",
+        "Clubes da UF · RJ"
+      ],
+      "name": "Portuguesa-RJ",
+      "aliases": [
+        "Portuguesa-RJ",
+        "Portuguesa da Ilha",
+        "Portuguesa carioca"
+      ],
+      "query": "(\"Portuguesa-RJ\" OR \"Portuguesa da Ilha\" OR \"Portuguesa carioca\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RJ:madureira",
+      "uf": "RJ",
+      "short": "Madureira",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Carioca",
+        "Clubes da UF · RJ"
+      ],
+      "name": "Madureira",
+      "aliases": [
+        "Madureira"
+      ],
+      "query": "(\"Madureira\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RJ:marica",
+      "uf": "RJ",
+      "short": "Maricá",
+      "competitions": [
+        "Clubes da UF · RJ"
+      ],
+      "name": "Maricá",
+      "aliases": [
+        "Maricá"
+      ],
+      "query": "(\"Maricá\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RJ:boavista",
+      "uf": "RJ",
+      "short": "Boavista",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Carioca",
+        "Clubes da UF · RJ"
+      ],
+      "name": "Boavista",
+      "aliases": [
+        "Boavista"
+      ],
+      "query": "(\"Boavista\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RJ:sampaio correa",
+      "uf": "RJ",
+      "short": "Sampaio Corrêa",
+      "competitions": [
+        "Campeonato Carioca",
+        "Clubes da UF · RJ"
+      ],
+      "name": "Sampaio Corrêa-RJ",
+      "aliases": [
+        "Sampaio Corrêa-RJ",
+        "Sampaio Corrêa de Saquarema"
+      ],
+      "query": "(\"Sampaio Corrêa-RJ\" OR \"Sampaio Corrêa de Saquarema\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RJ:olaria",
+      "uf": "RJ",
+      "short": "Olaria",
+      "competitions": [
+        "Clubes da UF · RJ"
+      ],
+      "name": "Olaria",
+      "aliases": [
+        "Olaria"
+      ],
+      "query": "(\"Olaria\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RJ:america",
+      "uf": "RJ",
+      "short": "América",
+      "competitions": [
+        "Clubes da UF · RJ"
+      ],
+      "name": "América-RJ",
+      "aliases": [
+        "América-RJ",
+        "América RJ"
+      ],
+      "query": "(\"América-RJ\" OR \"América RJ\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RJ:audax-rio",
+      "uf": "RJ",
+      "short": "Audax-Rio",
+      "competitions": [
+        "Clubes da UF · RJ"
+      ],
+      "name": "Audax-Rio",
+      "aliases": [
+        "Audax-Rio"
+      ],
+      "query": "(\"Audax-Rio\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RJ:resende",
+      "uf": "RJ",
+      "short": "Resende",
+      "competitions": [
+        "Clubes da UF · RJ"
+      ],
+      "name": "Resende",
+      "aliases": [
+        "Resende"
+      ],
+      "query": "(\"Resende\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RJ:perolas negras",
+      "uf": "RJ",
+      "short": "Pérolas Negras",
+      "competitions": [
+        "Clubes da UF · RJ"
+      ],
+      "name": "Pérolas Negras",
+      "aliases": [
+        "Pérolas Negras"
+      ],
+      "query": "(\"Pérolas Negras\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RN:abc",
+      "uf": "RN",
+      "short": "ABC",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Potiguar",
+        "Clubes da UF · RN"
+      ],
+      "name": "ABC",
+      "aliases": [
+        "ABC de Natal",
+        "ABC FC",
+        "ABC-RN",
+        "ABC"
+      ],
+      "query": "(\"ABC de Natal\" OR \"ABC FC\" OR \"ABC-RN\" OR \"ABC\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RN:america",
+      "uf": "RN",
+      "short": "América",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Potiguar",
+        "Clubes da UF · RN"
+      ],
+      "name": "América-RN",
+      "aliases": [
+        "América-RN",
+        "América de Natal"
+      ],
+      "query": "(\"América-RN\" OR \"América de Natal\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RN:santa cruz",
+      "uf": "RN",
+      "short": "Santa Cruz",
+      "competitions": [
+        "Campeonato Potiguar",
+        "Clubes da UF · RN"
+      ],
+      "name": "Santa Cruz-RN",
+      "aliases": [
+        "Santa Cruz-RN",
+        "Santa Cruz RN"
+      ],
+      "query": "(\"Santa Cruz-RN\" OR \"Santa Cruz RN\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RN:laguna",
+      "uf": "RN",
+      "short": "Laguna",
+      "competitions": [
+        "Campeonato Potiguar",
+        "Clubes da UF · RN"
+      ],
+      "name": "Laguna",
+      "aliases": [
+        "Laguna"
+      ],
+      "query": "(\"Laguna\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RN:potiguar",
+      "uf": "RN",
+      "short": "Potiguar",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Potiguar",
+        "Clubes da UF · RN"
+      ],
+      "name": "Potiguar de Mossoró",
+      "aliases": [
+        "Potiguar de Mossoró",
+        "Potiguar-RN"
+      ],
+      "query": "(\"Potiguar de Mossoró\" OR \"Potiguar-RN\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RN:globo",
+      "uf": "RN",
+      "short": "Globo",
+      "competitions": [
+        "Clubes da UF · RN"
+      ],
+      "name": "Globo",
+      "aliases": [
+        "Globo"
+      ],
+      "query": "(\"Globo\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RO:porto velho",
+      "uf": "RO",
+      "short": "Porto Velho",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Rondoniense",
+        "Clubes da UF · RO"
+      ],
+      "name": "Porto Velho",
+      "aliases": [
+        "Porto Velho"
+      ],
+      "query": "(\"Porto Velho\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RO:guapore",
+      "uf": "RO",
+      "short": "Guaporé",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Rondoniense",
+        "Clubes da UF · RO"
+      ],
+      "name": "Guaporé",
+      "aliases": [
+        "Guaporé"
+      ],
+      "query": "(\"Guaporé\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RO:ji-parana",
+      "uf": "RO",
+      "short": "Ji-Paraná",
+      "competitions": [
+        "Copa do Brasil",
+        "Campeonato Rondoniense",
+        "Clubes da UF · RO"
+      ],
+      "name": "Ji-Paraná",
+      "aliases": [
+        "Ji-Paraná"
+      ],
+      "query": "(\"Ji-Paraná\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RO:real ariquemes",
+      "uf": "RO",
+      "short": "Real Ariquemes",
+      "competitions": [
+        "Clubes da UF · RO"
+      ],
+      "name": "Real Ariquemes",
+      "aliases": [
+        "Real Ariquemes"
+      ],
+      "query": "(\"Real Ariquemes\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RO:barcelona",
+      "uf": "RO",
+      "short": "Barcelona",
+      "competitions": [
+        "Campeonato Rondoniense",
+        "Clubes da UF · RO"
+      ],
+      "name": "Barcelona (RO)",
+      "aliases": [
+        "Barcelona-RO",
+        "Barcelona RO",
+        "Barcelona (RO)"
+      ],
+      "query": "(\"Barcelona-RO\" OR \"Barcelona RO\" OR \"Barcelona (RO)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RR:sao raimundo",
+      "uf": "RR",
+      "short": "São Raimundo",
+      "competitions": [
+        "Copa do Brasil",
+        "Campeonato Roraimense",
+        "Clubes da UF · RR"
+      ],
+      "name": "São Raimundo (RR)",
+      "aliases": [
+        "São Raimundo-RR",
+        "São Raimundo RR",
+        "São Raimundo (RR)"
+      ],
+      "query": "(\"São Raimundo-RR\" OR \"São Raimundo RR\" OR \"São Raimundo (RR)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RR:gas",
+      "uf": "RR",
+      "short": "GAS",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Roraimense",
+        "Clubes da UF · RR"
+      ],
+      "name": "GAS",
+      "aliases": [
+        "GAS"
+      ],
+      "query": "(\"GAS\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RR:monte roraima",
+      "uf": "RR",
+      "short": "Monte Roraima",
+      "competitions": [
+        "Campeonato Roraimense",
+        "Clubes da UF · RR"
+      ],
+      "name": "Monte Roraima",
+      "aliases": [
+        "Monte Roraima"
+      ],
+      "query": "(\"Monte Roraima\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RR:nautico",
+      "uf": "RR",
+      "short": "Náutico",
+      "competitions": [
+        "Campeonato Roraimense",
+        "Clubes da UF · RR"
+      ],
+      "name": "Náutico (RR)",
+      "aliases": [
+        "Náutico-RR",
+        "Náutico RR",
+        "Náutico (RR)"
+      ],
+      "query": "(\"Náutico-RR\" OR \"Náutico RR\" OR \"Náutico (RR)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RR:bare",
+      "uf": "RR",
+      "short": "Baré",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Roraimense",
+        "Clubes da UF · RR"
+      ],
+      "name": "Baré",
+      "aliases": [
+        "Baré"
+      ],
+      "query": "(\"Baré\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RS:gremio",
+      "uf": "RS",
+      "short": "Grêmio",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Gaúcho",
+        "Libertadores",
+        "Clubes da UF · RS"
+      ],
+      "name": "Grêmio",
+      "aliases": [
+        "Grêmio",
+        "Grêmio FBPA"
+      ],
+      "query": "(\"Grêmio\" OR \"Grêmio FBPA\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Gr%C3%AAmio.png"
+    },
+    {
+      "key": "RS:internacional",
+      "uf": "RS",
+      "short": "Internacional",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Gaúcho",
+        "Clubes da UF · RS"
+      ],
+      "name": "Internacional",
+      "aliases": [
+        "Internacional",
+        "Inter de Porto Alegre",
+        "Colorado gaúcho"
+      ],
+      "query": "(\"Internacional\" OR \"Inter de Porto Alegre\" OR \"Colorado gaúcho\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Internacional.png"
+    },
+    {
+      "key": "RS:juventude",
+      "uf": "RS",
+      "short": "Juventude",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Gaúcho",
+        "Clubes da UF · RS"
+      ],
+      "name": "Juventude (RS)",
+      "aliases": [
+        "Juventude-RS",
+        "Juventude RS",
+        "Juventude (RS)"
+      ],
+      "query": "(\"Juventude-RS\" OR \"Juventude RS\" OR \"Juventude (RS)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RS:ypiranga",
+      "uf": "RS",
+      "short": "Ypiranga",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Gaúcho",
+        "Clubes da UF · RS"
+      ],
+      "name": "Ypiranga-RS",
+      "aliases": [
+        "Ypiranga-RS",
+        "Ypiranga de Erechim"
+      ],
+      "query": "(\"Ypiranga-RS\" OR \"Ypiranga de Erechim\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RS:caxias",
+      "uf": "RS",
+      "short": "Caxias",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Gaúcho",
+        "Clubes da UF · RS"
+      ],
+      "name": "Caxias",
+      "aliases": [
+        "Caxias"
+      ],
+      "query": "(\"Caxias\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RS:sao jose",
+      "uf": "RS",
+      "short": "São José",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Gaúcho",
+        "Clubes da UF · RS"
+      ],
+      "name": "São José-RS",
+      "aliases": [
+        "São José-RS",
+        "São José RS"
+      ],
+      "query": "(\"São José-RS\" OR \"São José RS\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RS:brasil",
+      "uf": "RS",
+      "short": "Brasil",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Gaúcho",
+        "Clubes da UF · RS"
+      ],
+      "name": "Brasil de Pelotas",
+      "aliases": [
+        "Brasil de Pelotas",
+        "GE Brasil",
+        "Brasil-RS"
+      ],
+      "query": "(\"Brasil de Pelotas\" OR \"GE Brasil\" OR \"Brasil-RS\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RS:sao luiz",
+      "uf": "RS",
+      "short": "São Luiz",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Gaúcho",
+        "Clubes da UF · RS"
+      ],
+      "name": "São Luiz",
+      "aliases": [
+        "São Luiz"
+      ],
+      "query": "(\"São Luiz\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RS:guarany de bage",
+      "uf": "RS",
+      "short": "Guarany de Bagé",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Gaúcho",
+        "Clubes da UF · RS"
+      ],
+      "name": "Guarany de Bagé",
+      "aliases": [
+        "Guarany de Bagé"
+      ],
+      "query": "(\"Guarany de Bagé\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RS:novo hamburgo",
+      "uf": "RS",
+      "short": "Novo Hamburgo",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Gaúcho",
+        "Clubes da UF · RS"
+      ],
+      "name": "Novo Hamburgo",
+      "aliases": [
+        "Novo Hamburgo"
+      ],
+      "query": "(\"Novo Hamburgo\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RS:aimore",
+      "uf": "RS",
+      "short": "Aimoré",
+      "competitions": [
+        "Clubes da UF · RS"
+      ],
+      "name": "Aimoré",
+      "aliases": [
+        "Aimoré"
+      ],
+      "query": "(\"Aimoré\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RS:avenida",
+      "uf": "RS",
+      "short": "Avenida",
+      "competitions": [
+        "Clubes da UF · RS"
+      ],
+      "name": "Avenida",
+      "aliases": [
+        "Avenida"
+      ],
+      "query": "(\"Avenida\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RS:gloria",
+      "uf": "RS",
+      "short": "Glória",
+      "competitions": [
+        "Clubes da UF · RS"
+      ],
+      "name": "Glória",
+      "aliases": [
+        "Glória"
+      ],
+      "query": "(\"Glória\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SC:chapecoense",
+      "uf": "SC",
+      "short": "Chapecoense",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Catarinense",
+        "Clubes da UF · SC"
+      ],
+      "name": "Chapecoense",
+      "aliases": [
+        "Chapecoense",
+        "Chape"
+      ],
+      "query": "(\"Chapecoense\" OR \"Chape\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Chapecoense.png"
+    },
+    {
+      "key": "SC:criciuma",
+      "uf": "SC",
+      "short": "Criciúma",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Catarinense",
+        "Clubes da UF · SC"
+      ],
+      "name": "Criciúma",
+      "aliases": [
+        "Criciúma"
+      ],
+      "query": "(\"Criciúma\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SC:avai",
+      "uf": "SC",
+      "short": "Avaí",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Catarinense",
+        "Clubes da UF · SC"
+      ],
+      "name": "Avaí",
+      "aliases": [
+        "Avaí"
+      ],
+      "query": "(\"Avaí\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SC:brusque",
+      "uf": "SC",
+      "short": "Brusque",
+      "competitions": [
+        "Brasileirão Série C",
+        "Campeonato Catarinense",
+        "Clubes da UF · SC"
+      ],
+      "name": "Brusque",
+      "aliases": [
+        "Brusque"
+      ],
+      "query": "(\"Brusque\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SC:figueirense",
+      "uf": "SC",
+      "short": "Figueirense",
+      "competitions": [
+        "Brasileirão Série C",
+        "Clubes da UF · SC"
+      ],
+      "name": "Figueirense",
+      "aliases": [
+        "Figueirense"
+      ],
+      "query": "(\"Figueirense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SC:barra",
+      "uf": "SC",
+      "short": "Barra",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Catarinense",
+        "Clubes da UF · SC"
+      ],
+      "name": "Barra-SC",
+      "aliases": [
+        "Barra-SC",
+        "Barra FC",
+        "Barra de Balneário Camboriú"
+      ],
+      "query": "(\"Barra-SC\" OR \"Barra FC\" OR \"Barra de Balneário Camboriú\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SC:joinville",
+      "uf": "SC",
+      "short": "Joinville",
+      "competitions": [
+        "Brasileirão Série D",
+        "Clubes da UF · SC"
+      ],
+      "name": "Joinville",
+      "aliases": [
+        "Joinville"
+      ],
+      "query": "(\"Joinville\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SC:marcilio dias",
+      "uf": "SC",
+      "short": "Marcílio Dias",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Catarinense",
+        "Clubes da UF · SC"
+      ],
+      "name": "Marcílio Dias",
+      "aliases": [
+        "Marcílio Dias"
+      ],
+      "query": "(\"Marcílio Dias\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SC:santa catarina",
+      "uf": "SC",
+      "short": "Santa Catarina",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Catarinense",
+        "Clubes da UF · SC"
+      ],
+      "name": "Santa Catarina (SC)",
+      "aliases": [
+        "Santa Catarina Clube",
+        "Santa Catarina futebol",
+        "Santa Catarina-SC"
+      ],
+      "query": "(\"Santa Catarina Clube\" OR \"Santa Catarina futebol\" OR \"Santa Catarina-SC\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SC:concordia",
+      "uf": "SC",
+      "short": "Concórdia",
+      "competitions": [
+        "Campeonato Catarinense",
+        "Clubes da UF · SC"
+      ],
+      "name": "Concórdia",
+      "aliases": [
+        "Concórdia"
+      ],
+      "query": "(\"Concórdia\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SC:hercilio luz",
+      "uf": "SC",
+      "short": "Hercílio Luz",
+      "competitions": [
+        "Campeonato Catarinense",
+        "Clubes da UF · SC"
+      ],
+      "name": "Hercílio Luz",
+      "aliases": [
+        "Hercílio Luz"
+      ],
+      "query": "(\"Hercílio Luz\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SC:blumenau",
+      "uf": "SC",
+      "short": "Blumenau",
+      "competitions": [
+        "Clubes da UF · SC"
+      ],
+      "name": "Blumenau",
+      "aliases": [
+        "Blumenau"
+      ],
+      "query": "(\"Blumenau\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SC:camboriu",
+      "uf": "SC",
+      "short": "Camboriú",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Catarinense",
+        "Clubes da UF · SC"
+      ],
+      "name": "Camboriú",
+      "aliases": [
+        "Camboriú"
+      ],
+      "query": "(\"Camboriú\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SC:juventus",
+      "uf": "SC",
+      "short": "Juventus",
+      "competitions": [
+        "Clubes da UF · SC"
+      ],
+      "name": "Juventus (SC)",
+      "aliases": [
+        "Juventus-SC",
+        "Juventus SC",
+        "Juventus (SC)"
+      ],
+      "query": "(\"Juventus-SC\" OR \"Juventus SC\" OR \"Juventus (SC)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SC:prospera",
+      "uf": "SC",
+      "short": "Próspera",
+      "competitions": [
+        "Clubes da UF · SC"
+      ],
+      "name": "Próspera",
+      "aliases": [
+        "Próspera"
+      ],
+      "query": "(\"Próspera\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SE:confianca",
+      "uf": "SE",
+      "short": "Confiança",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Sergipano",
+        "Clubes da UF · SE"
+      ],
+      "name": "Confiança",
+      "aliases": [
+        "Confiança"
+      ],
+      "query": "(\"Confiança\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SE:itabaiana",
+      "uf": "SE",
+      "short": "Itabaiana",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Sergipano",
+        "Clubes da UF · SE"
+      ],
+      "name": "Itabaiana",
+      "aliases": [
+        "Itabaiana"
+      ],
+      "query": "(\"Itabaiana\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SE:sergipe",
+      "uf": "SE",
+      "short": "Sergipe",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Sergipano",
+        "Clubes da UF · SE"
+      ],
+      "name": "Sergipe",
+      "aliases": [
+        "Sergipe"
+      ],
+      "query": "(\"Sergipe\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SE:lagarto",
+      "uf": "SE",
+      "short": "Lagarto",
+      "competitions": [
+        "Campeonato Sergipano",
+        "Clubes da UF · SE"
+      ],
+      "name": "Lagarto",
+      "aliases": [
+        "Lagarto"
+      ],
+      "query": "(\"Lagarto\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SE:falcon",
+      "uf": "SE",
+      "short": "Falcon",
+      "competitions": [
+        "Campeonato Sergipano",
+        "Clubes da UF · SE"
+      ],
+      "name": "Falcon",
+      "aliases": [
+        "Falcon"
+      ],
+      "query": "(\"Falcon\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SE:america",
+      "uf": "SE",
+      "short": "América",
+      "competitions": [
+        "Campeonato Sergipano",
+        "Clubes da UF · SE"
+      ],
+      "name": "América-SE",
+      "aliases": [
+        "América-SE",
+        "América SE"
+      ],
+      "query": "(\"América-SE\" OR \"América SE\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:palmeiras",
+      "uf": "SP",
+      "short": "Palmeiras",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Paulista",
+        "Libertadores",
+        "Clubes da UF · SP"
+      ],
+      "name": "Palmeiras",
+      "aliases": [
+        "Palmeiras",
+        "SE Palmeiras",
+        "Verdão paulista"
+      ],
+      "query": "(\"Palmeiras\" OR \"SE Palmeiras\" OR \"Verdão paulista\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Palmeiras.png"
+    },
+    {
+      "key": "SP:corinthians",
+      "uf": "SP",
+      "short": "Corinthians",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Paulista",
+        "Copa Sul-Americana",
+        "Clubes da UF · SP"
+      ],
+      "name": "Corinthians",
+      "aliases": [
+        "Corinthians",
+        "Timão",
+        "SC Corinthians Paulista"
+      ],
+      "query": "(\"Corinthians\" OR \"Timão\" OR \"SC Corinthians Paulista\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Corinthians.png"
+    },
+    {
+      "key": "SP:sao paulo",
+      "uf": "SP",
+      "short": "São Paulo",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Paulista",
+        "Copa Sul-Americana",
+        "Clubes da UF · SP"
+      ],
+      "name": "São Paulo",
+      "aliases": [
+        "São Paulo",
+        "São Paulo FC",
+        "SPFC",
+        "Tricolor Paulista"
+      ],
+      "query": "(\"São Paulo\" OR \"São Paulo FC\" OR \"SPFC\" OR \"Tricolor Paulista\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/S%C3%A3o%20Paulo.png"
+    },
+    {
+      "key": "SP:santos",
+      "uf": "SP",
+      "short": "Santos",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Paulista",
+        "Libertadores",
+        "Clubes da UF · SP"
+      ],
+      "name": "Santos",
+      "aliases": [
+        "Santos FC",
+        "Santos",
+        "Peixe"
+      ],
+      "query": "(\"Santos FC\" OR \"Santos\" OR \"Peixe\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Santos.png"
+    },
+    {
+      "key": "SP:red bull bragantino",
+      "uf": "SP",
+      "short": "Red Bull Bragantino",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Paulista",
+        "Copa Sul-Americana",
+        "Clubes da UF · SP"
+      ],
+      "name": "Red Bull Bragantino",
+      "aliases": [
+        "Red Bull Bragantino",
+        "RB Bragantino",
+        "Bragantino"
+      ],
+      "query": "(\"Red Bull Bragantino\" OR \"RB Bragantino\" OR \"Bragantino\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Red%20Bull%20Bragantino.png"
+    },
+    {
+      "key": "SP:mirassol",
+      "uf": "SP",
+      "short": "Mirassol",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Paulista",
+        "Clubes da UF · SP"
+      ],
+      "name": "Mirassol",
+      "aliases": [
+        "Mirassol"
+      ],
+      "query": "(\"Mirassol\") futebol",
+      "logo": "https://raw.githubusercontent.com/Lobobinho/Escudos-dos-Clubes-do-Brasileirao-2026/master/Mirassol.png"
+    },
+    {
+      "key": "SP:novorizontino",
+      "uf": "SP",
+      "short": "Novorizontino",
+      "competitions": [
+        "Brasileirão Série A",
+        "Copa do Brasil",
+        "Campeonato Paulista",
+        "Clubes da UF · SP"
+      ],
+      "name": "Novorizontino",
+      "aliases": [
+        "Novorizontino",
+        "Grêmio Novorizontino"
+      ],
+      "query": "(\"Novorizontino\" OR \"Grêmio Novorizontino\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:botafogo",
+      "uf": "SP",
+      "short": "Botafogo",
+      "competitions": [
+        "Brasileirão Série B",
+        "Copa do Brasil",
+        "Campeonato Paulista",
+        "Clubes da UF · SP"
+      ],
+      "name": "Botafogo-SP",
+      "aliases": [
+        "Botafogo-SP",
+        "Botafogo de Ribeirão Preto",
+        "Botafogo Ribeirão",
+        "Pantera de Ribeirão"
+      ],
+      "query": "(\"Botafogo-SP\" OR \"Botafogo de Ribeirão Preto\" OR \"Botafogo Ribeirão\" OR \"Pantera de Ribeirão\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:ponte preta",
+      "uf": "SP",
+      "short": "Ponte Preta",
+      "competitions": [
+        "Brasileirão Série C",
+        "Clubes da UF · SP"
+      ],
+      "name": "Ponte Preta",
+      "aliases": [
+        "Ponte Preta"
+      ],
+      "query": "(\"Ponte Preta\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:sao bernardo",
+      "uf": "SP",
+      "short": "São Bernardo",
+      "competitions": [
+        "Brasileirão Série B",
+        "Campeonato Paulista",
+        "Clubes da UF · SP"
+      ],
+      "name": "São Bernardo",
+      "aliases": [
+        "São Bernardo FC",
+        "São Bernardo",
+        "Tigre do ABC"
+      ],
+      "query": "(\"São Bernardo FC\" OR \"São Bernardo\" OR \"Tigre do ABC\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:ituano",
+      "uf": "SP",
+      "short": "Ituano",
+      "competitions": [
+        "Brasileirão Série C",
+        "Clubes da UF · SP"
+      ],
+      "name": "Ituano",
+      "aliases": [
+        "Ituano"
+      ],
+      "query": "(\"Ituano\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:guarani",
+      "uf": "SP",
+      "short": "Guarani",
+      "competitions": [
+        "Brasileirão Série C",
+        "Copa do Brasil",
+        "Campeonato Paulista",
+        "Clubes da UF · SP"
+      ],
+      "name": "Guarani",
+      "aliases": [
+        "Guarani",
+        "Guarani de Campinas",
+        "Bugre"
+      ],
+      "query": "(\"Guarani\" OR \"Guarani de Campinas\" OR \"Bugre\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:ferroviaria",
+      "uf": "SP",
+      "short": "Ferroviária",
+      "competitions": [
+        "Brasileirão Série B",
+        "Campeonato Paulista",
+        "Clubes da UF · SP"
+      ],
+      "name": "Ferroviária",
+      "aliases": [
+        "Ferroviária de Araraquara",
+        "Ferroviária",
+        "AFE"
+      ],
+      "query": "(\"Ferroviária de Araraquara\" OR \"Ferroviária\" OR \"AFE\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:inter de limeira",
+      "uf": "SP",
+      "short": "Inter de Limeira",
+      "competitions": [
+        "Brasileirão Série B",
+        "Clubes da UF · SP"
+      ],
+      "name": "Inter de Limeira",
+      "aliases": [
+        "Inter de Limeira",
+        "Internacional de Limeira"
+      ],
+      "query": "(\"Inter de Limeira\" OR \"Internacional de Limeira\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:portuguesa",
+      "uf": "SP",
+      "short": "Portuguesa",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Paulista",
+        "Clubes da UF · SP"
+      ],
+      "name": "Portuguesa-SP",
+      "aliases": [
+        "Portuguesa-SP",
+        "Portuguesa de Desportos",
+        "Portuguesa paulista",
+        "Lusa"
+      ],
+      "query": "(\"Portuguesa-SP\" OR \"Portuguesa de Desportos\" OR \"Portuguesa paulista\" OR \"Lusa\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:agua santa",
+      "uf": "SP",
+      "short": "Água Santa",
+      "competitions": [
+        "Clubes da UF · SP"
+      ],
+      "name": "Água Santa",
+      "aliases": [
+        "Água Santa"
+      ],
+      "query": "(\"Água Santa\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:velo clube",
+      "uf": "SP",
+      "short": "Velo Clube",
+      "competitions": [
+        "Brasileirão Série D",
+        "Clubes da UF · SP"
+      ],
+      "name": "Velo Clube",
+      "aliases": [
+        "Velo Clube"
+      ],
+      "query": "(\"Velo Clube\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:xv de piracicaba",
+      "uf": "SP",
+      "short": "XV de Piracicaba",
+      "competitions": [
+        "Brasileirão Série D",
+        "Clubes da UF · SP"
+      ],
+      "name": "XV de Piracicaba",
+      "aliases": [
+        "XV de Piracicaba"
+      ],
+      "query": "(\"XV de Piracicaba\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:santo andre",
+      "uf": "SP",
+      "short": "Santo André",
+      "competitions": [
+        "Clubes da UF · SP"
+      ],
+      "name": "Santo André",
+      "aliases": [
+        "Santo André"
+      ],
+      "query": "(\"Santo André\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:noroeste",
+      "uf": "SP",
+      "short": "Noroeste",
+      "competitions": [
+        "Campeonato Paulista",
+        "Clubes da UF · SP"
+      ],
+      "name": "Noroeste",
+      "aliases": [
+        "Noroeste"
+      ],
+      "query": "(\"Noroeste\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:monte azul",
+      "uf": "SP",
+      "short": "Monte Azul",
+      "competitions": [
+        "Clubes da UF · SP"
+      ],
+      "name": "Monte Azul",
+      "aliases": [
+        "Monte Azul"
+      ],
+      "query": "(\"Monte Azul\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:sao jose",
+      "uf": "SP",
+      "short": "São José",
+      "competitions": [
+        "Brasileirão Série D",
+        "Clubes da UF · SP"
+      ],
+      "name": "São José-SP",
+      "aliases": [
+        "São José-SP",
+        "São José SP"
+      ],
+      "query": "(\"São José-SP\" OR \"São José SP\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:primavera",
+      "uf": "SP",
+      "short": "Primavera",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Paulista",
+        "Clubes da UF · SP"
+      ],
+      "name": "Primavera (SP)",
+      "aliases": [
+        "Primavera-SP",
+        "Primavera de Indaiatuba",
+        "Primavera SAF"
+      ],
+      "query": "(\"Primavera-SP\" OR \"Primavera de Indaiatuba\" OR \"Primavera SAF\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:votuporanguense",
+      "uf": "SP",
+      "short": "Votuporanguense",
+      "competitions": [
+        "Clubes da UF · SP"
+      ],
+      "name": "Votuporanguense",
+      "aliases": [
+        "Votuporanguense"
+      ],
+      "query": "(\"Votuporanguense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:oeste",
+      "uf": "SP",
+      "short": "Oeste",
+      "competitions": [
+        "Clubes da UF · SP"
+      ],
+      "name": "Oeste",
+      "aliases": [
+        "Oeste"
+      ],
+      "query": "(\"Oeste\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:portuguesa santista",
+      "uf": "SP",
+      "short": "Portuguesa Santista",
+      "competitions": [
+        "Clubes da UF · SP"
+      ],
+      "name": "Portuguesa Santista",
+      "aliases": [
+        "Portuguesa Santista"
+      ],
+      "query": "(\"Portuguesa Santista\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:marilia",
+      "uf": "SP",
+      "short": "Marília",
+      "competitions": [
+        "Clubes da UF · SP"
+      ],
+      "name": "Marília",
+      "aliases": [
+        "Marília"
+      ],
+      "query": "(\"Marília\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "TO:tocantinopolis",
+      "uf": "TO",
+      "short": "Tocantinópolis",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Tocantinense",
+        "Clubes da UF · TO"
+      ],
+      "name": "Tocantinópolis",
+      "aliases": [
+        "Tocantinópolis"
+      ],
+      "query": "(\"Tocantinópolis\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "TO:capital",
+      "uf": "TO",
+      "short": "Capital",
+      "competitions": [
+        "Campeonato Tocantinense",
+        "Clubes da UF · TO"
+      ],
+      "name": "Capital-TO",
+      "aliases": [
+        "Capital-TO",
+        "Capital de Palmas"
+      ],
+      "query": "(\"Capital-TO\" OR \"Capital de Palmas\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "TO:uniao",
+      "uf": "TO",
+      "short": "União",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Tocantinense",
+        "Clubes da UF · TO"
+      ],
+      "name": "União Carmolandense",
+      "aliases": [
+        "União Carmolandense",
+        "União-TO"
+      ],
+      "query": "(\"União Carmolandense\" OR \"União-TO\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "TO:araguaina",
+      "uf": "TO",
+      "short": "Araguaína",
+      "competitions": [
+        "Campeonato Tocantinense",
+        "Clubes da UF · TO"
+      ],
+      "name": "Araguaína",
+      "aliases": [
+        "Araguaína"
+      ],
+      "query": "(\"Araguaína\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "TO:interporto",
+      "uf": "TO",
+      "short": "Interporto",
+      "competitions": [
+        "Clubes da UF · TO"
+      ],
+      "name": "Interporto",
+      "aliases": [
+        "Interporto"
+      ],
+      "query": "(\"Interporto\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AC:santa cruz",
+      "uf": "AC",
+      "short": "Santa Cruz",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Acreano",
+        "Clubes da UF · AC"
+      ],
+      "name": "Santa Cruz-AC",
+      "aliases": [
+        "Santa Cruz-AC",
+        "Santa Cruz AC"
+      ],
+      "query": "(\"Santa Cruz-AC\" OR \"Santa Cruz AC\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AP:sao jose",
+      "uf": "AP",
+      "short": "São José",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Amapaense",
+        "Clubes da UF · AP"
+      ],
+      "name": "São José-AP",
+      "aliases": [
+        "São José-AP",
+        "São José AP"
+      ],
+      "query": "(\"São José-AP\" OR \"São José AP\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AP:santos",
+      "uf": "AP",
+      "short": "Santos",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Amapaense",
+        "Clubes da UF · AP"
+      ],
+      "name": "Santos-AP",
+      "aliases": [
+        "Santos-AP",
+        "Santos AP"
+      ],
+      "query": "(\"Santos-AP\" OR \"Santos AP\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RO:rondoniense",
+      "uf": "RO",
+      "short": "Rondoniense",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Rondoniense",
+        "Clubes da UF · RO"
+      ],
+      "name": "Rondoniense",
+      "aliases": [
+        "Rondoniense"
+      ],
+      "query": "(\"Rondoniense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PI:atletico",
+      "uf": "PI",
+      "short": "Atlético",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Piauiense",
+        "Clubes da UF · PI"
+      ],
+      "name": "Atlético-PI",
+      "aliases": [
+        "Atlético-PI",
+        "Atlético PI"
+      ],
+      "query": "(\"Atlético-PI\" OR \"Atlético PI\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SE:desportiva aracaju",
+      "uf": "SE",
+      "short": "Desportiva Aracaju",
+      "competitions": [
+        "Brasileirão Série D",
+        "Clubes da UF · SE"
+      ],
+      "name": "Desportiva Aracaju",
+      "aliases": [
+        "Desportiva Aracaju"
+      ],
+      "query": "(\"Desportiva Aracaju\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "DF:sobradinho",
+      "uf": "DF",
+      "short": "Sobradinho",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Brasiliense",
+        "Clubes da UF · DF"
+      ],
+      "name": "Sobradinho",
+      "aliases": [
+        "Sobradinho"
+      ],
+      "query": "(\"Sobradinho\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:anapolina",
+      "uf": "GO",
+      "short": "Anapolina",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Goiano",
+        "Clubes da UF · GO"
+      ],
+      "name": "Anapolina",
+      "aliases": [
+        "Anapolina"
+      ],
+      "query": "(\"Anapolina\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:jataiense",
+      "uf": "GO",
+      "short": "Jataiense",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Goiano",
+        "Clubes da UF · GO"
+      ],
+      "name": "Jataiense",
+      "aliases": [
+        "Jataiense"
+      ],
+      "query": "(\"Jataiense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MS:bataguassu",
+      "uf": "MS",
+      "short": "Bataguassu",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Sul-Mato-Grossense",
+        "Clubes da UF · MS"
+      ],
+      "name": "Bataguassu",
+      "aliases": [
+        "Bataguassu"
+      ],
+      "query": "(\"Bataguassu\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MG:north",
+      "uf": "MG",
+      "short": "North",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Mineiro",
+        "Clubes da UF · MG"
+      ],
+      "name": "North",
+      "aliases": [
+        "North Esporte Clube",
+        "North de Montes Claros",
+        "North-MG",
+        "North Esporte"
+      ],
+      "query": "(\"North Esporte Clube\" OR \"North de Montes Claros\" OR \"North-MG\" OR \"North Esporte\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RJ:bangu",
+      "uf": "RJ",
+      "short": "Bangu",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Carioca",
+        "Clubes da UF · RJ"
+      ],
+      "name": "Bangu",
+      "aliases": [
+        "Bangu"
+      ],
+      "query": "(\"Bangu\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:capivariano",
+      "uf": "SP",
+      "short": "Capivariano",
+      "competitions": [
+        "Brasileirão Série D",
+        "Copa do Brasil",
+        "Campeonato Paulista",
+        "Clubes da UF · SP"
+      ],
+      "name": "Capivariano",
+      "aliases": [
+        "Capivariano"
+      ],
+      "query": "(\"Capivariano\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PR:foz do iguacu",
+      "uf": "PR",
+      "short": "Foz do Iguaçu",
+      "competitions": [
+        "Brasileirão Série D",
+        "Campeonato Paranaense",
+        "Clubes da UF · PR"
+      ],
+      "name": "Foz do Iguaçu",
+      "aliases": [
+        "Foz do Iguaçu"
+      ],
+      "query": "(\"Foz do Iguaçu\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RS:gramadense",
+      "uf": "RS",
+      "short": "Gramadense",
+      "competitions": [
+        "Brasileirão Série D",
+        "Clubes da UF · RS"
+      ],
+      "name": "Gramadense",
+      "aliases": [
+        "Gramadense"
+      ],
+      "query": "(\"Gramadense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:uniao sao joao",
+      "uf": "SP",
+      "short": "União São João",
+      "competitions": [
+        "Copa do Brasil",
+        "Clubes da UF · SP"
+      ],
+      "name": "União São João",
+      "aliases": [
+        "União São João"
+      ],
+      "query": "(\"União São João\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PA:capitao poco",
+      "uf": "PA",
+      "short": "Capitão Poço",
+      "competitions": [
+        "Copa do Brasil",
+        "Campeonato Paraense",
+        "Clubes da UF · PA"
+      ],
+      "name": "Capitão Poço",
+      "aliases": [
+        "Capitão Poço"
+      ],
+      "query": "(\"Capitão Poço\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MT:sport sinop",
+      "uf": "MT",
+      "short": "Sport Sinop",
+      "competitions": [
+        "Copa do Brasil",
+        "Campeonato Mato-Grossense",
+        "Clubes da UF · MT"
+      ],
+      "name": "Sport Sinop",
+      "aliases": [
+        "Sport Sinop"
+      ],
+      "query": "(\"Sport Sinop\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "TO:gurupi",
+      "uf": "TO",
+      "short": "Gurupi",
+      "competitions": [
+        "Copa do Brasil",
+        "Campeonato Tocantinense",
+        "Clubes da UF · TO"
+      ],
+      "name": "Gurupi",
+      "aliases": [
+        "Gurupi"
+      ],
+      "query": "(\"Gurupi\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MS:naviraiense",
+      "uf": "MS",
+      "short": "Naviraiense",
+      "competitions": [
+        "Copa do Brasil",
+        "Campeonato Sul-Mato-Grossense",
+        "Clubes da UF · MS"
+      ],
+      "name": "Naviraiense",
+      "aliases": [
+        "Naviraiense"
+      ],
+      "query": "(\"Naviraiense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AC:placido de castro",
+      "uf": "AC",
+      "short": "Plácido de Castro",
+      "competitions": [
+        "Campeonato Acreano",
+        "Clubes da UF · AC"
+      ],
+      "name": "Plácido de Castro",
+      "aliases": [
+        "Plácido de Castro"
+      ],
+      "query": "(\"Plácido de Castro\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AC:adesg",
+      "uf": "AC",
+      "short": "ADESG",
+      "competitions": [
+        "Campeonato Acreano",
+        "Clubes da UF · AC"
+      ],
+      "name": "ADESG",
+      "aliases": [
+        "ADESG"
+      ],
+      "query": "(\"ADESG\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AC:atletico acreano",
+      "uf": "AC",
+      "short": "Atlético Acreano",
+      "competitions": [
+        "Campeonato Acreano",
+        "Clubes da UF · AC"
+      ],
+      "name": "Atlético Acreano",
+      "aliases": [
+        "Atlético Acreano"
+      ],
+      "query": "(\"Atlético Acreano\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AL:coruripe",
+      "uf": "AL",
+      "short": "Coruripe",
+      "competitions": [
+        "Campeonato Alagoano",
+        "Clubes da UF · AL"
+      ],
+      "name": "Coruripe",
+      "aliases": [
+        "Coruripe"
+      ],
+      "query": "(\"Coruripe\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AL:sete de setembro",
+      "uf": "AL",
+      "short": "Sete de Setembro",
+      "competitions": [
+        "Campeonato Alagoano",
+        "Clubes da UF · AL"
+      ],
+      "name": "Sete de Setembro (AL)",
+      "aliases": [
+        "Sete de Setembro-AL",
+        "Sete de Setembro AL",
+        "Sete de Setembro (AL)"
+      ],
+      "query": "(\"Sete de Setembro-AL\" OR \"Sete de Setembro AL\" OR \"Sete de Setembro (AL)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AP:ypiranga",
+      "uf": "AP",
+      "short": "Ypiranga",
+      "competitions": [
+        "Campeonato Amapaense",
+        "Clubes da UF · AP"
+      ],
+      "name": "Ypiranga-AP",
+      "aliases": [
+        "Ypiranga-AP",
+        "Ypiranga AP"
+      ],
+      "query": "(\"Ypiranga-AP\" OR \"Ypiranga AP\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AP:portuguesa",
+      "uf": "AP",
+      "short": "Portuguesa",
+      "competitions": [
+        "Campeonato Amapaense",
+        "Clubes da UF · AP"
+      ],
+      "name": "Portuguesa (AP)",
+      "aliases": [
+        "Portuguesa-AP",
+        "Portuguesa AP",
+        "Portuguesa (AP)"
+      ],
+      "query": "(\"Portuguesa-AP\" OR \"Portuguesa AP\" OR \"Portuguesa (AP)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AP:rio norte",
+      "uf": "AP",
+      "short": "Rio Norte",
+      "competitions": [
+        "Campeonato Amapaense",
+        "Clubes da UF · AP"
+      ],
+      "name": "Rio Norte",
+      "aliases": [
+        "Rio Norte"
+      ],
+      "query": "(\"Rio Norte\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AM:fast clube",
+      "uf": "AM",
+      "short": "Fast Clube",
+      "competitions": [
+        "Campeonato Amazonense",
+        "Clubes da UF · AM"
+      ],
+      "name": "Fast Clube",
+      "aliases": [
+        "Fast Clube"
+      ],
+      "query": "(\"Fast Clube\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AM:jc",
+      "uf": "AM",
+      "short": "JC",
+      "competitions": [
+        "Campeonato Amazonense",
+        "Clubes da UF · AM"
+      ],
+      "name": "JC",
+      "aliases": [
+        "JC"
+      ],
+      "query": "(\"JC\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "AM:parintins",
+      "uf": "AM",
+      "short": "Parintins",
+      "competitions": [
+        "Campeonato Amazonense",
+        "Clubes da UF · AM"
+      ],
+      "name": "Parintins",
+      "aliases": [
+        "Parintins"
+      ],
+      "query": "(\"Parintins\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "BA:fluminense de feira",
+      "uf": "BA",
+      "short": "Fluminense de Feira",
+      "competitions": [
+        "Campeonato Baiano",
+        "Clubes da UF · BA"
+      ],
+      "name": "Fluminense de Feira",
+      "aliases": [
+        "Fluminense de Feira"
+      ],
+      "query": "(\"Fluminense de Feira\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "BA:galicia",
+      "uf": "BA",
+      "short": "Galícia",
+      "competitions": [
+        "Campeonato Baiano",
+        "Clubes da UF · BA"
+      ],
+      "name": "Galícia",
+      "aliases": [
+        "Galícia"
+      ],
+      "query": "(\"Galícia\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "BA:ssa",
+      "uf": "BA",
+      "short": "SSA",
+      "competitions": [
+        "Campeonato Baiano",
+        "Clubes da UF · BA"
+      ],
+      "name": "SSA",
+      "aliases": [
+        "SSA"
+      ],
+      "query": "(\"SSA\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:itapipoca",
+      "uf": "CE",
+      "short": "Itapipoca",
+      "competitions": [
+        "Campeonato Cearense",
+        "Clubes da UF · CE"
+      ],
+      "name": "Itapipoca",
+      "aliases": [
+        "Itapipoca"
+      ],
+      "query": "(\"Itapipoca\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "CE:maranguape",
+      "uf": "CE",
+      "short": "Maranguape",
+      "competitions": [
+        "Campeonato Cearense",
+        "Clubes da UF · CE"
+      ],
+      "name": "Maranguape",
+      "aliases": [
+        "Maranguape"
+      ],
+      "query": "(\"Maranguape\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "DF:canaa",
+      "uf": "DF",
+      "short": "Canaã",
+      "competitions": [
+        "Campeonato Brasiliense",
+        "Clubes da UF · DF"
+      ],
+      "name": "Canaã",
+      "aliases": [
+        "Canaã"
+      ],
+      "query": "(\"Canaã\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "DF:taguatinga",
+      "uf": "DF",
+      "short": "Taguatinga",
+      "competitions": [
+        "Campeonato Brasiliense",
+        "Clubes da UF · DF"
+      ],
+      "name": "Taguatinga",
+      "aliases": [
+        "Taguatinga"
+      ],
+      "query": "(\"Taguatinga\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "DF:samambaia",
+      "uf": "DF",
+      "short": "Samambaia",
+      "competitions": [
+        "Campeonato Brasiliense",
+        "Clubes da UF · DF"
+      ],
+      "name": "Samambaia",
+      "aliases": [
+        "Samambaia"
+      ],
+      "query": "(\"Samambaia\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "DF:paranoa",
+      "uf": "DF",
+      "short": "Paranoá",
+      "competitions": [
+        "Campeonato Brasiliense",
+        "Clubes da UF · DF"
+      ],
+      "name": "Paranoá",
+      "aliases": [
+        "Paranoá"
+      ],
+      "query": "(\"Paranoá\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "ES:estrela do norte",
+      "uf": "ES",
+      "short": "Estrela do Norte",
+      "competitions": [
+        "Campeonato Capixaba",
+        "Clubes da UF · ES"
+      ],
+      "name": "Estrela do Norte",
+      "aliases": [
+        "Estrela do Norte"
+      ],
+      "query": "(\"Estrela do Norte\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "ES:linhares",
+      "uf": "ES",
+      "short": "Linhares",
+      "competitions": [
+        "Campeonato Capixaba",
+        "Clubes da UF · ES"
+      ],
+      "name": "Linhares",
+      "aliases": [
+        "Linhares"
+      ],
+      "query": "(\"Linhares\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "ES:vilavelhense",
+      "uf": "ES",
+      "short": "Vilavelhense",
+      "competitions": [
+        "Campeonato Capixaba",
+        "Clubes da UF · ES"
+      ],
+      "name": "Vilavelhense",
+      "aliases": [
+        "Vilavelhense"
+      ],
+      "query": "(\"Vilavelhense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "ES:forte",
+      "uf": "ES",
+      "short": "Forte",
+      "competitions": [
+        "Campeonato Capixaba",
+        "Clubes da UF · ES"
+      ],
+      "name": "Forte",
+      "aliases": [
+        "Forte"
+      ],
+      "query": "(\"Forte\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:rio verde",
+      "uf": "GO",
+      "short": "Rio Verde",
+      "competitions": [
+        "Campeonato Goiano",
+        "Clubes da UF · GO"
+      ],
+      "name": "Rio Verde",
+      "aliases": [
+        "Rio Verde"
+      ],
+      "query": "(\"Rio Verde\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "GO:abecat ouvidorense",
+      "uf": "GO",
+      "short": "ABECAT Ouvidorense",
+      "competitions": [
+        "Campeonato Goiano",
+        "Clubes da UF · GO"
+      ],
+      "name": "ABECAT Ouvidorense",
+      "aliases": [
+        "ABECAT Ouvidorense"
+      ],
+      "query": "(\"ABECAT Ouvidorense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MA:araioses",
+      "uf": "MA",
+      "short": "Araioses",
+      "competitions": [
+        "Campeonato Maranhense",
+        "Clubes da UF · MA"
+      ],
+      "name": "Araioses",
+      "aliases": [
+        "Araioses"
+      ],
+      "query": "(\"Araioses\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MA:lago verde",
+      "uf": "MA",
+      "short": "Lago Verde",
+      "competitions": [
+        "Campeonato Maranhense",
+        "Clubes da UF · MA"
+      ],
+      "name": "Lago Verde",
+      "aliases": [
+        "Lago Verde"
+      ],
+      "query": "(\"Lago Verde\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MA:luminense",
+      "uf": "MA",
+      "short": "Luminense",
+      "competitions": [
+        "Campeonato Maranhense",
+        "Clubes da UF · MA"
+      ],
+      "name": "Luminense",
+      "aliases": [
+        "Luminense"
+      ],
+      "query": "(\"Luminense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MT:sinop",
+      "uf": "MT",
+      "short": "Sinop",
+      "competitions": [
+        "Campeonato Mato-Grossense",
+        "Clubes da UF · MT"
+      ],
+      "name": "Sinop",
+      "aliases": [
+        "Sinop"
+      ],
+      "query": "(\"Sinop\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MT:cacerense",
+      "uf": "MT",
+      "short": "Cacerense",
+      "competitions": [
+        "Campeonato Mato-Grossense",
+        "Clubes da UF · MT"
+      ],
+      "name": "Cacerense",
+      "aliases": [
+        "Cacerense"
+      ],
+      "query": "(\"Cacerense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MT:chapada",
+      "uf": "MT",
+      "short": "Chapada",
+      "competitions": [
+        "Campeonato Mato-Grossense",
+        "Clubes da UF · MT"
+      ],
+      "name": "Chapada",
+      "aliases": [
+        "Chapada"
+      ],
+      "query": "(\"Chapada\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MS:misto",
+      "uf": "MS",
+      "short": "Misto",
+      "competitions": [
+        "Campeonato Sul-Mato-Grossense",
+        "Clubes da UF · MS"
+      ],
+      "name": "Misto",
+      "aliases": [
+        "Misto"
+      ],
+      "query": "(\"Misto\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MS:aquidauanense",
+      "uf": "MS",
+      "short": "Aquidauanense",
+      "competitions": [
+        "Campeonato Sul-Mato-Grossense",
+        "Clubes da UF · MS"
+      ],
+      "name": "Aquidauanense",
+      "aliases": [
+        "Aquidauanense"
+      ],
+      "query": "(\"Aquidauanense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MS:comercial",
+      "uf": "MS",
+      "short": "Comercial",
+      "competitions": [
+        "Campeonato Sul-Mato-Grossense",
+        "Clubes da UF · MS"
+      ],
+      "name": "Comercial",
+      "aliases": [
+        "Comercial"
+      ],
+      "query": "(\"Comercial\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "MS:corumbaense",
+      "uf": "MS",
+      "short": "Corumbaense",
+      "competitions": [
+        "Campeonato Sul-Mato-Grossense",
+        "Clubes da UF · MS"
+      ],
+      "name": "Corumbaense",
+      "aliases": [
+        "Corumbaense"
+      ],
+      "query": "(\"Corumbaense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PA:sao raimundo",
+      "uf": "PA",
+      "short": "São Raimundo",
+      "competitions": [
+        "Campeonato Paraense",
+        "Clubes da UF · PA"
+      ],
+      "name": "São Raimundo (PA)",
+      "aliases": [
+        "São Raimundo-PA",
+        "São Raimundo PA",
+        "São Raimundo (PA)"
+      ],
+      "query": "(\"São Raimundo-PA\" OR \"São Raimundo PA\" OR \"São Raimundo (PA)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PA:amazonia",
+      "uf": "PA",
+      "short": "Amazônia",
+      "competitions": [
+        "Campeonato Paraense",
+        "Clubes da UF · PA"
+      ],
+      "name": "Amazônia",
+      "aliases": [
+        "Amazônia"
+      ],
+      "query": "(\"Amazônia\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PA:santa rosa",
+      "uf": "PA",
+      "short": "Santa Rosa",
+      "competitions": [
+        "Campeonato Paraense",
+        "Clubes da UF · PA"
+      ],
+      "name": "Santa Rosa",
+      "aliases": [
+        "Santa Rosa"
+      ],
+      "query": "(\"Santa Rosa\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PA:izabelense",
+      "uf": "PA",
+      "short": "Izabelense",
+      "competitions": [
+        "Campeonato Paraense",
+        "Clubes da UF · PA"
+      ],
+      "name": "Izabelense",
+      "aliases": [
+        "Izabelense"
+      ],
+      "query": "(\"Izabelense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PA:urumajo",
+      "uf": "PA",
+      "short": "Urumajó",
+      "competitions": [
+        "Campeonato Paraense",
+        "Clubes da UF · PA"
+      ],
+      "name": "Urumajó",
+      "aliases": [
+        "Urumajó"
+      ],
+      "query": "(\"Urumajó\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PB:atletico cajazeirense",
+      "uf": "PB",
+      "short": "Atlético Cajazeirense",
+      "competitions": [
+        "Campeonato Paraibano",
+        "Clubes da UF · PB"
+      ],
+      "name": "Atlético Cajazeirense",
+      "aliases": [
+        "Atlético Cajazeirense"
+      ],
+      "query": "(\"Atlético Cajazeirense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PB:santa rita",
+      "uf": "PB",
+      "short": "Santa Rita",
+      "competitions": [
+        "Campeonato Paraibano",
+        "Clubes da UF · PB"
+      ],
+      "name": "Santa Rita",
+      "aliases": [
+        "Santa Rita"
+      ],
+      "query": "(\"Santa Rita\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PB:esporte de patos",
+      "uf": "PB",
+      "short": "Esporte de Patos",
+      "competitions": [
+        "Campeonato Paraibano",
+        "Clubes da UF · PB"
+      ],
+      "name": "Esporte de Patos",
+      "aliases": [
+        "Esporte de Patos"
+      ],
+      "query": "(\"Esporte de Patos\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PB:cruzeiro",
+      "uf": "PB",
+      "short": "Cruzeiro",
+      "competitions": [
+        "Campeonato Paraibano",
+        "Clubes da UF · PB"
+      ],
+      "name": "Cruzeiro-PB",
+      "aliases": [
+        "Cruzeiro-PB",
+        "Cruzeiro PB"
+      ],
+      "query": "(\"Cruzeiro-PB\" OR \"Cruzeiro PB\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PR:paranavai",
+      "uf": "PR",
+      "short": "Paranavaí",
+      "competitions": [
+        "Campeonato Paranaense",
+        "Clubes da UF · PR"
+      ],
+      "name": "Paranavaí",
+      "aliases": [
+        "Paranavaí"
+      ],
+      "query": "(\"Paranavaí\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:vitoria das tabocas",
+      "uf": "PE",
+      "short": "Vitória das Tabocas",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Vitória das Tabocas",
+      "aliases": [
+        "Vitória das Tabocas"
+      ],
+      "query": "(\"Vitória das Tabocas\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:ibis",
+      "uf": "PE",
+      "short": "Íbis",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Íbis",
+      "aliases": [
+        "Íbis"
+      ],
+      "query": "(\"Íbis\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:jaguar",
+      "uf": "PE",
+      "short": "Jaguar",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Jaguar",
+      "aliases": [
+        "Jaguar"
+      ],
+      "query": "(\"Jaguar\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:america",
+      "uf": "PE",
+      "short": "América",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "América-PE",
+      "aliases": [
+        "América-PE",
+        "América PE"
+      ],
+      "query": "(\"América-PE\" OR \"América PE\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:atletico",
+      "uf": "PE",
+      "short": "Atlético",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Atlético-PE",
+      "aliases": [
+        "Atlético-PE",
+        "Atlético PE"
+      ],
+      "query": "(\"Atlético-PE\" OR \"Atlético PE\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:facilnet",
+      "uf": "PE",
+      "short": "Facilnet",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Facilnet",
+      "aliases": [
+        "Facilnet"
+      ],
+      "query": "(\"Facilnet\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:ypiranga",
+      "uf": "PE",
+      "short": "Ypiranga",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Ypiranga-PE",
+      "aliases": [
+        "Ypiranga-PE",
+        "Ypiranga PE"
+      ],
+      "query": "(\"Ypiranga-PE\" OR \"Ypiranga PE\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:belo jardim",
+      "uf": "PE",
+      "short": "Belo Jardim",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Belo Jardim",
+      "aliases": [
+        "Belo Jardim"
+      ],
+      "query": "(\"Belo Jardim\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:ipojuca",
+      "uf": "PE",
+      "short": "Ipojuca",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Ipojuca",
+      "aliases": [
+        "Ipojuca"
+      ],
+      "query": "(\"Ipojuca\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:centro limoeirense",
+      "uf": "PE",
+      "short": "Centro Limoeirense",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Centro Limoeirense",
+      "aliases": [
+        "Centro Limoeirense"
+      ],
+      "query": "(\"Centro Limoeirense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:serrano",
+      "uf": "PE",
+      "short": "Serrano",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Serrano",
+      "aliases": [
+        "Serrano"
+      ],
+      "query": "(\"Serrano\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:cha grande",
+      "uf": "PE",
+      "short": "Chã Grande",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Chã Grande",
+      "aliases": [
+        "Chã Grande"
+      ],
+      "query": "(\"Chã Grande\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:vera cruz",
+      "uf": "PE",
+      "short": "Vera Cruz",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Vera Cruz",
+      "aliases": [
+        "Vera Cruz"
+      ],
+      "query": "(\"Vera Cruz\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:pesqueira",
+      "uf": "PE",
+      "short": "Pesqueira",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Pesqueira",
+      "aliases": [
+        "Pesqueira"
+      ],
+      "query": "(\"Pesqueira\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:guarany",
+      "uf": "PE",
+      "short": "Guarany",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Guarany (PE)",
+      "aliases": [
+        "Guarany-PE",
+        "Guarany PE",
+        "Guarany (PE)"
+      ],
+      "query": "(\"Guarany-PE\" OR \"Guarany PE\" OR \"Guarany (PE)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:1o de maio",
+      "uf": "PE",
+      "short": "1º de Maio",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "1º de Maio",
+      "aliases": [
+        "1º de Maio"
+      ],
+      "query": "(\"1º de Maio\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:santa fe",
+      "uf": "PE",
+      "short": "Santa Fé",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Santa Fé",
+      "aliases": [
+        "Santa Fé"
+      ],
+      "query": "(\"Santa Fé\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:sete de setembro",
+      "uf": "PE",
+      "short": "Sete de Setembro",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Sete de Setembro (PE)",
+      "aliases": [
+        "Sete de Setembro-PE",
+        "Sete de Setembro PE",
+        "Sete de Setembro (PE)"
+      ],
+      "query": "(\"Sete de Setembro-PE\" OR \"Sete de Setembro PE\" OR \"Sete de Setembro (PE)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:ferroviario do cabo",
+      "uf": "PE",
+      "short": "Ferroviário do Cabo",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Ferroviário do Cabo",
+      "aliases": [
+        "Ferroviário do Cabo"
+      ],
+      "query": "(\"Ferroviário do Cabo\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:porto",
+      "uf": "PE",
+      "short": "Porto",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Porto (PE)",
+      "aliases": [
+        "Porto-PE",
+        "Porto PE",
+        "Porto (PE)"
+      ],
+      "query": "(\"Porto-PE\" OR \"Porto PE\" OR \"Porto (PE)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PE:aguia",
+      "uf": "PE",
+      "short": "Águia",
+      "competitions": [
+        "Campeonato Pernambucano",
+        "Clubes da UF · PE"
+      ],
+      "name": "Águia",
+      "aliases": [
+        "Águia"
+      ],
+      "query": "(\"Águia\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PI:oeirense",
+      "uf": "PI",
+      "short": "Oeirense",
+      "competitions": [
+        "Campeonato Piauiense",
+        "Clubes da UF · PI"
+      ],
+      "name": "Oeirense",
+      "aliases": [
+        "Oeirense"
+      ],
+      "query": "(\"Oeirense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PI:teresina esporte clube",
+      "uf": "PI",
+      "short": "Teresina Esporte Clube",
+      "competitions": [
+        "Campeonato Piauiense",
+        "Clubes da UF · PI"
+      ],
+      "name": "Teresina Esporte Clube",
+      "aliases": [
+        "Teresina Esporte Clube"
+      ],
+      "query": "(\"Teresina Esporte Clube\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "PI:flamengo",
+      "uf": "PI",
+      "short": "Flamengo",
+      "competitions": [
+        "Campeonato Piauiense",
+        "Clubes da UF · PI"
+      ],
+      "name": "Flamengo-PI",
+      "aliases": [
+        "Flamengo-PI",
+        "Flamengo PI"
+      ],
+      "query": "(\"Flamengo-PI\" OR \"Flamengo PI\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RJ:americano",
+      "uf": "RJ",
+      "short": "Americano",
+      "competitions": [
+        "Campeonato Carioca",
+        "Clubes da UF · RJ"
+      ],
+      "name": "Americano",
+      "aliases": [
+        "Americano"
+      ],
+      "query": "(\"Americano\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RN:alecrim",
+      "uf": "RN",
+      "short": "Alecrim",
+      "competitions": [
+        "Campeonato Potiguar",
+        "Clubes da UF · RN"
+      ],
+      "name": "Alecrim",
+      "aliases": [
+        "Alecrim"
+      ],
+      "query": "(\"Alecrim\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RN:palmeira",
+      "uf": "RN",
+      "short": "Palmeira",
+      "competitions": [
+        "Campeonato Potiguar",
+        "Clubes da UF · RN"
+      ],
+      "name": "Palmeira",
+      "aliases": [
+        "Palmeira"
+      ],
+      "query": "(\"Palmeira\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RN:qfc",
+      "uf": "RN",
+      "short": "QFC",
+      "competitions": [
+        "Campeonato Potiguar",
+        "Clubes da UF · RN"
+      ],
+      "name": "QFC",
+      "aliases": [
+        "QFC"
+      ],
+      "query": "(\"QFC\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RS:passo fundo",
+      "uf": "RS",
+      "short": "Passo Fundo",
+      "competitions": [
+        "Campeonato Gaúcho",
+        "Clubes da UF · RS"
+      ],
+      "name": "Passo Fundo",
+      "aliases": [
+        "Passo Fundo"
+      ],
+      "query": "(\"Passo Fundo\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RS:monsoon",
+      "uf": "RS",
+      "short": "Monsoon",
+      "competitions": [
+        "Campeonato Gaúcho",
+        "Clubes da UF · RS"
+      ],
+      "name": "Monsoon",
+      "aliases": [
+        "Monsoon"
+      ],
+      "query": "(\"Monsoon\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RO:genus",
+      "uf": "RO",
+      "short": "Genus",
+      "competitions": [
+        "Campeonato Rondoniense",
+        "Clubes da UF · RO"
+      ],
+      "name": "Genus",
+      "aliases": [
+        "Genus"
+      ],
+      "query": "(\"Genus\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RO:vilhena",
+      "uf": "RO",
+      "short": "Vilhena",
+      "competitions": [
+        "Campeonato Rondoniense",
+        "Clubes da UF · RO"
+      ],
+      "name": "Vilhena",
+      "aliases": [
+        "Vilhena"
+      ],
+      "query": "(\"Vilhena\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RO:rolim de moura",
+      "uf": "RO",
+      "short": "Rolim de Moura",
+      "competitions": [
+        "Campeonato Rondoniense",
+        "Clubes da UF · RO"
+      ],
+      "name": "Rolim de Moura",
+      "aliases": [
+        "Rolim de Moura"
+      ],
+      "query": "(\"Rolim de Moura\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RR:atletico roraima",
+      "uf": "RR",
+      "short": "Atlético Roraima",
+      "competitions": [
+        "Campeonato Roraimense",
+        "Clubes da UF · RR"
+      ],
+      "name": "Atlético Roraima",
+      "aliases": [
+        "Atlético Roraima"
+      ],
+      "query": "(\"Atlético Roraima\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "RR:real",
+      "uf": "RR",
+      "short": "Real",
+      "competitions": [
+        "Campeonato Roraimense",
+        "Clubes da UF · RR"
+      ],
+      "name": "Real",
+      "aliases": [
+        "Real"
+      ],
+      "query": "(\"Real\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SP:juventus",
+      "uf": "SP",
+      "short": "Juventus",
+      "competitions": [
+        "Campeonato Paulista",
+        "Clubes da UF · SP"
+      ],
+      "name": "Juventus (SP)",
+      "aliases": [
+        "Juventus-SP",
+        "Juventus SP",
+        "Juventus (SP)"
+      ],
+      "query": "(\"Juventus-SP\" OR \"Juventus SP\" OR \"Juventus (SP)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SE:maruinense",
+      "uf": "SE",
+      "short": "Maruinense",
+      "competitions": [
+        "Campeonato Sergipano",
+        "Clubes da UF · SE"
+      ],
+      "name": "Maruinense",
+      "aliases": [
+        "Maruinense"
+      ],
+      "query": "(\"Maruinense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SE:guarany",
+      "uf": "SE",
+      "short": "Guarany",
+      "competitions": [
+        "Campeonato Sergipano",
+        "Clubes da UF · SE"
+      ],
+      "name": "Guarany (SE)",
+      "aliases": [
+        "Guarany-SE",
+        "Guarany SE",
+        "Guarany (SE)"
+      ],
+      "query": "(\"Guarany-SE\" OR \"Guarany SE\" OR \"Guarany (SE)\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SE:frei paulistano",
+      "uf": "SE",
+      "short": "Frei Paulistano",
+      "competitions": [
+        "Campeonato Sergipano",
+        "Clubes da UF · SE"
+      ],
+      "name": "Frei Paulistano",
+      "aliases": [
+        "Frei Paulistano"
+      ],
+      "query": "(\"Frei Paulistano\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "SE:atletico gloriense",
+      "uf": "SE",
+      "short": "Atlético Gloriense",
+      "competitions": [
+        "Campeonato Sergipano",
+        "Clubes da UF · SE"
+      ],
+      "name": "Atlético Gloriense",
+      "aliases": [
+        "Atlético Gloriense"
+      ],
+      "query": "(\"Atlético Gloriense\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "TO:bela vista",
+      "uf": "TO",
+      "short": "Bela Vista",
+      "competitions": [
+        "Campeonato Tocantinense",
+        "Clubes da UF · TO"
+      ],
+      "name": "Bela Vista",
+      "aliases": [
+        "Bela Vista"
+      ],
+      "query": "(\"Bela Vista\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "TO:batalhao",
+      "uf": "TO",
+      "short": "Batalhão",
+      "competitions": [
+        "Campeonato Tocantinense",
+        "Clubes da UF · TO"
+      ],
+      "name": "Batalhão",
+      "aliases": [
+        "Batalhão"
+      ],
+      "query": "(\"Batalhão\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "TO:guarai",
+      "uf": "TO",
+      "short": "Guaraí",
+      "competitions": [
+        "Campeonato Tocantinense",
+        "Clubes da UF · TO"
+      ],
+      "name": "Guaraí",
+      "aliases": [
+        "Guaraí"
+      ],
+      "query": "(\"Guaraí\") futebol",
+      "logo": ""
+    },
+    {
+      "key": "competition:brasileirao serie a",
+      "uf": "",
+      "short": "Brasileirão Série A",
+      "name": "Notícias · Brasileirão Série A",
+      "competitions": [
+        "Brasileirão Série A"
+      ],
+      "aliases": [],
+      "query": "(\"Brasileirão Série A\" OR \"Campeonato Brasileiro Série A\") futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:brasileirao serie b",
+      "uf": "",
+      "short": "Brasileirão Série B",
+      "name": "Notícias · Brasileirão Série B",
+      "competitions": [
+        "Brasileirão Série B"
+      ],
+      "aliases": [],
+      "query": "(\"Brasileirão Série B\" OR \"Campeonato Brasileiro Série B\") futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:brasileirao serie c",
+      "uf": "",
+      "short": "Brasileirão Série C",
+      "name": "Notícias · Brasileirão Série C",
+      "competitions": [
+        "Brasileirão Série C"
+      ],
+      "aliases": [],
+      "query": "(\"Brasileirão Série C\" OR \"Campeonato Brasileiro Série C\") futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:brasileirao serie d",
+      "uf": "",
+      "short": "Brasileirão Série D",
+      "name": "Notícias · Brasileirão Série D",
+      "competitions": [
+        "Brasileirão Série D"
+      ],
+      "aliases": [],
+      "query": "(\"Brasileirão Série D\" OR \"Campeonato Brasileiro Série D\") futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa do brasil",
+      "uf": "",
+      "short": "Copa do Brasil",
+      "name": "Notícias · Copa do Brasil",
+      "competitions": [
+        "Copa do Brasil"
+      ],
+      "aliases": [],
+      "query": "\"Copa do Brasil\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato acreano",
+      "uf": "",
+      "short": "Campeonato Acreano",
+      "name": "Notícias · Campeonato Acreano",
+      "competitions": [
+        "Campeonato Acreano"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Acreano\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato alagoano",
+      "uf": "",
+      "short": "Campeonato Alagoano",
+      "name": "Notícias · Campeonato Alagoano",
+      "competitions": [
+        "Campeonato Alagoano"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Alagoano\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato amapaense",
+      "uf": "",
+      "short": "Campeonato Amapaense",
+      "name": "Notícias · Campeonato Amapaense",
+      "competitions": [
+        "Campeonato Amapaense"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Amapaense\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato amazonense",
+      "uf": "",
+      "short": "Campeonato Amazonense",
+      "name": "Notícias · Campeonato Amazonense",
+      "competitions": [
+        "Campeonato Amazonense"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Amazonense\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato baiano",
+      "uf": "",
+      "short": "Campeonato Baiano",
+      "name": "Notícias · Campeonato Baiano",
+      "competitions": [
+        "Campeonato Baiano"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Baiano\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato cearense",
+      "uf": "",
+      "short": "Campeonato Cearense",
+      "name": "Notícias · Campeonato Cearense",
+      "competitions": [
+        "Campeonato Cearense"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Cearense\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato brasiliense",
+      "uf": "",
+      "short": "Campeonato Brasiliense",
+      "name": "Notícias · Campeonato Brasiliense",
+      "competitions": [
+        "Campeonato Brasiliense"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Brasiliense\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato capixaba",
+      "uf": "",
+      "short": "Campeonato Capixaba",
+      "name": "Notícias · Campeonato Capixaba",
+      "competitions": [
+        "Campeonato Capixaba"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Capixaba\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato goiano",
+      "uf": "",
+      "short": "Campeonato Goiano",
+      "name": "Notícias · Campeonato Goiano",
+      "competitions": [
+        "Campeonato Goiano"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Goiano\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato maranhense",
+      "uf": "",
+      "short": "Campeonato Maranhense",
+      "name": "Notícias · Campeonato Maranhense",
+      "competitions": [
+        "Campeonato Maranhense"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Maranhense\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato mato-grossense",
+      "uf": "",
+      "short": "Campeonato Mato-Grossense",
+      "name": "Notícias · Campeonato Mato-Grossense",
+      "competitions": [
+        "Campeonato Mato-Grossense"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Mato-Grossense\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato sul-mato-grossense",
+      "uf": "",
+      "short": "Campeonato Sul-Mato-Grossense",
+      "name": "Notícias · Campeonato Sul-Mato-Grossense",
+      "competitions": [
+        "Campeonato Sul-Mato-Grossense"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Sul-Mato-Grossense\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato mineiro",
+      "uf": "",
+      "short": "Campeonato Mineiro",
+      "name": "Notícias · Campeonato Mineiro",
+      "competitions": [
+        "Campeonato Mineiro"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Mineiro\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato paraense",
+      "uf": "",
+      "short": "Campeonato Paraense",
+      "name": "Notícias · Campeonato Paraense",
+      "competitions": [
+        "Campeonato Paraense"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Paraense\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato paraibano",
+      "uf": "",
+      "short": "Campeonato Paraibano",
+      "name": "Notícias · Campeonato Paraibano",
+      "competitions": [
+        "Campeonato Paraibano"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Paraibano\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato paranaense",
+      "uf": "",
+      "short": "Campeonato Paranaense",
+      "name": "Notícias · Campeonato Paranaense",
+      "competitions": [
+        "Campeonato Paranaense"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Paranaense\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato pernambucano",
+      "uf": "",
+      "short": "Campeonato Pernambucano",
+      "name": "Notícias · Campeonato Pernambucano",
+      "competitions": [
+        "Campeonato Pernambucano"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Pernambucano\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato piauiense",
+      "uf": "",
+      "short": "Campeonato Piauiense",
+      "name": "Notícias · Campeonato Piauiense",
+      "competitions": [
+        "Campeonato Piauiense"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Piauiense\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato carioca",
+      "uf": "",
+      "short": "Campeonato Carioca",
+      "name": "Notícias · Campeonato Carioca",
+      "competitions": [
+        "Campeonato Carioca"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Carioca\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato potiguar",
+      "uf": "",
+      "short": "Campeonato Potiguar",
+      "name": "Notícias · Campeonato Potiguar",
+      "competitions": [
+        "Campeonato Potiguar"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Potiguar\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato gaucho",
+      "uf": "",
+      "short": "Campeonato Gaúcho",
+      "name": "Notícias · Campeonato Gaúcho",
+      "competitions": [
+        "Campeonato Gaúcho"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Gaúcho\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato rondoniense",
+      "uf": "",
+      "short": "Campeonato Rondoniense",
+      "name": "Notícias · Campeonato Rondoniense",
+      "competitions": [
+        "Campeonato Rondoniense"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Rondoniense\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato roraimense",
+      "uf": "",
+      "short": "Campeonato Roraimense",
+      "name": "Notícias · Campeonato Roraimense",
+      "competitions": [
+        "Campeonato Roraimense"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Roraimense\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato catarinense",
+      "uf": "",
+      "short": "Campeonato Catarinense",
+      "name": "Notícias · Campeonato Catarinense",
+      "competitions": [
+        "Campeonato Catarinense"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Catarinense\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato paulista",
+      "uf": "",
+      "short": "Campeonato Paulista",
+      "name": "Notícias · Campeonato Paulista",
+      "competitions": [
+        "Campeonato Paulista"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Paulista\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato sergipano",
+      "uf": "",
+      "short": "Campeonato Sergipano",
+      "name": "Notícias · Campeonato Sergipano",
+      "competitions": [
+        "Campeonato Sergipano"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Sergipano\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato tocantinense",
+      "uf": "",
+      "short": "Campeonato Tocantinense",
+      "name": "Notícias · Campeonato Tocantinense",
+      "competitions": [
+        "Campeonato Tocantinense"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Tocantinense\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:libertadores",
+      "uf": "",
+      "short": "Libertadores",
+      "name": "Notícias · Libertadores",
+      "competitions": [
+        "Libertadores"
+      ],
+      "aliases": [],
+      "query": "\"Libertadores\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa sul-americana",
+      "uf": "",
+      "short": "Copa Sul-Americana",
+      "name": "Notícias · Copa Sul-Americana",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "aliases": [],
+      "query": "\"Copa Sul-Americana\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:supercopa rei",
+      "uf": "",
+      "short": "Supercopa Rei",
+      "name": "Notícias · Supercopa Rei",
+      "competitions": [
+        "Supercopa Rei"
+      ],
+      "aliases": [],
+      "query": "\"Supercopa Rei\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa do nordeste",
+      "uf": "",
+      "short": "Copa do Nordeste",
+      "name": "Notícias · Copa do Nordeste",
+      "competitions": [
+        "Copa do Nordeste"
+      ],
+      "aliases": [],
+      "query": "\"Copa do Nordeste\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa verde",
+      "uf": "",
+      "short": "Copa Verde",
+      "name": "Notícias · Copa Verde",
+      "competitions": [
+        "Copa Verde"
+      ],
+      "aliases": [],
+      "query": "\"Copa Verde\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa norte",
+      "uf": "",
+      "short": "Copa Norte",
+      "name": "Notícias · Copa Norte",
+      "competitions": [
+        "Copa Norte"
+      ],
+      "aliases": [],
+      "query": "\"Copa Norte\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa centro-oeste",
+      "uf": "",
+      "short": "Copa Centro-Oeste",
+      "name": "Notícias · Copa Centro-Oeste",
+      "competitions": [
+        "Copa Centro-Oeste"
+      ],
+      "aliases": [],
+      "query": "\"Copa Centro-Oeste\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa sul-sudeste",
+      "uf": "",
+      "short": "Copa Sul-Sudeste",
+      "name": "Notícias · Copa Sul-Sudeste",
+      "competitions": [
+        "Copa Sul-Sudeste"
+      ],
+      "aliases": [],
+      "query": "\"Copa Sul-Sudeste\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:recopa sul-americana",
+      "uf": "",
+      "short": "Recopa Sul-Americana",
+      "name": "Notícias · Recopa Sul-Americana",
+      "competitions": [
+        "Recopa Sul-Americana"
+      ],
+      "aliases": [],
+      "query": "\"Recopa Sul-Americana\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa intercontinental da fifa",
+      "uf": "",
+      "short": "Copa Intercontinental da FIFA",
+      "name": "Notícias · Copa Intercontinental da FIFA",
+      "competitions": [
+        "Copa Intercontinental da FIFA"
+      ],
+      "aliases": [],
+      "query": "\"Copa Intercontinental\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:mundial de clubes da fifa",
+      "uf": "",
+      "short": "Mundial de Clubes da FIFA",
+      "name": "Notícias · Mundial de Clubes da FIFA",
+      "competitions": [
+        "Mundial de Clubes da FIFA"
+      ],
+      "aliases": [],
+      "query": "(\"Mundial de Clubes\" OR \"Copa do Mundo de Clubes\") futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:taca guanabara",
+      "uf": "",
+      "short": "Taça Guanabara",
+      "name": "Notícias · Taça Guanabara",
+      "competitions": [
+        "Taça Guanabara"
+      ],
+      "aliases": [],
+      "query": "\"Taça Guanabara\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:taca rio",
+      "uf": "",
+      "short": "Taça Rio",
+      "name": "Notícias · Taça Rio",
+      "competitions": [
+        "Taça Rio"
+      ],
+      "aliases": [],
+      "query": "\"Taça Rio\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa rio",
+      "uf": "",
+      "short": "Copa Rio",
+      "name": "Notícias · Copa Rio",
+      "competitions": [
+        "Copa Rio"
+      ],
+      "aliases": [],
+      "query": "\"Copa Rio\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa paulista",
+      "uf": "",
+      "short": "Copa Paulista",
+      "name": "Notícias · Copa Paulista",
+      "competitions": [
+        "Copa Paulista"
+      ],
+      "aliases": [],
+      "query": "\"Copa Paulista\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa santa catarina",
+      "uf": "",
+      "short": "Copa Santa Catarina",
+      "name": "Notícias · Copa Santa Catarina",
+      "competitions": [
+        "Copa Santa Catarina"
+      ],
+      "aliases": [],
+      "query": "\"Copa Santa Catarina\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa parana",
+      "uf": "",
+      "short": "Copa Paraná",
+      "name": "Notícias · Copa Paraná",
+      "competitions": [
+        "Copa Paraná"
+      ],
+      "aliases": [],
+      "query": "\"Copa Paraná\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa alagoas",
+      "uf": "",
+      "short": "Copa Alagoas",
+      "name": "Notícias · Copa Alagoas",
+      "competitions": [
+        "Copa Alagoas"
+      ],
+      "aliases": [],
+      "query": "\"Copa Alagoas\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa fgf",
+      "uf": "",
+      "short": "Copa FGF",
+      "name": "Notícias · Copa FGF",
+      "competitions": [
+        "Copa FGF"
+      ],
+      "aliases": [],
+      "query": "\"Copa FGF\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa espirito santo",
+      "uf": "",
+      "short": "Copa Espírito Santo",
+      "name": "Notícias · Copa Espírito Santo",
+      "competitions": [
+        "Copa Espírito Santo"
+      ],
+      "aliases": [],
+      "query": "\"Copa Espírito Santo\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa federacao gaucha",
+      "uf": "",
+      "short": "Copa Federação Gaúcha",
+      "name": "Notícias · Copa Federação Gaúcha",
+      "competitions": [
+        "Copa Federação Gaúcha"
+      ],
+      "aliases": [],
+      "query": "\"Copa Federação Gaúcha\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa fmf",
+      "uf": "",
+      "short": "Copa FMF",
+      "name": "Notícias · Copa FMF",
+      "competitions": [
+        "Copa FMF"
+      ],
+      "aliases": [],
+      "query": "\"Copa FMF\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:copa fares lopes",
+      "uf": "",
+      "short": "Copa Fares Lopes",
+      "name": "Notícias · Copa Fares Lopes",
+      "competitions": [
+        "Copa Fares Lopes"
+      ],
+      "aliases": [],
+      "query": "\"Copa Fares Lopes\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato carioca serie a2",
+      "uf": "",
+      "short": "Campeonato Carioca Série A2",
+      "name": "Notícias · Campeonato Carioca Série A2",
+      "competitions": [
+        "Campeonato Carioca Série A2"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Carioca Série A2\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato paulista serie a2",
+      "uf": "",
+      "short": "Campeonato Paulista Série A2",
+      "name": "Notícias · Campeonato Paulista Série A2",
+      "competitions": [
+        "Campeonato Paulista Série A2"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Paulista Série A2\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato paulista serie a3",
+      "uf": "",
+      "short": "Campeonato Paulista Série A3",
+      "name": "Notícias · Campeonato Paulista Série A3",
+      "competitions": [
+        "Campeonato Paulista Série A3"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Paulista Série A3\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato paulista serie a4",
+      "uf": "",
+      "short": "Campeonato Paulista Série A4",
+      "name": "Notícias · Campeonato Paulista Série A4",
+      "competitions": [
+        "Campeonato Paulista Série A4"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Paulista Série A4\" futebol",
+      "logo": "",
+      "kind": "competition"
+    },
+    {
+      "key": "competition:campeonato mineiro modulo ii",
+      "uf": "",
+      "short": "Campeonato Mineiro Módulo II",
+      "name": "Notícias · Campeonato Mineiro Módulo II",
+      "competitions": [
+        "Campeonato Mineiro Módulo II"
+      ],
+      "aliases": [],
+      "query": "\"Campeonato Mineiro Módulo II\" futebol",
+      "logo": "",
+      "kind": "competition"
+    }
+  ]
+}

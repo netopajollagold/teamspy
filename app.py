@@ -1,5 +1,6 @@
 import base64, binascii, hmac, json, sqlite3, threading, time, re, unicodedata, hashlib, urllib.request, urllib.parse, xml.etree.ElementTree as ET, webbrowser, os
 import socket, ipaddress, http.client, html as html_lib
+import instagram_monitor as ig
 from pathlib import Path
 from html.parser import HTMLParser
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -16,6 +17,13 @@ INTERVAL=120
 lock=threading.Lock()
 state={'running':False,'last':None,'next':None,'status':{},'started':None,'error':None}
 BOOT=time.time()
+social_state={"status":{},"last":None,"next":None,"running":False,"message":ig.config_status()}
+social_attempt={}
+social_pause=0
+CATALOG=json.loads((ROOT/'catalogo.json').read_text(encoding='utf-8'))
+priority={}
+last_attempt={}
+BATCH=12
 DEFAULT_BRAND={'title':'TEAMSPY · RADAR FUTEBOL','icon':'TS','custom':''}
 ICONS={'TS','⚽','🎯','📡','📊','🏆','🛡️','🦅'}
 MAX_ICON=250*1024
@@ -31,12 +39,74 @@ def init():
         if 'image' not in {r[1] for r in c.execute('PRAGMA table_info(news)')}: c.execute("ALTER TABLE news ADD COLUMN image TEXT NOT NULL DEFAULT ''")
         for column,definition in [('source_home',"TEXT NOT NULL DEFAULT ''"),('article_url',"TEXT NOT NULL DEFAULT ''"),('image_status',"TEXT NOT NULL DEFAULT ''"),('image_retry','REAL NOT NULL DEFAULT 0')]:
             if column not in {r[1] for r in c.execute('PRAGMA table_info(news)')}: c.execute(f'ALTER TABLE news ADD COLUMN {column} {definition}')
+        for column,definition in [('catalog_key',"TEXT NOT NULL DEFAULT ''"),('kind',"TEXT NOT NULL DEFAULT 'club'"),('uf',"TEXT NOT NULL DEFAULT ''"),('logo',"TEXT NOT NULL DEFAULT ''"),('aliases',"TEXT NOT NULL DEFAULT '[]'"),('logo_manual','INTEGER NOT NULL DEFAULT 0')]:
+            if column not in {r[1] for r in c.execute('PRAGMA table_info(teams)')}: c.execute(f'ALTER TABLE teams ADD COLUMN {column} {definition}')
+        c.execute('CREATE INDEX IF NOT EXISTS news_team_date ON news(team_id,published)')
         # Seed only on the first initialization, not after user removes all teams.
         c.execute('CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY)')
         c.execute('CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL)')
         if not c.execute("SELECT 1 FROM meta WHERE key='initialized'").fetchone():
             c.execute('INSERT INTO teams(name,query) VALUES (?,?)',('Volta Redonda','"Volta Redonda" futebol OR "Voltaço"'))
             c.execute("INSERT INTO meta VALUES ('initialized')")
+
+        seed_catalog(c)
+        if 'instagram' not in {r[1] for r in c.execute('PRAGMA table_info(teams)')}:
+            c.execute("ALTER TABLE teams ADD COLUMN instagram TEXT NOT NULL DEFAULT ''")
+        for column,definition in [('channel',"TEXT NOT NULL DEFAULT 'news'"),('caption',"TEXT NOT NULL DEFAULT ''"),('media_type',"TEXT NOT NULL DEFAULT ''"),('gallery',"TEXT NOT NULL DEFAULT '[]'"),('instagram_user',"TEXT NOT NULL DEFAULT ''")]:
+            if column not in {r[1] for r in c.execute('PRAGMA table_info(news)')}: c.execute(f'ALTER TABLE news ADD COLUMN {column} {definition}')
+        if not c.execute("SELECT 1 FROM meta WHERE key='instagram_v7'").fetchone():
+            c.executemany("UPDATE teams SET instagram=? WHERE catalog_key=? AND instagram=''",[(v,k) for k,v in ig.SEED.items()])
+            c.execute("INSERT INTO meta VALUES ('instagram_v7')")
+        c.execute('CREATE INDEX IF NOT EXISTS news_channel_date ON news(channel,published)')
+
+def key_name(s): return re.sub(r'[^a-z0-9]+',' ',norm(s)).strip()
+
+def seed_catalog(c):
+    if c.execute("SELECT 1 FROM meta WHERE key='catalog_v6_2027'").fetchone(): return
+    for t in CATALOG['teams']:
+        row=c.execute('SELECT * FROM teams WHERE catalog_key=? OR name=?',(t['key'],t['name'])).fetchone()
+        comps=', '.join(t['competitions'])
+        aliases=json.dumps(t['aliases'],ensure_ascii=False)
+        if row:
+            merged=', '.join(dict.fromkeys(x.strip() for x in (comps+','+row['competitions']).split(',') if x.strip()))
+            c.execute("UPDATE teams SET catalog_key=?,kind=?,uf=?,logo=CASE WHEN logo_manual=1 OR logo<>'' THEN logo ELSE ? END,aliases=?,competitions=? WHERE id=?",(t['key'],t.get('kind','club'),t['uf'],t['logo'],aliases,merged,row['id']))
+        else:
+            c.execute('INSERT INTO teams(name,query,competitions,catalog_key,kind,uf,logo,aliases) VALUES (?,?,?,?,?,?,?,?)',(t['name'],t['query'],comps,t['key'],t.get('kind','club'),t['uf'],t['logo'],aliases))
+    c.execute("INSERT INTO meta VALUES ('catalog_v6_2027')")
+
+def team_matches(t,title):
+    words=' '+key_name(title)+' '
+    aliases=json.loads(t.get('aliases') or '[]')
+    return any(' '+key_name(a)+' ' in words for a in aliases if key_name(a))
+
+def logo_loop():
+    # Exact name/alias matches only; do not guess between homonyms.
+    while True:
+        try:
+            with db() as c: teams=[dict(t) for t in c.execute("SELECT * FROM teams WHERE kind='club'")]
+            matches={}
+            for t in teams:
+                for a in set([t['name']]+json.loads(t['aliases'])):
+                    k=key_name(a)
+                    if k: matches.setdefault(k,set()).add(t['id'])
+            for league in ('bra.1','bra.2','bra.3','bra.4','bra.copa_do_brazil','bra.camp.carioca','bra.camp.paulista','bra.camp.mineiro','bra.camp.gaucho','bra.camp.baiano','bra.camp.pernambucano','bra.camp.cearense','bra.camp.paranaense','bra.camp.catarinense','bra.camp.goiano'):
+                try:
+                    url='https://site.api.espn.com/apis/site/v2/sports/soccer/'+league+'/teams?limit=500'
+                    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=10) as r: payload=json.loads(r.read(3_000_000))
+                    changes=[]
+                    for sport in payload.get('sports',[]):
+                        for lg in sport.get('leagues',[]):
+                            for item in lg.get('teams',[]):
+                                t=item.get('team',{}); ids=set()
+                                for n in (t.get('displayName',''),t.get('name',''),t.get('shortDisplayName','')):
+                                    if n: ids.update(matches.get(key_name(n),set()))
+                                logo=next((x.get('href','') for x in t.get('logos',[]) if x.get('href','').startswith('https://a.espncdn.com/')), '')
+                                if len(ids)==1 and logo: changes.append((logo,next(iter(ids))))
+                    with db() as c: c.executemany("UPDATE teams SET logo=? WHERE id=? AND logo='' AND logo_manual=0",changes)
+                except Exception: pass
+                time.sleep(1)
+        except Exception: pass
+        time.sleep(86400)
 
 def get_brand(c):
     row=c.execute("SELECT value FROM settings WHERE key='brand'").fetchone()
@@ -320,7 +390,7 @@ def image_loop():
         try:
             with db() as c:
                 # Rotate by oldest attempt; prioritize fresh stories with no attempt.
-                row=c.execute("SELECT id,title,url,source_home,article_url FROM news WHERE image='' AND image_retry<=? ORDER BY COALESCE(published,found) DESC LIMIT 1",(time.time(),)).fetchone()
+                row=c.execute("SELECT id,title,url,source_home,article_url FROM news WHERE channel='news' AND image='' AND image_retry<=? ORDER BY COALESCE(published,found) DESC LIMIT 1",(time.time(),)).fetchone()
             if not row: time.sleep(15); continue
             row=dict(row)
             image,article,result=enrich_one(row)
@@ -341,6 +411,8 @@ def fetch(team):
         req=urllib.request.Request(feed_url(team['query']),headers={'User-Agent':'Mozilla/5.0 (compatible; RadarFutebol/1.0)','Accept':'application/rss+xml, application/xml, text/xml'})
         with urllib.request.urlopen(req,timeout=18) as r: data=r.read(4_000_000)
         rows=parse_feed(data,tid)
+        if team.get('kind')=='club' and team.get('catalog_key'):
+            rows=[r for r in rows if team_matches(team,r[2])]
         with db() as c:
             if not c.execute('SELECT 1 FROM teams WHERE id=?',(tid,)).fetchone(): return tid,{'ok':True,'count':0,'new':0}
             new=store_rows(c,rows)
@@ -350,9 +422,21 @@ def fetch(team):
 def refresh():
     try:
         with db() as c: teams=[dict(x) for x in c.execute('SELECT * FROM teams')]
-        with ThreadPoolExecutor(max_workers=5) as pool: results=dict(pool.map(fetch,teams))
+        with lock:
+            ts=time.time()
+            for k in list(priority):
+                if priority[k]<ts: priority.pop(k,None)
+            ordered=sorted(teams,key=lambda t:(last_attempt.get(t['id'],0),t['id']))
+            preferred=[t for t in ordered if t['id'] in priority]
+            background=[t for t in ordered if t['id'] not in priority]
+            batch=preferred[:8]+background[:BATCH-min(8,len(preferred))]
+            used={t['id'] for t in batch}
+            batch+=( [t for t in ordered if t['id'] not in used][:BATCH-len(batch)] )
+            for t in batch: last_attempt[t['id']]=ts
+        with ThreadPoolExecutor(max_workers=5) as pool: results=dict(pool.map(fetch,batch))
+        with db() as c: c.execute('DELETE FROM news WHERE found < ?',(datetime.fromtimestamp(time.time()-14*86400,timezone.utc).isoformat(),))
         images=ge_enrich() if teams else {'ok':True,'count':0}
-        with lock: state['images']=images; state['status']=results; state['last']=now(); state['next']=time.time()+INTERVAL; state['error']=None
+        with lock: state['images']=images; state['status'].update(results); state['batch_status']=results; state['last']=now(); state['next']=time.time()+INTERVAL; state['error']=None
     except Exception as e:
         with lock: state['error']=str(e); state['next']=time.time()+INTERVAL
     finally:
@@ -370,6 +454,49 @@ def loop():
         if due: start_refresh()
         time.sleep(2)
 
+def social_once():
+    global social_pause
+    if not ig.ready(): return
+    with db() as c: teams=[dict(t) for t in c.execute("SELECT id,name,instagram FROM teams WHERE kind='club' AND instagram<>''")]
+    if not teams:
+        with lock: social_state['message']='Nenhum perfil cadastrado'
+        return
+    stamp=time.time()
+    with lock:
+        if stamp<social_pause: return
+        # Oldest checked profile first; alternate priority and other profiles to avoid starvation.
+        ordered=sorted(teams,key=lambda t:(social_attempt.get(t['id'],0),t['id']))
+        preferred=[t for t in ordered if priority.get(t['id'],0)>stamp]
+        use_priority=len(social_attempt)==0 or int(stamp/ig.INTERVAL)%2==0
+        team=(preferred or ordered)[0] if use_priority else ordered[0]
+        social_attempt[team['id']]=stamp; social_state['running']=True; social_state['message']='Consultando @'+team['instagram']
+    try:
+        rows=ig.normalize_posts(ig.fetch_profile(team['instagram']),team,category)
+        with db() as c:
+            current=c.execute('SELECT instagram FROM teams WHERE id=?',(team['id'],)).fetchone()
+            if current and current[0]==team['instagram']:
+                for r in rows:
+                    c.execute("""INSERT INTO news(id,team_id,title,source,url,published,found,category,image,caption,media_type,gallery,instagram_user,channel) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'instagram') ON CONFLICT(id) DO UPDATE SET title=excluded.title,caption=excluded.caption,category=excluded.category,image=excluded.image,gallery=excluded.gallery,media_type=excluded.media_type""",r)
+        result={'ok':True,'count':len(rows),'at':now(),'user':team['instagram']}
+        message='Instagram: última consulta concluída'
+    except ig.MetaError as e:
+        result={'ok':False,'error':e.label(),'at':now(),'user':team['instagram']}; message=e.label()
+        if e.code in (4,17,32,613,80004) or e.http==429: social_pause=time.time()+3600
+        elif e.code in (190,10,200,299) or e.http in (401,403): social_pause=time.time()+900
+    except Exception:
+        result={'ok':False,'error':'Falha ao processar publicações','at':now(),'user':team['instagram']}; message=result['error']
+    finally:
+        with lock:
+            social_state['running']=False; social_state['last']=now(); social_state['next']=max(time.time()+ig.INTERVAL,social_pause); social_state['message']=message; social_state['status'][team['id']]=result
+
+def social_loop():
+    while True:
+        try:
+            if ig.ready(): social_once()
+        except Exception:
+            with lock: social_state['message']='Falha temporária na coleta Instagram'; social_state['running']=False
+        time.sleep(ig.INTERVAL)
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
     def send_json(self,data,code=200):
@@ -382,11 +509,30 @@ class Handler(BaseHTTPRequestHandler):
             with db() as c: value=get_brand(c)['custom']
             if not value: return self.send_json({'error':'Sem imagem personalizada'},404)
             head,encoded=value.split(',',1); raw=base64.b64decode(encoded); self.send_response(200); self.send_header('Content-Type',head[5:].split(';')[0]); self.send_header('X-Content-Type-Options','nosniff'); self.send_header('Cache-Control','no-cache'); self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw); return
-        if self.path=='/api/data':
+        if urllib.parse.urlsplit(self.path).path=='/api/data':
             with db() as c:
-                brand=public_brand(get_brand(c)); teams=[dict(x) for x in c.execute('SELECT * FROM teams ORDER BY name')]; news=[dict(x) for x in c.execute('SELECT n.* FROM news n JOIN teams t ON t.id=n.team_id ORDER BY COALESCE(published,found) DESC LIMIT 2500')]
-            with lock: status=json.loads(json.dumps(state))
-            self.send_json({'teams':teams,'news':news,'state':status,'interval':INTERVAL,'brand':brand,'boot':BOOT,'server_time':time.time()}); return
+                brand=public_brand(get_brand(c)); teams=[dict(x) for x in c.execute('SELECT * FROM teams ORDER BY kind,name')]
+                q=urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+                comp=q.get('competition',[''])[0]; raw_ids=q.get('ids',[''])[0]; channel=q.get('channel',[''])[0]; channel=channel if channel in ('news','instagram') else ''
+                ids={int(x) for x in raw_ids.split(',')[:900] if x.isdigit() and len(x)<12}
+                scope=[t for t in teams if (not comp or comp in [x.strip() for x in t['competitions'].split(',')]) and (not ids or t['id'] in ids)]
+                if comp or ids:
+                    with lock:
+                        for t in scope: priority[t['id']]=time.time()+45
+                chosen=[t['id'] for t in scope]
+                news=[dict(x) for x in c.execute('SELECT * FROM news WHERE team_id IN ('+','.join('?' for _ in chosen)+')'+(' AND channel=?' if channel else '')+' ORDER BY COALESCE(published,found) DESC LIMIT 700',chosen+([channel] if channel else []))] if chosen else []
+                club_logos=[t for t in teams if t['kind']=='club']
+                lookup={t['id']:t for t in teams}
+                # For a generic tournament story use a crest only on a unique club match.
+                for n in news:
+                    t=lookup[n['team_id']]
+                    if n['channel']!='instagram' and t['kind']=='club' and t['catalog_key'] and not team_matches(t,n['title']): n['crest_suppress']=True
+                    if t['kind']=='competition':
+                        hits=[club for club in club_logos if comp in club['competitions'].split(', ') and team_matches(club,n['title'])] if comp else []
+                        if len(hits)==1 and hits[0]['logo']: n['crest']=hits[0]['logo']; n['crest_name']=hits[0]['name']
+            with lock: status=json.loads(json.dumps(state)); social=json.loads(json.dumps(social_state))
+            social.update({"configured":ig.ready(),"configuration":ig.config_status(),"profiles":sum(bool(t["instagram"]) for t in teams),"interval":ig.INTERVAL})
+            self.send_json({'teams':teams,'news':news,'state':status,'interval':INTERVAL,'brand':brand,'boot':BOOT,'server_time':time.time(),'competitions':CATALOG['competitions'],'season':CATALOG['season'],'batch':BATCH,'instagram':social}); return
         self.send_json({'error':'Não encontrado'},404)
     def do_POST(self):
         # All mutations require the server-side secret; read endpoints remain public.
@@ -410,11 +556,26 @@ class Handler(BaseHTTPRequestHandler):
                     name=str(data.get('name','')).strip()[:100]; query=str(data.get('query','')).strip()[:250]
                     if not name: raise ValueError('Informe o nome da equipe.')
                     query=query or '"'+name.replace('"','')+'" futebol'
-                    if c.execute('SELECT COUNT(*) FROM teams').fetchone()[0]>=30: raise ValueError('Limite de 30 equipes.')
+                    if c.execute('SELECT COUNT(*) FROM teams').fetchone()[0]>=850: raise ValueError('Limite de 850 fontes.')
                     c.execute('INSERT INTO teams(name,query,competitions) VALUES (?,?,?)',(name,query,competition_labels(data.get('competitions'))))
                 elif self.path=='/api/team_competitions':
                     tid=int(data['id']); changed=c.execute('UPDATE teams SET competitions=? WHERE id=?',(competition_labels(data.get('competitions')),tid)).rowcount
                     if not changed: raise ValueError('Equipe não encontrada.')
+                elif self.path=='/api/admin_check':
+                    pass
+                elif self.path=='/api/team_instagram':
+                    tid=int(data['id']); handle=ig.username(data.get('instagram',''))
+                    current=c.execute("SELECT instagram FROM teams WHERE id=? AND kind='club'",(tid,)).fetchone()
+                    if not current: raise ValueError('Clube não encontrado.')
+                    if current[0]!=handle:
+                        c.execute("DELETE FROM news WHERE team_id=? AND channel='instagram'",(tid,))
+                        c.execute('UPDATE teams SET instagram=? WHERE id=?',(handle,tid))
+                        with lock: social_attempt.pop(tid,None); social_state['status'].pop(tid,None)
+                elif self.path=='/api/team_logo':
+                    tid=int(data['id']); logo=str(data.get('logo','')).strip()
+                    parsed=urllib.parse.urlsplit(logo)
+                    if logo and (len(logo)>1000 or parsed.scheme!='https' or not parsed.hostname or parsed.username or parsed.password): raise ValueError('Use uma URL HTTPS pública de imagem.')
+                    if not c.execute("UPDATE teams SET logo=?,logo_manual=? WHERE id=? AND kind='club'",(logo,1 if logo else 0,tid)).rowcount: raise ValueError('Clube não encontrado.')
                 elif self.path=='/api/delete':
                     tid=int(data['id']); c.execute('DELETE FROM news WHERE team_id=?',(tid,)); c.execute('DELETE FROM teams WHERE id=?',(tid,))
                 elif self.path=='/api/seen': c.execute('UPDATE news SET seen=1 WHERE id=?',(str(data['id']),))
@@ -429,7 +590,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e: self.send_json({'error':str(e)},400)
 
 if __name__=='__main__':
-    init(); server=ThreadingHTTPServer((HOST,PORT),Handler); threading.Thread(target=loop,daemon=True).start(); threading.Thread(target=image_loop,daemon=True).start()
+    init(); server=ThreadingHTTPServer((HOST,PORT),Handler); threading.Thread(target=loop,daemon=True).start(); threading.Thread(target=image_loop,daemon=True).start(); threading.Thread(target=logo_loop,daemon=True).start(); threading.Thread(target=social_loop,daemon=True).start()
     print(f'RADAR FUTEBOL | porta {PORT}',flush=True)
     if HOST=='127.0.0.1' and os.environ.get('RADAR_OPEN_BROWSER')=='1': threading.Timer(0.8,lambda:webbrowser.open(f'http://127.0.0.1:{PORT}')).start()
     try: server.serve_forever()
