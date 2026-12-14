@@ -1,4 +1,5 @@
 import base64, binascii, hmac, json, sqlite3, threading, time, re, unicodedata, hashlib, urllib.request, urllib.parse, xml.etree.ElementTree as ET, webbrowser, os
+import socket, ipaddress, http.client, html as html_lib
 from pathlib import Path
 from html.parser import HTMLParser
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -28,6 +29,8 @@ def init():
         c.executescript('''CREATE TABLE IF NOT EXISTS teams(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT UNIQUE,query TEXT NOT NULL); CREATE TABLE IF NOT EXISTS news(id TEXT PRIMARY KEY,team_id INTEGER,title TEXT,source TEXT,url TEXT,published TEXT,found TEXT,category TEXT,seen INTEGER DEFAULT 0);''')
         if 'competitions' not in {r[1] for r in c.execute('PRAGMA table_info(teams)')}: c.execute("ALTER TABLE teams ADD COLUMN competitions TEXT NOT NULL DEFAULT ''")
         if 'image' not in {r[1] for r in c.execute('PRAGMA table_info(news)')}: c.execute("ALTER TABLE news ADD COLUMN image TEXT NOT NULL DEFAULT ''")
+        for column,definition in [('source_home',"TEXT NOT NULL DEFAULT ''"),('article_url',"TEXT NOT NULL DEFAULT ''"),('image_status',"TEXT NOT NULL DEFAULT ''"),('image_retry','REAL NOT NULL DEFAULT 0')]:
+            if column not in {r[1] for r in c.execute('PRAGMA table_info(news)')}: c.execute(f'ALTER TABLE news ADD COLUMN {column} {definition}')
         # Seed only on the first initialization, not after user removes all teams.
         c.execute('CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY)')
         c.execute('CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL)')
@@ -108,14 +111,15 @@ def parse_feed(raw,tid,default_source='Não informado'):
         except Exception: published=None
         # Stable per team and publisher/title even when Google changes the redirect.
         ident=hashlib.sha256(f'{tid}|{norm(source)}|{norm(title)}'.encode()).hexdigest()
-        result.append((ident,tid,title,source,url,published,now(),category(title),item_image(item)))
+        result.append((ident,tid,title,source,url,published,now(),category(title),item_image(item),item.find('source').get('url','') if item.find('source') is not None else ''))
     return result
 
 def store_rows(c,rows):
     before=c.total_changes
-    c.executemany('INSERT OR IGNORE INTO news(id,team_id,title,source,url,published,found,category,image) VALUES (?,?,?,?,?,?,?,?,?)',rows)
+    c.executemany('INSERT OR IGNORE INTO news(id,team_id,title,source,url,published,found,category,image,source_home) VALUES (?,?,?,?,?,?,?,?,?,?)',rows)
     added=c.total_changes-before
     c.executemany("UPDATE news SET image=? WHERE id=? AND image=''",[(r[8],r[0]) for r in rows if r[8]])
+    c.executemany("UPDATE news SET source_home=? WHERE id=? AND source_home=''",[(r[9],r[0]) for r in rows if r[9]])
     return added
 
 def ge_enrich():
@@ -129,6 +133,207 @@ def ge_enrich():
             c.executemany('UPDATE news SET image=? WHERE id=?',updates)
         return {'ok':True,'count':len(updates)}
     except Exception as e: return {'ok':False,'error':str(e)}
+
+# Image enrichment runs independently of RSS monitoring, one article at a time.
+# The URL decoder uses Google's undocumented public link-resolution protocol;
+# if the provider blocks it we back off rather than try to bypass restrictions.
+class ImageBlocked(Exception): pass
+
+class PublicHTTPS(http.client.HTTPSConnection):
+    def connect(self):
+        # Resolve once, reject internal/non-global addresses, connect to the checked IP.
+        addresses=socket.getaddrinfo(self.host,443,type=socket.SOCK_STREAM)
+        if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses):
+            raise ValueError('Endereço não público')
+        last=None
+        for family,kind,proto,_,addr in addresses:
+            sock=socket.socket(family,kind,proto); sock.settimeout(self.timeout)
+            try:
+                sock.connect(addr)
+                self.sock=self._context.wrap_socket(sock,server_hostname=self.host)
+                return
+            except OSError as e:
+                last=e; sock.close()
+        raise last or OSError('Sem conexão')
+
+def public_url(url):
+    u=urllib.parse.urlsplit(url)
+    if u.scheme=='http': u=u._replace(scheme='https')
+    if u.scheme!='https' or not u.hostname or u.username or u.password or u.port not in (None,443) or len(url)>4096: raise ValueError('URL inválida')
+    return u._replace(fragment='').geturl()
+
+def page_request(url, body=None, headers=None, google_only=False):
+    # Small bounded reads, HTTPS only, no credentials, check every redirect.
+    url=public_url(url)
+    for _ in range(4):
+        u=urllib.parse.urlsplit(url)
+        if google_only and u.hostname!='news.google.com': raise ImageBlocked('Google redirecionou para outra página')
+        conn=PublicHTTPS(u.hostname,timeout=7)
+        try:
+            h={'User-Agent':'Teamspy/5.0 (news preview)','Accept':'text/html, application/json','Accept-Language':'pt-BR,pt;q=0.9'}
+            h.update(headers or {})
+            conn.request('POST' if body is not None else 'GET',urllib.parse.urlunsplit(('', '', u.path or '/',u.query,'')),body=body,headers=h)
+            r=conn.getresponse()
+            if r.status in (301,302,303,307,308):
+                dest=r.getheader('Location')
+                if not dest: raise ValueError('Redirecionamento sem destino')
+                # Never forward RPC payload/headers to a publisher.
+                if body is not None: raise ImageBlocked('RPC redirecionado')
+                url=public_url(urllib.parse.urljoin(url,dest)); continue
+            if r.status in (403,429,503): raise ImageBlocked('HTTP '+str(r.status))
+            if r.status!=200: raise ValueError('HTTP '+str(r.status))
+            typ=(r.getheader('Content-Type') or '').lower()
+            if not any(x in typ for x in ('html','json','text/plain','javascript','xml')): raise ValueError('Conteúdo não textual')
+            data=r.read(1_500_000).decode('utf-8','replace')
+            return url,data
+        finally: conn.close()
+    raise ValueError('Muitos redirecionamentos')
+
+class ArticleParser(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.meta={}; self.scripts=[]; self.inside=False; self.buf=[]; self.signature=''; self.timestamp=''
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if a.get('data-n-a-sg') and a.get('data-n-a-ts'):
+            self.signature=a['data-n-a-sg']; self.timestamp=a['data-n-a-ts']
+        if tag=='meta':
+            key=(a.get('property') or a.get('name') or a.get('itemprop') or '').lower()
+            if key and a.get('content'): self.meta.setdefault(key,a['content'])
+        if tag=='script' and (a.get('type') or '').lower()=='application/ld+json': self.inside=True; self.buf=[]
+    def handle_data(self,data):
+        if self.inside: self.buf.append(data)
+    def handle_endtag(self,tag):
+        if tag=='script' and self.inside:
+            self.inside=False
+            try: self.scripts.append(json.loads(''.join(self.buf)))
+            except (ValueError,RecursionError): pass
+
+def article_nodes(obj,depth=0):
+    if depth>12: return
+    if isinstance(obj,list):
+        for i in obj: yield from article_nodes(i,depth+1)
+    elif isinstance(obj,dict):
+        kinds=obj.get('@type',[]); kinds=[kinds] if isinstance(kinds,str) else kinds
+        if isinstance(kinds,list) and any(isinstance(k,str) and k.lower().endswith(('article','blogposting')) for k in kinds): yield obj
+        for key in ('@graph','mainEntity','mainEntityOfPage'):
+            if key in obj: yield from article_nodes(obj[key],depth+1)
+
+def img_candidates(obj):
+    if isinstance(obj,str): yield obj
+    elif isinstance(obj,list):
+        for i in obj: yield from img_candidates(i)
+    elif isinstance(obj,dict):
+        for k in ('contentUrl','url'):
+            if isinstance(obj.get(k),str): yield obj[k]
+
+def article_photo(html,url):
+    p=ArticleParser(); p.feed(html)
+    candidates=[p.meta.get(k,'') for k in ('og:image:secure_url','og:image','og:image:url','twitter:image','twitter:image:src','image')]
+    for script in p.scripts:
+        for node in article_nodes(script): candidates.extend(img_candidates(node.get('image')))
+    for candidate in candidates:
+        if not candidate: continue
+        v=image_url(urllib.parse.urljoin(url,candidate))
+        if not v and candidate.startswith('http://'): v=image_url('https://'+candidate[7:])
+        if v: return v
+    return ''
+
+def rpc_result(raw):
+    # Responses may be preceded by anti-XSSI marker or a length line.
+    for line in raw.splitlines():
+        if not line.lstrip().startswith('['): continue
+        try: frames=json.loads(line)
+        except ValueError: continue
+        for frame in frames if isinstance(frames,list) else []:
+            if isinstance(frame,list) and len(frame)>2 and frame[:2]==['wrb.fr','Fbv4je'] and isinstance(frame[2],str):
+                item=json.loads(frame[2]);
+                if isinstance(item,list) and len(item)>1 and item[0]=='garturlres': return public_url(item[1])
+    raise ValueError('Google não retornou link original')
+
+def resolve_google(url):
+    u=urllib.parse.urlsplit(url)
+    if u.hostname!='news.google.com': return public_url(url)
+    token=u.path.rstrip('/').split('/')[-1]
+    if not re.fullmatch(r'[A-Za-z0-9_-]{10,3000}',token): raise ValueError('Link Google inválido')
+    # Legacy IDs sometimes contain an original URL in a protobuf field.
+    try:
+        raw=base64.urlsafe_b64decode(token+'='*(-len(token)%4))
+        if raw.startswith(b'\x08\x13\x22'):
+            n=0; pos=3; shift=0
+            while pos<len(raw) and shift<28:
+                b=raw[pos]; pos+=1; n|=(b&127)<<shift
+                if b<128: break
+                shift+=7
+            decoded=raw[pos:pos+n].decode('utf-8')
+            if decoded.startswith(('https://','http://')): return public_url(decoded)
+    except (ValueError,UnicodeError): pass
+    _,html=page_request('https://news.google.com/rss/articles/'+token+'?hl=pt-BR&gl=BR&ceid=BR:pt-419',google_only=True)
+    p=ArticleParser(); p.feed(html)
+    if not p.signature or not p.timestamp.isdigit(): raise ImageBlocked('Google não ofereceu metadados de resolução')
+    context=[['X','X',['X','X'],None,None,1,1,'BR:pt-419',None,1,None,None,None,None,None,0,1],'X','X',1,[1,1,1],1,1,None,0,0,None,0]
+    inner=json.dumps(['garturlreq',context,token,int(p.timestamp),p.signature])
+    body=urllib.parse.urlencode({'f.req':json.dumps([[['Fbv4je',inner]]])}).encode()
+    _,raw=page_request('https://news.google.com/_/DotsSplashUi/data/batchexecute',body,{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8','Origin':'https://news.google.com','Referer':'https://news.google.com/','X-Same-Domain':'1'},google_only=True)
+    return rpc_result(raw)
+
+def exact_title(s):
+    return re.sub(r'[^a-z0-9]+',' ',norm(html_lib.unescape(s))).strip()
+
+def publisher_search(row):
+    # Optional public WordPress REST API. Strict headline match, no guessed images.
+    if not row.get('source_home'): return ''
+    u=urllib.parse.urlsplit(public_url(row['source_home']))
+    if u.hostname=='news.google.com': return ''
+    # Only use this fallback for known WordPress-oriented publishers.
+    if not any(u.hostname==d or u.hostname.endswith('.'+d) for d in ('mantosdofutebol.com.br','futebolinterior.com.br')): return ''
+    endpoint=urllib.parse.urlunsplit(('https',u.netloc,'/wp-json/wp/v2/search',urllib.parse.urlencode({'search':row['title'],'subtype':'post','per_page':5}),''))
+    _,raw=page_request(endpoint)
+    for item in json.loads(raw):
+        if isinstance(item,dict) and exact_title(str(item.get('title','')))==exact_title(row['title']): return public_url(item['url'])
+    return ''
+
+image_google_pause=0
+
+def enrich_one(row):
+    global image_google_pause
+    dest=row.get('article_url') or ''
+    if not dest:
+        try: dest=publisher_search(row)
+        except Exception: pass
+    if not dest:
+        google=urllib.parse.urlsplit(row['url']).hostname=='news.google.com'
+        if google and time.time()<image_google_pause: return '', '', 'deferred'
+        try: dest=resolve_google(row['url'])
+        except ImageBlocked:
+            if google: image_google_pause=time.time()+1800
+            return '', '', 'blocked'
+        except Exception: return '', '', 'unavailable'
+    try:
+        final,html=page_request(dest)
+        image=article_photo(html,final)
+        return image,final,'ok' if image else 'unavailable'
+    except ImageBlocked: return '',dest,'blocked'
+    except Exception: return '',dest,'unavailable'
+
+def image_loop():
+    while True:
+        try:
+            with db() as c:
+                # Rotate by oldest attempt; prioritize fresh stories with no attempt.
+                row=c.execute("SELECT id,title,url,source_home,article_url FROM news WHERE image='' AND image_retry<=? ORDER BY COALESCE(published,found) DESC LIMIT 1",(time.time(),)).fetchone()
+            if not row: time.sleep(15); continue
+            row=dict(row)
+            image,article,result=enrich_one(row)
+            retry=time.time()+(1800 if result in ('blocked','deferred') else 21600)
+            with db() as c:
+                if image:
+                    c.execute("UPDATE news SET image=?,article_url=?,image_status='ok' WHERE url=? AND image=''",(image,article,row['url']))
+                else:
+                    c.execute("UPDATE news SET article_url=CASE WHEN ?<>'' THEN ? ELSE article_url END,image_status=?,image_retry=? WHERE url=? AND image=''",(article,article,result,retry,row['url']))
+            time.sleep(5)
+        except Exception as e:
+            print('Imagens:',type(e).__name__,str(e)[:140],flush=True); time.sleep(30)
+
 
 def fetch(team):
     tid=team['id']
@@ -224,7 +429,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e: self.send_json({'error':str(e)},400)
 
 if __name__=='__main__':
-    init(); server=ThreadingHTTPServer((HOST,PORT),Handler); threading.Thread(target=loop,daemon=True).start()
+    init(); server=ThreadingHTTPServer((HOST,PORT),Handler); threading.Thread(target=loop,daemon=True).start(); threading.Thread(target=image_loop,daemon=True).start()
     print(f'RADAR FUTEBOL | porta {PORT}',flush=True)
     if HOST=='127.0.0.1' and os.environ.get('RADAR_OPEN_BROWSER')=='1': threading.Timer(0.8,lambda:webbrowser.open(f'http://127.0.0.1:{PORT}')).start()
     try: server.serve_forever()
