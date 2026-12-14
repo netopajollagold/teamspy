@@ -1,0 +1,9 @@
+TEAMSPY V4.0 — ATUALIZAÇÃO
+1. Extraia o ZIP.
+2. No GitHub, abra netopajollagold/teamspy (main). Add file > Upload files.
+3. Envie somente app.py, index.html e tv.html para a raiz, substituindo os anteriores. Commit changes.
+4. No Render, confira o deploy automático. Se necessário: Manual Deploy > Deploy latest commit.
+5. Quando Live, abra o endereço já existente e pressione Ctrl+F5. A TV usa /tv.
+6. Administração > Identidade visual: altere o nome, escolha ícone ou envie um logo PNG/JPG/WebP (até 250 KB). Para voltar ao ícone padrão, marque Remover logo personalizado. Salve.
+7. O botão MONITORANDO exibe o status; se ficar sem resposta, clique em VOLTAR A MONITORAR. O painel também tenta automaticamente. Para forçar nova busca RSS quando online, use Atualizar agora na administração.
+Atenção: o Render Free entra em repouso após 15 min sem tráfego. O painel aberto realiza consultas a cada 10s quando o navegador está ativo, evitando normalmente a inatividade, mas não garante disponibilidade 24h. O armazenamento SQLite é temporário; deploys, repouso e reinicializações podem apagar configurações e histórico. Não altere o plano ou a chave administrativa.
