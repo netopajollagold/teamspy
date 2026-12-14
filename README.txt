@@ -1,19 +1,18 @@
-RADAR FUTEBOL V2 — WEB + MODO TV
+RADAR FUTEBOL — V2.1 / RENDER GRATUITO PARA TESTES
 
-O painel público (/) e o modo TV (/tv) consultam o mesmo servidor e o mesmo banco. A administração permite cadastrar/remover equipes e atualizar a coleta mediante chave. As leituras individuais ficam no navegador. A coleta RSS roda a cada 120 segundos após terminar a consulta; os navegadores atualizam a cada 10 segundos. O modo TV troca páginas de até 6 manchetes a cada 20 segundos. Usa Google Notícias RSS (não integra diretamente cada portal); atraso de indexação e indisponibilidade são possíveis.
+1. Extraia o ZIP. Crie um repositório no GitHub (https://github.com/new). Pode ser privado.
+2. No repositório, envie todos os arquivos extraídos para a raiz, sem enviar o ZIP. Confirme que app.py, Dockerfile, index.html, tv.html e render.yaml aparecem na raiz. Não envie arquivos .db ou senhas.
+3. Entre em https://dashboard.render.com/ com sua conta, conecte o GitHub e escolha New > Blueprint. Selecione o repositório criado. O render.yaml define um único Web Service Docker no plano Free. Confira que o custo mensal mostrado é zero antes de confirmar. Não adicione discos nem recursos pagos.
+4. Após o deploy bem-sucedido, abra o Web Service radar-futebol. Em Environment, visualize RADAR_ADMIN_KEY, gerada automaticamente pelo Render. Guarde a chave em local seguro; nunca a compartilhe com visitantes nem a envie no chat.
+5. Copie o domínio HTTPS que aparece no painel. A raiz / é o portal público; /tv é o modo televisão; /health é o teste técnico. No portal, clique Administração e informe a chave. Cadastre as equipes que deseja acompanhar. Não existe endereço público confirmado antes do deploy.
+6. Abra /tv no navegador da TV (ou em um computador conectado via HDMI). Ative tela cheia se suportado. Outros integrantes podem abrir o portal simultaneamente. A TV consulta o servidor a cada 10 segundos; a busca de notícias roda aproximadamente a cada 2 minutos enquanto o servidor estiver ativo.
 
-TESTAR NO WINDOWS
-1. Extraia os arquivos e instale Python 3 se necessário.
-2. Abra INICIAR_LOCAL.bat e defina uma chave de administração para a sessão.
-3. Abra http://127.0.0.1:8765 e clique em Administração. Para TV, abra /tv.
+LIMITES DO TESTE
+- A hospedagem gratuita pode suspender o serviço após 15 minutos sem tráfego de entrada e pode reiniciá-lo a qualquer momento. Enquanto a TV estiver ativa e fazendo consultas, há tráfego normal; não é garantia de funcionamento contínuo.
+- O banco SQLite está em /tmp: equipes cadastradas e histórico podem desaparecer após suspensão, reinício ou nova publicação. Mantenha uma lista das equipes para recadastrar. A versão gratuita não possui disco persistente. O Render oferece Postgres gratuito temporário, mas esta versão não está integrada a ele.
+- O plano gratuito tem limites de horas e tráfego. Consulte https://render.com/docs/free e acompanhe o uso no painel; não habilite recursos pagos para este teste.
+- Google Notícias RSS: atrasos de indexação, indisponibilidade e limites de coleta são possíveis. Não é integração direta com todos os portais.
+- Qualquer pessoa com o endereço público pode consultar notícias e equipes monitoradas. Não inclua informações internas/confidenciais. Somente a chave administrativa permite alterações.
+- Teste local de rotas e configuração realizado; publicação no Render, coleta externa e TV real ainda não validadas.
 
-PUBLICAR NA INTERNET (Railway, por exemplo)
-1. Envie os arquivos extraídos para um repositório GitHub (privado ou público; NÃO inclua a chave nem radar.db).
-2. No Railway, crie um projeto com Deploy from GitHub repo e selecione o repositório. O Dockerfile é detectado.
-3. Em Variables configure RADAR_ADMIN_KEY com uma chave longa e aleatória (32 ou mais caracteres). Configure HOST=0.0.0.0, RADAR_DB=/data/radar.db, PORT=8080.
-4. Adicione um volume persistente montado em /data ao serviço. Use uma única instância; o banco é SQLite e a coleta ocorre no mesmo processo. Configure o healthcheck /health se disponível. Escolha um plano que permita funcionamento contínuo, com sono/desligamento automático desativado.
-5. Gere o domínio público HTTPS em Networking (porta 8080). A URL criada pelo provedor é o painel; acrescente /tv para a televisão. Não há URL pública antes desse procedimento.
-6. Valide os status das fontes, o cadastro e persistência após um reinício e o modo TV no navegador real do aparelho.
-
-SEGURANÇA E LIMITAÇÕES
-Qualquer pessoa com a URL pública pode ler as manchetes e a lista de equipes; só a chave de administração permite alterações. Nunca compartilhe essa chave com os visitantes. Use HTTPS e não exponha informações internas confidenciais. Não há autenticação por usuário ou bloqueio de visualização nesta versão. A hospedagem pode ter custo; serviços grátis podem dormir e não oferecer persistência. Se a TV não suportar seu navegador ou tela cheia, utilize um computador conectado por HDMI. O monitoramento não garante cobertura integral nem publicação instantânea. Sem API paga para notícias.
+Documentação: https://render.com/docs/blueprint-spec
