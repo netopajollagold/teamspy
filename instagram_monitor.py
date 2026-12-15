@@ -31,8 +31,19 @@ def caption_key(value):
     text=''.join(c for c in text if not unicodedata.combining(c))
     return re.sub(r'[^a-z0-9]+',' ',text).strip()
 BLOCKED_PATTERN=re.compile(r'(?<![a-z0-9])(?:'+ '|'.join(re.escape(caption_key(t)) for t in BLOCKED_TERMS)+r')(?![a-z0-9])')
+# V14: conservative field-football filter for both channels. Reject explicit
+# non-football sport even when a club also mentions football in the same item.
+OTHER_SPORT=re.compile(r'\b(?:futebol americano|futebol de areia|beach soccer|flag football|nfl|super bowl|rugby|basquete|basquetebol|nba|nbb|flabasquete|basketball|volei|voleibol|volleyball|superliga|futsal|beisebol|baseball|hockey|hoquei|handebol|handball|natacao|nadador(?:a|es|as)?|polo aquatico|remo|remador(?:a|es|as)?|remadores|regata(?:s)?|canoagem|canoista(?:s)?|iatismo|vela olimpica|atletismo|maratona|triatlo|ciclismo|ginastica|jud[oô]|jiu jitsu|karate|taekwondo|boxe|mma|ufc|esgrima|tenis|tenis de mesa|badminton|surf|surfe|skate|hipismo|golfe|e sports|esports|esporte(?:s)? olimpico(?:s)?|modalidade(?:s)? olimpica(?:s)?|jogos olimpicos|paralimpiadas|olimpiadas)\b')
+# Generic words such as "atleta", "vitória", "treinamento", and "campeão"
+# alone do not identify the sport. Strong football or first-team evidence is required.
+FOOTBALL_SIGNAL=re.compile(r'\b(?:futebol|brasileirao|libertadores|sul americana|sulamericana|copa do brasil|copa do mundo de clubes|mundial de clubes|campeonato (?:carioca|paulista|mineiro|gaucho|baiano|pernambucano|cearense|paranaense|catarinense|goiano|potiguar|paraense|alagoano|sergipano|capixaba|acreano|amazonense|amapaense|brasiliense|maranhense|mato grossense|sul mato grossense|paraibano|piauiense|rondoniense|roraimense|tocantinense)|serie [abcd](?:[1234])?|goleiro(?:s)?|zagueiro(?:s)?|atacante(?:s)?|centroavante(?:s)?|lateral direito|lateral esquerdo|meio campista(?:s)?|volante(?:s)?|bola na rede|gol(?:s)?|goleada|impedimento|penalti(?:s)?|escanteio(?:s)?|gramado|campo de jogo|cartao amarelo|cartao vermelho|jogo treino|artilheiro(?:s)?|artilharia|janela de transferencias|elenco profissional|time profissional|comissao tecnica|treinador|tecnico do time|treino do elenco|elenco (?:inicia|retoma|se reapresenta|treina|segue|realiza)|contratacao|contratacoes|novo reforco|novos reforcos|reforco anunciado|escala(?:cao|coes)|lista de relacionados|relacionados para|pre temporada|departamento medico|camisa (?:9|10)|ferj|cbf|conmebol|fifa)\b')
+def football_only(value):
+    text=caption_key(value)
+    # Recognize common concatenated sport hashtags without matching arbitrary substrings.
+    if OTHER_SPORT.search(text) or re.search(r'\b(?:flavolei|flanatacao|flarem[oó]|flabasquete|basqueteflamengo|voleiflamengo|esportesolimpicos|futebolamericano|futsal[a-z0-9]*|basquete[a-z0-9]+|volei[a-z0-9]+)\b',text): return False
+    return bool(FOOTBALL_SIGNAL.search(text) or re.search(r'\b(?:brasileirao|libertadores|copadobrasil|futebol|carioca2027|paulistao)[a-z0-9]*\b',text))
 def blocked_caption(value):
-    return bool(BLOCKED_PATTERN.search(caption_key(value)))
+    return bool(BLOCKED_PATTERN.search(caption_key(value))) or not football_only(value)
 def post_key(team_id,mid):
     return hashlib.sha256(('ig:'+str(team_id)+':'+str(mid)).encode()).hexdigest()
 
@@ -87,7 +98,7 @@ validated=set()
 def request_profile(handle,fields,limit,include_count=False):
     selection='business_discovery.username('+handle+'){username,'+('media_count,' if include_count else '')+'media.limit('+str(limit)+'){'+fields+'}}'
     url='https://graph.facebook.com/'+VERSION+'/'+IG_ID+'?'+urllib.parse.urlencode({'fields':selection})
-    req=urllib.request.Request(url,headers={'Authorization':'Bearer '+TOKEN,'Accept':'application/json','User-Agent':'TEAMSPY/13.0'})
+    req=urllib.request.Request(url,headers={'Authorization':'Bearer '+TOKEN,'Accept':'application/json','User-Agent':'TEAMSPY/14.0'})
     try:
         with urllib.request.build_opener(NoRedirect()).open(req,timeout=20) as r: raw=json.loads(r.read(3_000_000))
     except urllib.error.HTTPError as e:

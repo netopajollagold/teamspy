@@ -23,7 +23,7 @@ social_priority={}
 social_retry={}
 social_pause=0
 SOCIAL_STEP=30
-APP_VERSION='13.0'
+APP_VERSION='14.0'
 social_next_request=0
 social_turn=0
 CATALOG=json.loads((ROOT/'catalogo.json').read_text(encoding='utf-8'))
@@ -541,7 +541,7 @@ def fetch(team):
     try:
         req=urllib.request.Request(feed_url(club_query(team)),headers={'User-Agent':'Mozilla/5.0 (compatible; RadarFutebol/1.0)','Accept':'application/rss+xml, application/xml, text/xml'})
         with urllib.request.urlopen(req,timeout=18) as r: data=r.read(4_000_000)
-        rows=parse_feed(data,tid)
+        rows=[r for r in parse_feed(data,tid) if ig.football_only(r[2])]
         if team.get('kind')=='club':
             rows=[r for r in rows if team_matches(team,r[2])]
         with db() as c:
@@ -651,7 +651,7 @@ def social_once():
                 for r in rows:
                     c.execute("""INSERT INTO news(id,team_id,title,source,url,published,found,category,image,caption,media_type,gallery,instagram_user,channel) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'instagram') ON CONFLICT(id) DO UPDATE SET title=excluded.title,caption=excluded.caption,category=excluded.category,image=CASE WHEN excluded.image<>'' THEN excluded.image ELSE news.image END,gallery=CASE WHEN excluded.gallery<>'[]' THEN excluded.gallery ELSE news.gallery END,media_type=excluded.media_type,relevance_ok=1""",r)
         result={'ok':True,'count':len(rows),'received':len(items),'blocked':len(blocked_ids),'at':now(),'user':team['instagram']}
-        message='@'+team['instagram']+': '+str(len(rows))+' publicações válidas de '+str(len(items))+' recebidas · '+str(len(blocked_ids))+' bloqueadas por palavras-chave'
+        message='@'+team['instagram']+': '+str(len(rows))+' publicações válidas de '+str(len(items))+' recebidas · '+str(len(blocked_ids))+' bloqueadas por conteúdo/palavras-chave'
     except ig.MetaError as e:
         result={'ok':False,'error':e.label(),'code':e.code,'http':e.http,'subcode':e.subcode,'at':now(),'user':team['instagram']}; message=e.label()
         if e.code in (4,17,32,613,80004) or e.http==429: social_pause=time.time()+3600
@@ -709,7 +709,7 @@ class Handler(BaseHTTPRequestHandler):
                     # Return the full collected history of this scope, strictly by publication date.
                     sql="SELECT * FROM news WHERE team_id IN ("+','.join('?' for _ in chosen)+") AND relevance_ok=1 AND julianday(published)>=julianday(?)"+(' AND channel=?' if channel else '')+" ORDER BY julianday(published) DESC,id ASC"
                     news=[dict(x) for x in c.execute(sql,args)]
-                    news=[n for n in news if n['channel']!='instagram' or not ig.blocked_caption(n['caption'] or n['title'])]
+                    news=[n for n in news if (not ig.blocked_caption(n['caption']) if n['channel']=='instagram' else ig.football_only(n['title']))]
                 club_logos=[t for t in teams if t['kind']=='club']
                 lookup={t['id']:t for t in teams}
                 # For a generic tournament story use a crest only on a unique club match.
