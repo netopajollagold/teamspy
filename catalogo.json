@@ -229,16 +229,16 @@
     {
       "name": "Libertadores",
       "group": "Internacionais",
-      "source": "https://ge.globo.com/mg/futebol/libertadores/noticia/2026/12/02/libertadores-2027-veja-todos-os-classificados-e-vagas-ainda-em-aberto.ghtml",
-      "note": "Clubes brasileiros classificados inicialmente em 02/12/2026; pode haver alterações.",
-      "count": 8
+      "source": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/14/vagas-libertadores-2027-cenarios.ghtm",
+      "note": "45 classificados identificados em 14/12/2026; 2 vagas ainda em aberto; perfis em expansão.",
+      "count": 45
     },
     {
       "name": "Copa Sul-Americana",
       "group": "Internacionais",
-      "source": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/copa-sul-americana/noticia/2026/12/02/copa-sul-americana-veja-os-times-classificados-para-a-edicao-de-2027.ghtml",
-      "note": "Clubes brasileiros classificados inicialmente em 02/12/2026; pode haver alterações.",
-      "count": 6
+      "source": "https://www.abcdoabc.com.br/sul-americana-2027-saiba-quem-vai-estar/",
+      "note": "40 classificados iniciais identificados em 13/12/2026; 4 vagas ainda em aberto; perfis em expansão.",
+      "count": 40
     },
     {
       "name": "Supercopa Rei",
@@ -397,16 +397,16 @@
     {
       "name": "Campeonato Paulista Série A2",
       "group": "Outras copas e divisões estaduais",
-      "source": "",
-      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
-      "count": 0
+      "source": "https://www.futebolpaulista.com.br/Noticias/Detalhe.aspx?Noticia=33490",
+      "note": "16 participantes divulgados pela FPF para 2027; perfis do Instagram em expansão.",
+      "count": 16
     },
     {
       "name": "Campeonato Paulista Série A3",
       "group": "Outras copas e divisões estaduais",
-      "source": "",
-      "note": "Busca direta pelo torneio; lista de participantes não validada nesta versão.",
-      "count": 0
+      "source": "https://www.futebolpaulista.com.br/Noticias/Detalhe.aspx?Noticia=33485",
+      "note": "16 participantes divulgados pela FPF para 2027; perfis do Instagram em expansão.",
+      "count": 16
     },
     {
       "name": "Campeonato Paulista Série A4",
@@ -595,7 +595,7 @@
       "group": "Clubes por estado",
       "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
       "note": "Clubes no catálogo desta UF; não significa participação na elite estadual.",
-      "count": 30
+      "count": 48
     },
     {
       "name": "Clubes da UF · SE",
@@ -4275,7 +4275,8 @@
       "short": "Ponte Preta",
       "competitions": [
         "Brasileirão Série C",
-        "Clubes da UF · SP"
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
       ],
       "name": "Ponte Preta",
       "aliases": [
@@ -4308,7 +4309,8 @@
       "short": "Ituano",
       "competitions": [
         "Brasileirão Série C",
-        "Clubes da UF · SP"
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
       ],
       "name": "Ituano",
       "aliases": [
@@ -4360,7 +4362,8 @@
       "short": "Inter de Limeira",
       "competitions": [
         "Brasileirão Série B",
-        "Clubes da UF · SP"
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
       ],
       "name": "Inter de Limeira",
       "aliases": [
@@ -4395,7 +4398,8 @@
       "uf": "SP",
       "short": "Água Santa",
       "competitions": [
-        "Clubes da UF · SP"
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
       ],
       "name": "Água Santa",
       "aliases": [
@@ -4410,7 +4414,8 @@
       "short": "Velo Clube",
       "competitions": [
         "Brasileirão Série D",
-        "Clubes da UF · SP"
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
       ],
       "name": "Velo Clube",
       "aliases": [
@@ -4425,7 +4430,8 @@
       "short": "XV de Piracicaba",
       "competitions": [
         "Brasileirão Série D",
-        "Clubes da UF · SP"
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
       ],
       "name": "XV de Piracicaba",
       "aliases": [
@@ -4439,7 +4445,8 @@
       "uf": "SP",
       "short": "Santo André",
       "competitions": [
-        "Clubes da UF · SP"
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
       ],
       "name": "Santo André",
       "aliases": [
@@ -4468,7 +4475,8 @@
       "uf": "SP",
       "short": "Monte Azul",
       "competitions": [
-        "Clubes da UF · SP"
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
       ],
       "name": "Monte Azul",
       "aliases": [
@@ -4483,7 +4491,8 @@
       "short": "São José",
       "competitions": [
         "Brasileirão Série D",
-        "Clubes da UF · SP"
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
       ],
       "name": "São José-SP",
       "aliases": [
@@ -4517,7 +4526,8 @@
       "uf": "SP",
       "short": "Votuporanguense",
       "competitions": [
-        "Clubes da UF · SP"
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
       ],
       "name": "Votuporanguense",
       "aliases": [
@@ -4529,15 +4539,18 @@
     {
       "key": "SP:oeste",
       "uf": "SP",
-      "short": "Oeste",
+      "short": "Osasco Sporting",
       "competitions": [
-        "Clubes da UF · SP"
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
       ],
-      "name": "Oeste",
+      "name": "Osasco Sporting (Oeste)",
       "aliases": [
-        "Oeste"
+        "Oeste",
+        "Osasco Sporting",
+        "Osasco Sporting FC"
       ],
-      "query": "(\"Oeste\") futebol",
+      "query": "(\"Osasco Sporting\" OR \"Oeste FC\") futebol",
       "logo": ""
     },
     {
@@ -4545,7 +4558,8 @@
       "uf": "SP",
       "short": "Portuguesa Santista",
       "competitions": [
-        "Clubes da UF · SP"
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
       ],
       "name": "Portuguesa Santista",
       "aliases": [
@@ -4559,7 +4573,8 @@
       "uf": "SP",
       "short": "Marília",
       "competitions": [
-        "Clubes da UF · SP"
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
       ],
       "name": "Marília",
       "aliases": [
@@ -4910,7 +4925,8 @@
       "short": "União São João",
       "competitions": [
         "Copa do Brasil",
-        "Clubes da UF · SP"
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
       ],
       "name": "União São João",
       "aliases": [
@@ -7119,6 +7135,2045 @@
       "query": "\"Campeonato Mineiro Módulo II\" futebol",
       "logo": "",
       "kind": "competition"
+    },
+    {
+      "key": "SP:linense",
+      "uf": "SP",
+      "short": "Linense",
+      "name": "Linense",
+      "aliases": [
+        "Linense"
+      ],
+      "query": "\"Linense\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
+      ]
+    },
+    {
+      "key": "SP:sertaozinho",
+      "uf": "SP",
+      "short": "Sertãozinho",
+      "name": "Sertãozinho",
+      "aliases": [
+        "Sertãozinho"
+      ],
+      "query": "\"Sertãozinho\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
+      ]
+    },
+    {
+      "key": "SP:taubate",
+      "uf": "SP",
+      "short": "Taubaté",
+      "name": "Taubaté",
+      "aliases": [
+        "Taubaté"
+      ],
+      "query": "\"Taubaté\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A2"
+      ]
+    },
+    {
+      "key": "SP:gremio prudente",
+      "uf": "SP",
+      "short": "Grêmio Prudente",
+      "name": "Grêmio Prudente",
+      "aliases": [
+        "Grêmio Prudente"
+      ],
+      "query": "\"Grêmio Prudente\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "SP:sao bento",
+      "uf": "SP",
+      "short": "São Bento-SP",
+      "name": "São Bento-SP",
+      "aliases": [
+        "São Bento-SP"
+      ],
+      "query": "\"São Bento-SP\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "SP:bandeirante",
+      "uf": "SP",
+      "short": "Bandeirante de Birigui",
+      "name": "Bandeirante de Birigui",
+      "aliases": [
+        "Bandeirante de Birigui"
+      ],
+      "query": "\"Bandeirante de Birigui\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "SP:catanduva",
+      "uf": "SP",
+      "short": "Catanduva FC",
+      "name": "Catanduva FC",
+      "aliases": [
+        "Catanduva FC"
+      ],
+      "query": "\"Catanduva FC\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "SP:ec sao bernardo",
+      "uf": "SP",
+      "short": "EC São Bernardo",
+      "name": "EC São Bernardo",
+      "aliases": [
+        "EC São Bernardo"
+      ],
+      "query": "\"EC São Bernardo\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "SP:francana",
+      "uf": "SP",
+      "short": "Francana",
+      "name": "Francana",
+      "aliases": [
+        "Francana"
+      ],
+      "query": "\"Francana\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "SP:itapirense",
+      "uf": "SP",
+      "short": "Itapirense",
+      "name": "Itapirense",
+      "aliases": [
+        "Itapirense"
+      ],
+      "query": "\"Itapirense\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "SP:paulista",
+      "uf": "SP",
+      "short": "Paulista de Jundiaí",
+      "name": "Paulista de Jundiaí",
+      "aliases": [
+        "Paulista de Jundiaí"
+      ],
+      "query": "\"Paulista de Jundiaí\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "SP:rio branco",
+      "uf": "SP",
+      "short": "Rio Branco de Americana",
+      "name": "Rio Branco de Americana",
+      "aliases": [
+        "Rio Branco de Americana"
+      ],
+      "query": "\"Rio Branco de Americana\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "SP:rio claro",
+      "uf": "SP",
+      "short": "Rio Claro FC",
+      "name": "Rio Claro FC",
+      "aliases": [
+        "Rio Claro FC"
+      ],
+      "query": "\"Rio Claro FC\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "SP:rio preto",
+      "uf": "SP",
+      "short": "Rio Preto EC",
+      "name": "Rio Preto EC",
+      "aliases": [
+        "Rio Preto EC"
+      ],
+      "query": "\"Rio Preto EC\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "SP:uniao barbarense",
+      "uf": "SP",
+      "short": "União Barbarense",
+      "name": "União Barbarense",
+      "aliases": [
+        "União Barbarense"
+      ],
+      "query": "\"União Barbarense\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "SP:xv de jau",
+      "uf": "SP",
+      "short": "XV de Jaú",
+      "name": "XV de Jaú",
+      "aliases": [
+        "XV de Jaú"
+      ],
+      "query": "\"XV de Jaú\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "SP:inter de bebedouro",
+      "uf": "SP",
+      "short": "Inter de Bebedouro",
+      "name": "Inter de Bebedouro",
+      "aliases": [
+        "Inter de Bebedouro"
+      ],
+      "query": "\"Inter de Bebedouro\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "SP:penapolense",
+      "uf": "SP",
+      "short": "Penapolense",
+      "name": "Penapolense",
+      "aliases": [
+        "Penapolense"
+      ],
+      "query": "\"Penapolense\" futebol",
+      "logo": "",
+      "competitions": [
+        "Clubes da UF · SP",
+        "Campeonato Paulista Série A3"
+      ]
+    },
+    {
+      "key": "INT-AR:boca juniors",
+      "uf": "INT-AR",
+      "short": "Boca Juniors",
+      "name": "Boca Juniors (Argentina)",
+      "aliases": [
+        "Boca Juniors"
+      ],
+      "query": "\"Boca Juniors\" fútbol Argentina",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Argentina"
+    },
+    {
+      "key": "INT-AR:river plate",
+      "uf": "INT-AR",
+      "short": "River Plate",
+      "name": "River Plate (Argentina)",
+      "aliases": [
+        "River Plate"
+      ],
+      "query": "\"River Plate\" fútbol Argentina",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Argentina"
+    },
+    {
+      "key": "INT-AR:rosario central",
+      "uf": "INT-AR",
+      "short": "Rosario Central",
+      "name": "Rosario Central (Argentina)",
+      "aliases": [
+        "Rosario Central"
+      ],
+      "query": "\"Rosario Central\" fútbol Argentina",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Argentina"
+    },
+    {
+      "key": "INT-AR:belgrano",
+      "uf": "INT-AR",
+      "short": "Belgrano",
+      "name": "Belgrano (Argentina)",
+      "aliases": [
+        "Belgrano"
+      ],
+      "query": "\"Belgrano\" fútbol Argentina",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Argentina"
+    },
+    {
+      "key": "INT-AR:platense",
+      "uf": "INT-AR",
+      "short": "Platense",
+      "name": "Platense (Argentina)",
+      "aliases": [
+        "Platense"
+      ],
+      "query": "\"Platense\" fútbol Argentina",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Argentina"
+    },
+    {
+      "key": "INT-AR:argentinos juniors",
+      "uf": "INT-AR",
+      "short": "Argentinos Juniors",
+      "name": "Argentinos Juniors (Argentina)",
+      "aliases": [
+        "Argentinos Juniors"
+      ],
+      "query": "\"Argentinos Juniors\" fútbol Argentina",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Argentina"
+    },
+    {
+      "key": "INT-AR:independiente rivadavia",
+      "uf": "INT-AR",
+      "short": "Independiente Rivadavia",
+      "name": "Independiente Rivadavia (Argentina)",
+      "aliases": [
+        "Independiente Rivadavia"
+      ],
+      "query": "\"Independiente Rivadavia\" fútbol Argentina",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Argentina"
+    },
+    {
+      "key": "INT-UY:penarol",
+      "uf": "INT-UY",
+      "short": "Peñarol",
+      "name": "Peñarol (Uruguai)",
+      "aliases": [
+        "Peñarol"
+      ],
+      "query": "\"Peñarol\" fútbol Uruguai",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Uruguai"
+    },
+    {
+      "key": "INT-UY:liverpool",
+      "uf": "INT-UY",
+      "short": "Liverpool Montevideo",
+      "name": "Liverpool Montevideo (Uruguai)",
+      "aliases": [
+        "Liverpool Montevideo"
+      ],
+      "query": "\"Liverpool Montevideo\" fútbol Uruguai",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Uruguai"
+    },
+    {
+      "key": "INT-UY:montevideo city torque",
+      "uf": "INT-UY",
+      "short": "Montevideo City Torque",
+      "name": "Montevideo City Torque (Uruguai)",
+      "aliases": [
+        "Montevideo City Torque"
+      ],
+      "query": "\"Montevideo City Torque\" fútbol Uruguai",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Uruguai"
+    },
+    {
+      "key": "INT-UY:nacional",
+      "uf": "INT-UY",
+      "short": "Nacional de Montevidéu",
+      "name": "Nacional de Montevidéu (Uruguai)",
+      "aliases": [
+        "Nacional de Montevidéu"
+      ],
+      "query": "\"Nacional de Montevidéu\" fútbol Uruguai",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Uruguai"
+    },
+    {
+      "key": "INT-CO:junior",
+      "uf": "INT-CO",
+      "short": "Junior Barranquilla",
+      "name": "Junior Barranquilla (Colômbia)",
+      "aliases": [
+        "Junior Barranquilla"
+      ],
+      "query": "\"Junior Barranquilla\" fútbol Colômbia",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Colômbia"
+    },
+    {
+      "key": "INT-CO:atletico nacional",
+      "uf": "INT-CO",
+      "short": "Atlético Nacional",
+      "name": "Atlético Nacional (Colômbia)",
+      "aliases": [
+        "Atlético Nacional"
+      ],
+      "query": "\"Atlético Nacional\" fútbol Colômbia",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Colômbia"
+    },
+    {
+      "key": "INT-CO:santa fe",
+      "uf": "INT-CO",
+      "short": "Independiente Santa Fe",
+      "name": "Independiente Santa Fe (Colômbia)",
+      "aliases": [
+        "Independiente Santa Fe"
+      ],
+      "query": "\"Independiente Santa Fe\" fútbol Colômbia",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Colômbia"
+    },
+    {
+      "key": "INT-EC:independiente del valle",
+      "uf": "INT-EC",
+      "short": "Independiente del Valle",
+      "name": "Independiente del Valle (Equador)",
+      "aliases": [
+        "Independiente del Valle"
+      ],
+      "query": "\"Independiente del Valle\" fútbol Equador",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Equador"
+    },
+    {
+      "key": "INT-EC:macara",
+      "uf": "INT-EC",
+      "short": "Macará",
+      "name": "Macará (Equador)",
+      "aliases": [
+        "Macará"
+      ],
+      "query": "\"Macará\" fútbol Equador",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Equador"
+    },
+    {
+      "key": "INT-EC:aucas",
+      "uf": "INT-EC",
+      "short": "Aucas",
+      "name": "Aucas (Equador)",
+      "aliases": [
+        "Aucas"
+      ],
+      "query": "\"Aucas\" fútbol Equador",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Equador"
+    },
+    {
+      "key": "INT-EC:universidad catolica",
+      "uf": "INT-EC",
+      "short": "Universidad Católica do Equador",
+      "name": "Universidad Católica do Equador (Equador)",
+      "aliases": [
+        "Universidad Católica do Equador"
+      ],
+      "query": "\"Universidad Católica do Equador\" fútbol Equador",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Equador"
+    },
+    {
+      "key": "INT-CL:colo colo",
+      "uf": "INT-CL",
+      "short": "Colo-Colo",
+      "name": "Colo-Colo (Chile)",
+      "aliases": [
+        "Colo-Colo"
+      ],
+      "query": "\"Colo-Colo\" fútbol Chile",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Chile"
+    },
+    {
+      "key": "INT-CL:universidad de chile",
+      "uf": "INT-CL",
+      "short": "Universidad de Chile",
+      "name": "Universidad de Chile (Chile)",
+      "aliases": [
+        "Universidad de Chile"
+      ],
+      "query": "\"Universidad de Chile\" fútbol Chile",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Chile"
+    },
+    {
+      "key": "INT-CL:coquimbo unido",
+      "uf": "INT-CL",
+      "short": "Coquimbo Unido",
+      "name": "Coquimbo Unido (Chile)",
+      "aliases": [
+        "Coquimbo Unido"
+      ],
+      "query": "\"Coquimbo Unido\" fútbol Chile",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Chile"
+    },
+    {
+      "key": "INT-PY:olimpia",
+      "uf": "INT-PY",
+      "short": "Olimpia",
+      "name": "Olimpia (Paraguai)",
+      "aliases": [
+        "Olimpia"
+      ],
+      "query": "\"Olimpia\" fútbol Paraguai",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Paraguai"
+    },
+    {
+      "key": "INT-PY:nacional",
+      "uf": "INT-PY",
+      "short": "Nacional do Paraguai",
+      "name": "Nacional do Paraguai (Paraguai)",
+      "aliases": [
+        "Nacional do Paraguai"
+      ],
+      "query": "\"Nacional do Paraguai\" fútbol Paraguai",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Paraguai"
+    },
+    {
+      "key": "INT-PY:libertad",
+      "uf": "INT-PY",
+      "short": "Libertad do Paraguai",
+      "name": "Libertad do Paraguai (Paraguai)",
+      "aliases": [
+        "Libertad do Paraguai"
+      ],
+      "query": "\"Libertad do Paraguai\" fútbol Paraguai",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Paraguai"
+    },
+    {
+      "key": "INT-PY:recoleta",
+      "uf": "INT-PY",
+      "short": "Recoleta",
+      "name": "Recoleta (Paraguai)",
+      "aliases": [
+        "Recoleta"
+      ],
+      "query": "\"Recoleta\" fútbol Paraguai",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Paraguai"
+    },
+    {
+      "key": "INT-BO:bolivar",
+      "uf": "INT-BO",
+      "short": "Bolívar",
+      "name": "Bolívar (Bolívia)",
+      "aliases": [
+        "Bolívar"
+      ],
+      "query": "\"Bolívar\" fútbol Bolívia",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Bolívia"
+    },
+    {
+      "key": "INT-BO:always ready",
+      "uf": "INT-BO",
+      "short": "Always Ready",
+      "name": "Always Ready (Bolívia)",
+      "aliases": [
+        "Always Ready"
+      ],
+      "query": "\"Always Ready\" fútbol Bolívia",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Bolívia"
+    },
+    {
+      "key": "INT-BO:the strongest",
+      "uf": "INT-BO",
+      "short": "The Strongest",
+      "name": "The Strongest (Bolívia)",
+      "aliases": [
+        "The Strongest"
+      ],
+      "query": "\"The Strongest\" fútbol Bolívia",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Bolívia"
+    },
+    {
+      "key": "INT-BO:real potosi",
+      "uf": "INT-BO",
+      "short": "Real Potosí",
+      "name": "Real Potosí (Bolívia)",
+      "aliases": [
+        "Real Potosí"
+      ],
+      "query": "\"Real Potosí\" fútbol Bolívia",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Bolívia"
+    },
+    {
+      "key": "INT-PE-INT:alianza lima",
+      "uf": "INT-PE-INT",
+      "short": "Alianza Lima",
+      "name": "Alianza Lima (Peru)",
+      "aliases": [
+        "Alianza Lima"
+      ],
+      "query": "\"Alianza Lima\" fútbol Peru",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Peru"
+    },
+    {
+      "key": "INT-PE-INT:universitario",
+      "uf": "INT-PE-INT",
+      "short": "Universitario de Deportes",
+      "name": "Universitario de Deportes (Peru)",
+      "aliases": [
+        "Universitario de Deportes"
+      ],
+      "query": "\"Universitario de Deportes\" fútbol Peru",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Peru"
+    },
+    {
+      "key": "INT-PE-INT:sport huancayo",
+      "uf": "INT-PE-INT",
+      "short": "Sport Huancayo",
+      "name": "Sport Huancayo (Peru)",
+      "aliases": [
+        "Sport Huancayo"
+      ],
+      "query": "\"Sport Huancayo\" fútbol Peru",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Peru"
+    },
+    {
+      "key": "INT-PE-INT:melgar",
+      "uf": "INT-PE-INT",
+      "short": "Melgar",
+      "name": "Melgar (Peru)",
+      "aliases": [
+        "Melgar"
+      ],
+      "query": "\"Melgar\" fútbol Peru",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Peru"
+    },
+    {
+      "key": "INT-VE:carabobo",
+      "uf": "INT-VE",
+      "short": "Carabobo",
+      "name": "Carabobo (Venezuela)",
+      "aliases": [
+        "Carabobo"
+      ],
+      "query": "\"Carabobo\" fútbol Venezuela",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Venezuela"
+    },
+    {
+      "key": "INT-VE:metropolitanos",
+      "uf": "INT-VE",
+      "short": "Metropolitanos",
+      "name": "Metropolitanos (Venezuela)",
+      "aliases": [
+        "Metropolitanos"
+      ],
+      "query": "\"Metropolitanos\" fútbol Venezuela",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Venezuela"
+    },
+    {
+      "key": "INT-VE:deportivo tachira",
+      "uf": "INT-VE",
+      "short": "Deportivo Táchira",
+      "name": "Deportivo Táchira (Venezuela)",
+      "aliases": [
+        "Deportivo Táchira"
+      ],
+      "query": "\"Deportivo Táchira\" fútbol Venezuela",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Venezuela"
+    },
+    {
+      "key": "INT-VE:deportivo la guaira",
+      "uf": "INT-VE",
+      "short": "Deportivo La Guaira",
+      "name": "Deportivo La Guaira (Venezuela)",
+      "aliases": [
+        "Deportivo La Guaira"
+      ],
+      "query": "\"Deportivo La Guaira\" fútbol Venezuela",
+      "logo": "",
+      "competitions": [
+        "Libertadores"
+      ],
+      "country": "Venezuela"
+    },
+    {
+      "key": "INT-AR:gimnasia la plata",
+      "uf": "INT-AR",
+      "short": "Gimnasia La Plata",
+      "name": "Gimnasia La Plata (Argentina)",
+      "aliases": [
+        "Gimnasia La Plata"
+      ],
+      "query": "\"Gimnasia La Plata\" fútbol Argentina",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Argentina"
+    },
+    {
+      "key": "INT-AR:velez sarsfield",
+      "uf": "INT-AR",
+      "short": "Vélez Sarsfield",
+      "name": "Vélez Sarsfield (Argentina)",
+      "aliases": [
+        "Vélez Sarsfield"
+      ],
+      "query": "\"Vélez Sarsfield\" fútbol Argentina",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Argentina"
+    },
+    {
+      "key": "INT-AR:instituto",
+      "uf": "INT-AR",
+      "short": "Instituto de Córdoba",
+      "name": "Instituto de Córdoba (Argentina)",
+      "aliases": [
+        "Instituto de Córdoba"
+      ],
+      "query": "\"Instituto de Córdoba\" fútbol Argentina",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Argentina"
+    },
+    {
+      "key": "INT-AR:lanus",
+      "uf": "INT-AR",
+      "short": "Lanús",
+      "name": "Lanús (Argentina)",
+      "aliases": [
+        "Lanús"
+      ],
+      "query": "\"Lanús\" fútbol Argentina",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Argentina"
+    },
+    {
+      "key": "INT-AR:estudiantes",
+      "uf": "INT-AR",
+      "short": "Estudiantes de La Plata",
+      "name": "Estudiantes de La Plata (Argentina)",
+      "aliases": [
+        "Estudiantes de La Plata"
+      ],
+      "query": "\"Estudiantes de La Plata\" fútbol Argentina",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Argentina"
+    },
+    {
+      "key": "INT-AR:barracas central",
+      "uf": "INT-AR",
+      "short": "Barracas Central",
+      "name": "Barracas Central (Argentina)",
+      "aliases": [
+        "Barracas Central"
+      ],
+      "query": "\"Barracas Central\" fútbol Argentina",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Argentina"
+    },
+    {
+      "key": "INT-BO:oriente petrolero",
+      "uf": "INT-BO",
+      "short": "Oriente Petrolero",
+      "name": "Oriente Petrolero (Bolívia)",
+      "aliases": [
+        "Oriente Petrolero"
+      ],
+      "query": "\"Oriente Petrolero\" fútbol Bolívia",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Bolívia"
+    },
+    {
+      "key": "INT-BO:aurora",
+      "uf": "INT-BO",
+      "short": "Aurora de Cochabamba",
+      "name": "Aurora de Cochabamba (Bolívia)",
+      "aliases": [
+        "Aurora de Cochabamba"
+      ],
+      "query": "\"Aurora de Cochabamba\" fútbol Bolívia",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Bolívia"
+    },
+    {
+      "key": "INT-BO:nacional potosi",
+      "uf": "INT-BO",
+      "short": "Nacional Potosí",
+      "name": "Nacional Potosí (Bolívia)",
+      "aliases": [
+        "Nacional Potosí"
+      ],
+      "query": "\"Nacional Potosí\" fútbol Bolívia",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Bolívia"
+    },
+    {
+      "key": "INT-BO:guabira",
+      "uf": "INT-BO",
+      "short": "Guabirá",
+      "name": "Guabirá (Bolívia)",
+      "aliases": [
+        "Guabirá"
+      ],
+      "query": "\"Guabirá\" fútbol Bolívia",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Bolívia"
+    },
+    {
+      "key": "INT-CL:deportes limache",
+      "uf": "INT-CL",
+      "short": "Deportes Limache",
+      "name": "Deportes Limache (Chile)",
+      "aliases": [
+        "Deportes Limache"
+      ],
+      "query": "\"Deportes Limache\" fútbol Chile",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Chile"
+    },
+    {
+      "key": "INT-CL:deportes la serena",
+      "uf": "INT-CL",
+      "short": "Deportes La Serena",
+      "name": "Deportes La Serena (Chile)",
+      "aliases": [
+        "Deportes La Serena"
+      ],
+      "query": "\"Deportes La Serena\" fútbol Chile",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Chile"
+    },
+    {
+      "key": "INT-CL:nublense",
+      "uf": "INT-CL",
+      "short": "Ñublense",
+      "name": "Ñublense (Chile)",
+      "aliases": [
+        "Ñublense"
+      ],
+      "query": "\"Ñublense\" fútbol Chile",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Chile"
+    },
+    {
+      "key": "INT-CO:independiente medellin",
+      "uf": "INT-CO",
+      "short": "Independiente Medellín",
+      "name": "Independiente Medellín (Colômbia)",
+      "aliases": [
+        "Independiente Medellín"
+      ],
+      "query": "\"Independiente Medellín\" fútbol Colômbia",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Colômbia"
+    },
+    {
+      "key": "INT-CO:deportivo cali",
+      "uf": "INT-CO",
+      "short": "Deportivo Cali",
+      "name": "Deportivo Cali (Colômbia)",
+      "aliases": [
+        "Deportivo Cali"
+      ],
+      "query": "\"Deportivo Cali\" fútbol Colômbia",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Colômbia"
+    },
+    {
+      "key": "INT-EC:barcelona",
+      "uf": "INT-EC",
+      "short": "Barcelona de Guayaquil",
+      "name": "Barcelona de Guayaquil (Equador)",
+      "aliases": [
+        "Barcelona de Guayaquil"
+      ],
+      "query": "\"Barcelona de Guayaquil\" fútbol Equador",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Equador"
+    },
+    {
+      "key": "INT-EC:libertad",
+      "uf": "INT-EC",
+      "short": "Libertad do Equador",
+      "name": "Libertad do Equador (Equador)",
+      "aliases": [
+        "Libertad do Equador"
+      ],
+      "query": "\"Libertad do Equador\" fútbol Equador",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Equador"
+    },
+    {
+      "key": "INT-EC:guayaquil city",
+      "uf": "INT-EC",
+      "short": "Guayaquil City",
+      "name": "Guayaquil City (Equador)",
+      "aliases": [
+        "Guayaquil City"
+      ],
+      "query": "\"Guayaquil City\" fútbol Equador",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Equador"
+    },
+    {
+      "key": "INT-PY:cerro porteno",
+      "uf": "INT-PY",
+      "short": "Cerro Porteño",
+      "name": "Cerro Porteño (Paraguai)",
+      "aliases": [
+        "Cerro Porteño"
+      ],
+      "query": "\"Cerro Porteño\" fútbol Paraguai",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Paraguai"
+    },
+    {
+      "key": "INT-PY:sportivo trinidense",
+      "uf": "INT-PY",
+      "short": "Sportivo Trinidense",
+      "name": "Sportivo Trinidense (Paraguai)",
+      "aliases": [
+        "Sportivo Trinidense"
+      ],
+      "query": "\"Sportivo Trinidense\" fútbol Paraguai",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Paraguai"
+    },
+    {
+      "key": "INT-PY:guarani",
+      "uf": "INT-PY",
+      "short": "Guaraní do Paraguai",
+      "name": "Guaraní do Paraguai (Paraguai)",
+      "aliases": [
+        "Guaraní do Paraguai"
+      ],
+      "query": "\"Guaraní do Paraguai\" fútbol Paraguai",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Paraguai"
+    },
+    {
+      "key": "INT-PY:sportivo ameliano",
+      "uf": "INT-PY",
+      "short": "Sportivo Ameliano",
+      "name": "Sportivo Ameliano (Paraguai)",
+      "aliases": [
+        "Sportivo Ameliano"
+      ],
+      "query": "\"Sportivo Ameliano\" fútbol Paraguai",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Paraguai"
+    },
+    {
+      "key": "INT-PE-INT:deportivo garcilaso",
+      "uf": "INT-PE-INT",
+      "short": "Deportivo Garcilaso",
+      "name": "Deportivo Garcilaso (Peru)",
+      "aliases": [
+        "Deportivo Garcilaso"
+      ],
+      "query": "\"Deportivo Garcilaso\" fútbol Peru",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Peru"
+    },
+    {
+      "key": "INT-PE-INT:sporting cristal",
+      "uf": "INT-PE-INT",
+      "short": "Sporting Cristal",
+      "name": "Sporting Cristal (Peru)",
+      "aliases": [
+        "Sporting Cristal"
+      ],
+      "query": "\"Sporting Cristal\" fútbol Peru",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Peru"
+    },
+    {
+      "key": "INT-PE-INT:cusco",
+      "uf": "INT-PE-INT",
+      "short": "Cusco FC",
+      "name": "Cusco FC (Peru)",
+      "aliases": [
+        "Cusco FC"
+      ],
+      "query": "\"Cusco FC\" fútbol Peru",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Peru"
+    },
+    {
+      "key": "INT-PE-INT:cienciano",
+      "uf": "INT-PE-INT",
+      "short": "Cienciano",
+      "name": "Cienciano (Peru)",
+      "aliases": [
+        "Cienciano"
+      ],
+      "query": "\"Cienciano\" fútbol Peru",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Peru"
+    },
+    {
+      "key": "INT-UY:racing",
+      "uf": "INT-UY",
+      "short": "Racing de Montevidéu",
+      "name": "Racing de Montevidéu (Uruguai)",
+      "aliases": [
+        "Racing de Montevidéu"
+      ],
+      "query": "\"Racing de Montevidéu\" fútbol Uruguai",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Uruguai"
+    },
+    {
+      "key": "INT-UY:deportivo maldonado",
+      "uf": "INT-UY",
+      "short": "Deportivo Maldonado",
+      "name": "Deportivo Maldonado (Uruguai)",
+      "aliases": [
+        "Deportivo Maldonado"
+      ],
+      "query": "\"Deportivo Maldonado\" fútbol Uruguai",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Uruguai"
+    },
+    {
+      "key": "INT-UY:montevideo wanderers",
+      "uf": "INT-UY",
+      "short": "Montevideo Wanderers",
+      "name": "Montevideo Wanderers (Uruguai)",
+      "aliases": [
+        "Montevideo Wanderers"
+      ],
+      "query": "\"Montevideo Wanderers\" fútbol Uruguai",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Uruguai"
+    },
+    {
+      "key": "INT-UY:albion",
+      "uf": "INT-UY",
+      "short": "Albion FC",
+      "name": "Albion FC (Uruguai)",
+      "aliases": [
+        "Albion FC"
+      ],
+      "query": "\"Albion FC\" fútbol Uruguai",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Uruguai"
+    },
+    {
+      "key": "INT-VE:academia puerto cabello",
+      "uf": "INT-VE",
+      "short": "Academia Puerto Cabello",
+      "name": "Academia Puerto Cabello (Venezuela)",
+      "aliases": [
+        "Academia Puerto Cabello"
+      ],
+      "query": "\"Academia Puerto Cabello\" fútbol Venezuela",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Venezuela"
+    },
+    {
+      "key": "INT-VE:portuguesa",
+      "uf": "INT-VE",
+      "short": "Portuguesa da Venezuela",
+      "name": "Portuguesa da Venezuela (Venezuela)",
+      "aliases": [
+        "Portuguesa da Venezuela"
+      ],
+      "query": "\"Portuguesa da Venezuela\" fútbol Venezuela",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Venezuela"
+    },
+    {
+      "key": "INT-VE:universidad central",
+      "uf": "INT-VE",
+      "short": "Universidad Central da Venezuela",
+      "name": "Universidad Central da Venezuela (Venezuela)",
+      "aliases": [
+        "Universidad Central da Venezuela"
+      ],
+      "query": "\"Universidad Central da Venezuela\" fútbol Venezuela",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Venezuela"
+    },
+    {
+      "key": "INT-VE:estudiantes de merida",
+      "uf": "INT-VE",
+      "short": "Estudiantes de Mérida",
+      "name": "Estudiantes de Mérida (Venezuela)",
+      "aliases": [
+        "Estudiantes de Mérida"
+      ],
+      "query": "\"Estudiantes de Mérida\" fútbol Venezuela",
+      "logo": "",
+      "competitions": [
+        "Copa Sul-Americana"
+      ],
+      "country": "Venezuela"
     }
-  ]
+  ],
+  "v13_new_keys": [
+    "SP:linense",
+    "SP:sertaozinho",
+    "SP:taubate",
+    "SP:gremio prudente",
+    "SP:sao bento",
+    "SP:bandeirante",
+    "SP:catanduva",
+    "SP:ec sao bernardo",
+    "SP:francana",
+    "SP:itapirense",
+    "SP:paulista",
+    "SP:rio branco",
+    "SP:rio claro",
+    "SP:rio preto",
+    "SP:uniao barbarense",
+    "SP:xv de jau",
+    "SP:inter de bebedouro",
+    "SP:penapolense",
+    "INT-AR:boca juniors",
+    "INT-AR:river plate",
+    "INT-AR:rosario central",
+    "INT-AR:belgrano",
+    "INT-AR:platense",
+    "INT-AR:argentinos juniors",
+    "INT-AR:independiente rivadavia",
+    "INT-UY:penarol",
+    "INT-UY:liverpool",
+    "INT-UY:montevideo city torque",
+    "INT-UY:nacional",
+    "INT-CO:junior",
+    "INT-CO:atletico nacional",
+    "INT-CO:santa fe",
+    "INT-EC:independiente del valle",
+    "INT-EC:macara",
+    "INT-EC:aucas",
+    "INT-EC:universidad catolica",
+    "INT-CL:colo colo",
+    "INT-CL:universidad de chile",
+    "INT-CL:coquimbo unido",
+    "INT-PY:olimpia",
+    "INT-PY:nacional",
+    "INT-PY:libertad",
+    "INT-PY:recoleta",
+    "INT-BO:bolivar",
+    "INT-BO:always ready",
+    "INT-BO:the strongest",
+    "INT-BO:real potosi",
+    "INT-PE-INT:alianza lima",
+    "INT-PE-INT:universitario",
+    "INT-PE-INT:sport huancayo",
+    "INT-PE-INT:melgar",
+    "INT-VE:carabobo",
+    "INT-VE:metropolitanos",
+    "INT-VE:deportivo tachira",
+    "INT-VE:deportivo la guaira",
+    "INT-AR:gimnasia la plata",
+    "INT-AR:velez sarsfield",
+    "INT-AR:instituto",
+    "INT-AR:lanus",
+    "INT-AR:estudiantes",
+    "INT-AR:barracas central",
+    "INT-BO:oriente petrolero",
+    "INT-BO:aurora",
+    "INT-BO:nacional potosi",
+    "INT-BO:guabira",
+    "INT-CL:deportes limache",
+    "INT-CL:deportes la serena",
+    "INT-CL:nublense",
+    "INT-CO:independiente medellin",
+    "INT-CO:deportivo cali",
+    "INT-EC:barcelona",
+    "INT-EC:libertad",
+    "INT-EC:guayaquil city",
+    "INT-PY:cerro porteno",
+    "INT-PY:sportivo trinidense",
+    "INT-PY:guarani",
+    "INT-PY:sportivo ameliano",
+    "INT-PE-INT:deportivo garcilaso",
+    "INT-PE-INT:sporting cristal",
+    "INT-PE-INT:cusco",
+    "INT-PE-INT:cienciano",
+    "INT-UY:racing",
+    "INT-UY:deportivo maldonado",
+    "INT-UY:montevideo wanderers",
+    "INT-UY:albion",
+    "INT-VE:academia puerto cabello",
+    "INT-VE:portuguesa",
+    "INT-VE:universidad central",
+    "INT-VE:estudiantes de merida"
+  ],
+  "v13_competitions": {
+    "SP:agua santa": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:inter de limeira": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:ituano": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:linense": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:monte azul": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:oeste": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:santo andre": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:sao jose": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:sertaozinho": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:taubate": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:votuporanguense": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:xv de piracicaba": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:velo clube": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:ponte preta": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:marilia": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:portuguesa santista": [
+      "Campeonato Paulista Série A2"
+    ],
+    "SP:gremio prudente": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:sao bento": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:bandeirante": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:catanduva": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:ec sao bernardo": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:francana": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:itapirense": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:paulista": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:rio branco": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:rio claro": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:rio preto": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:uniao barbarense": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:uniao sao joao": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:xv de jau": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:inter de bebedouro": [
+      "Campeonato Paulista Série A3"
+    ],
+    "SP:penapolense": [
+      "Campeonato Paulista Série A3"
+    ],
+    "INT-AR:boca juniors": [
+      "Libertadores"
+    ],
+    "INT-AR:river plate": [
+      "Libertadores"
+    ],
+    "INT-AR:rosario central": [
+      "Libertadores"
+    ],
+    "INT-AR:belgrano": [
+      "Libertadores"
+    ],
+    "INT-AR:platense": [
+      "Libertadores"
+    ],
+    "INT-AR:argentinos juniors": [
+      "Libertadores"
+    ],
+    "INT-AR:independiente rivadavia": [
+      "Libertadores"
+    ],
+    "INT-UY:penarol": [
+      "Libertadores"
+    ],
+    "INT-UY:liverpool": [
+      "Libertadores"
+    ],
+    "INT-UY:montevideo city torque": [
+      "Libertadores"
+    ],
+    "INT-UY:nacional": [
+      "Libertadores"
+    ],
+    "INT-CO:junior": [
+      "Libertadores"
+    ],
+    "INT-CO:atletico nacional": [
+      "Libertadores"
+    ],
+    "INT-CO:santa fe": [
+      "Libertadores"
+    ],
+    "INT-EC:independiente del valle": [
+      "Libertadores"
+    ],
+    "INT-EC:macara": [
+      "Libertadores"
+    ],
+    "INT-EC:aucas": [
+      "Libertadores"
+    ],
+    "INT-EC:universidad catolica": [
+      "Libertadores"
+    ],
+    "INT-CL:colo colo": [
+      "Libertadores"
+    ],
+    "INT-CL:universidad de chile": [
+      "Libertadores"
+    ],
+    "INT-CL:coquimbo unido": [
+      "Libertadores"
+    ],
+    "INT-PY:olimpia": [
+      "Libertadores"
+    ],
+    "INT-PY:nacional": [
+      "Libertadores"
+    ],
+    "INT-PY:libertad": [
+      "Libertadores"
+    ],
+    "INT-PY:recoleta": [
+      "Libertadores"
+    ],
+    "INT-BO:bolivar": [
+      "Libertadores"
+    ],
+    "INT-BO:always ready": [
+      "Libertadores"
+    ],
+    "INT-BO:the strongest": [
+      "Libertadores"
+    ],
+    "INT-BO:real potosi": [
+      "Libertadores"
+    ],
+    "INT-PE-INT:alianza lima": [
+      "Libertadores"
+    ],
+    "INT-PE-INT:universitario": [
+      "Libertadores"
+    ],
+    "INT-PE-INT:sport huancayo": [
+      "Libertadores"
+    ],
+    "INT-PE-INT:melgar": [
+      "Libertadores"
+    ],
+    "INT-VE:carabobo": [
+      "Libertadores"
+    ],
+    "INT-VE:metropolitanos": [
+      "Libertadores"
+    ],
+    "INT-VE:deportivo tachira": [
+      "Libertadores"
+    ],
+    "INT-VE:deportivo la guaira": [
+      "Libertadores"
+    ],
+    "INT-AR:gimnasia la plata": [
+      "Copa Sul-Americana"
+    ],
+    "INT-AR:velez sarsfield": [
+      "Copa Sul-Americana"
+    ],
+    "INT-AR:instituto": [
+      "Copa Sul-Americana"
+    ],
+    "INT-AR:lanus": [
+      "Copa Sul-Americana"
+    ],
+    "INT-AR:estudiantes": [
+      "Copa Sul-Americana"
+    ],
+    "INT-AR:barracas central": [
+      "Copa Sul-Americana"
+    ],
+    "INT-BO:oriente petrolero": [
+      "Copa Sul-Americana"
+    ],
+    "INT-BO:aurora": [
+      "Copa Sul-Americana"
+    ],
+    "INT-BO:nacional potosi": [
+      "Copa Sul-Americana"
+    ],
+    "INT-BO:guabira": [
+      "Copa Sul-Americana"
+    ],
+    "INT-CL:deportes limache": [
+      "Copa Sul-Americana"
+    ],
+    "INT-CL:deportes la serena": [
+      "Copa Sul-Americana"
+    ],
+    "INT-CL:nublense": [
+      "Copa Sul-Americana"
+    ],
+    "INT-CO:independiente medellin": [
+      "Copa Sul-Americana"
+    ],
+    "INT-CO:deportivo cali": [
+      "Copa Sul-Americana"
+    ],
+    "INT-EC:barcelona": [
+      "Copa Sul-Americana"
+    ],
+    "INT-EC:libertad": [
+      "Copa Sul-Americana"
+    ],
+    "INT-EC:guayaquil city": [
+      "Copa Sul-Americana"
+    ],
+    "INT-PY:cerro porteno": [
+      "Copa Sul-Americana"
+    ],
+    "INT-PY:sportivo trinidense": [
+      "Copa Sul-Americana"
+    ],
+    "INT-PY:guarani": [
+      "Copa Sul-Americana"
+    ],
+    "INT-PY:sportivo ameliano": [
+      "Copa Sul-Americana"
+    ],
+    "INT-PE-INT:deportivo garcilaso": [
+      "Copa Sul-Americana"
+    ],
+    "INT-PE-INT:sporting cristal": [
+      "Copa Sul-Americana"
+    ],
+    "INT-PE-INT:cusco": [
+      "Copa Sul-Americana"
+    ],
+    "INT-PE-INT:cienciano": [
+      "Copa Sul-Americana"
+    ],
+    "INT-UY:racing": [
+      "Copa Sul-Americana"
+    ],
+    "INT-UY:deportivo maldonado": [
+      "Copa Sul-Americana"
+    ],
+    "INT-UY:montevideo wanderers": [
+      "Copa Sul-Americana"
+    ],
+    "INT-UY:albion": [
+      "Copa Sul-Americana"
+    ],
+    "INT-VE:academia puerto cabello": [
+      "Copa Sul-Americana"
+    ],
+    "INT-VE:portuguesa": [
+      "Copa Sul-Americana"
+    ],
+    "INT-VE:universidad central": [
+      "Copa Sul-Americana"
+    ],
+    "INT-VE:estudiantes de merida": [
+      "Copa Sul-Americana"
+    ]
+  },
+  "v13_instagram": {
+    "RJ:flamengo": "flamengo",
+    "SP:corinthians": "corinthians",
+    "SP:santos": "santosfc",
+    "SP:palmeiras": "palmeiras",
+    "SP:sao paulo": "saopaulofc",
+    "RJ:vasco da gama": "vascodagama",
+    "RS:gremio": "gremio",
+    "MG:cruzeiro": "cruzeiro",
+    "MG:atletico": "atletico",
+    "RJ:fluminense": "fluminensefc",
+    "RS:internacional": "scinternacional",
+    "BA:bahia": "ecbahia",
+    "RJ:botafogo": "botafogo",
+    "BA:vitoria": "ecvitoria",
+    "SC:chapecoense": "chapecoensereal",
+    "PA:remo": "clubedoremo",
+    "PR:athletico": "athleticoparanaense",
+    "SP:red bull bragantino": "redbullbragantino",
+    "SP:mirassol": "mirassolfc",
+    "PR:coritiba": "coritiba",
+    "PE:sport": "sportrecife",
+    "CE:fortaleza": "fortalezaec",
+    "CE:ceara": "cearasc",
+    "GO:goias": "goiasoficial",
+    "MT:cuiaba": "cuiabaec",
+    "GO:vila nova": "vilanovafc",
+    "AL:crb": "crboficial",
+    "SC:criciuma": "criciumaoficial",
+    "PE:nautico": "nauticope",
+    "RS:juventude": "ecjuventude",
+    "MG:america": "america_mg",
+    "GO:atletico": "acgoficial",
+    "SC:avai": "avaifc",
+    "SP:novorizontino": "oficialnovorizontino",
+    "SP:ponte preta": "pontepretaoficial",
+    "PR:londrina": "londrinaec",
+    "MG:athletic": "athleticclubfutebol",
+    "PR:operario": "operarioferroviario",
+    "SP:botafogo": "botafogosp",
+    "SP:sao bernardo": "saobernardo_fc",
+    "CE:iguatu": "adiguatuce",
+    "CE:ferroviario": "ferroviarioac",
+    "CE:floresta": "florestaec",
+    "CE:horizonte": "horizontefcoficial",
+    "CE:maracana": "maracanaec2005",
+    "CE:maranguape": "maranguapemfc",
+    "CE:tirol": "tirolcefat",
+    "SE:confianca": "confiancaoficial",
+    "SE:sergipe": "cssergipe",
+    "SE:itabaiana": "itabaianaoficial",
+    "SE:lagarto": "lagarto.fc",
+    "SE:falcon": "falconfcoficial",
+    "SE:atletico gloriense": "atleticoglorienseoficial",
+    "SE:america": "americafc_se",
+    "SE:frei paulistano": "freipaulistanooficial",
+    "SE:guarany": "guaranydepdf_oficial",
+    "SP:capivariano": "capivariano",
+    "SP:ferroviaria": "afeoficial",
+    "SP:juventus": "oficialjuventus",
+    "SP:portuguesa": "portuguesaclube",
+    "SP:noroeste": "ecnoroeste",
+    "SP:primavera": "ecprimaveraoficial",
+    "SP:guarani": "guaranifc_oficial",
+    "PR:maringa": "maringafc",
+    "AL:asa": "asaoficial",
+    "DF:gama": "segamaoficial",
+    "SP:linense": "calinenseoficial",
+    "SP:paulista": "paulistafc",
+    "SP:xv de piracicaba": "xvpiracicaba",
+    "SP:votuporanguense": "votuporanguenseoficial",
+    "MG:uberlandia": "uberlandiaesporteclube",
+    "AM:nacional": "nacionalfc1913",
+    "ES:desportiva": "desportivaoficial",
+    "SP:bandeirante": "bandeirantebec",
+    "RJ:volta redonda": "voltacofc",
+    "RJ:americano": "americano_futebolclube",
+    "RJ:bangu": "banguoficial",
+    "RJ:boavista": "boavistasc",
+    "RJ:madureira": "madureiraec",
+    "RJ:nova iguacu": "oficialnifc",
+    "RJ:portuguesa": "portuguesarioofc",
+    "RJ:sampaio correa": "sampaiocorrearj",
+    "PE:santa cruz": "santacruzfc",
+    "SP:inter de limeira": "interdelimeiraoficial",
+    "AM:amazonas": "amazonasfcoficial",
+    "GO:anapolis": "anapolisfutebolclube",
+    "GO:goiatuba": "goiatubaesporteclube",
+    "MA:maranhao": "maranhaoac_oficial",
+    "PA:paysandu": "paysandu",
+    "PB:botafogo": "botafogopb",
+    "RN:abc": "abcfc",
+    "RS:ypiranga": "ypirangafutebolclube",
+    "RS:caxias": "sercaxias",
+    "SC:brusque": "brusqueoficial",
+    "SC:figueirense": "figueirense",
+    "SC:barra": "barrafc_oficial",
+    "SP:ituano": "ituanofc",
+    "MG:tombense": "tombensefc",
+    "MG:pouso alegre": "pousoalegreoficial",
+    "PB:esporte de patos": "esportedepatosoficial",
+    "INT-AR:boca juniors": "bocajrs",
+    "INT-AR:river plate": "riverplate",
+    "INT-AR:belgrano": "clubatleticobelgrano",
+    "INT-AR:rosario central": "rosariocentral",
+    "INT-AR:argentinos juniors": "aaajoficial",
+    "INT-AR:estudiantes": "edelpoficial",
+    "INT-AR:velez sarsfield": "velez",
+    "INT-AR:lanus": "clublanusoficial",
+    "SP:agua santa": "ecaguasanta",
+    "SP:sertaozinho": "fcsertaozinho",
+    "SP:taubate": "ec.taubate",
+    "SP:monte azul": "atleticomonteazul",
+    "SP:marilia": "mariliaac1942",
+    "SP:portuguesa santista": "briosaoficial",
+    "SP:velo clube": "veloclubeoficial",
+    "SP:santo andre": "ecsantoandre",
+    "SP:sao jose": "saojoseecoficial",
+    "SP:oeste": "osascosporting.oz",
+    "SP:gremio prudente": "gremioprudenteoficial",
+    "SP:sao bento": "ecsaobento1913",
+    "SP:catanduva": "catanduvafcoficial",
+    "SP:ec sao bernardo": "ecsaobernardo",
+    "SP:francana": "aafrancana",
+    "SP:itapirense": "esportivaitapirense",
+    "SP:rio branco": "riobrancoecamericana",
+    "SP:rio claro": "rioclarofco",
+    "SP:uniao barbarense": "uniaobarbarense_oficial",
+    "SP:uniao sao joao": "uniaosaojoaodeararas",
+    "SP:xv de jau": "xvdejau_oficial",
+    "SP:penapolense": "penapolenseoficial"
+  },
+  "v13_sources": {
+    "RJ:flamengo": "https://kmiza27.com/redes?competicao=30",
+    "SP:corinthians": "https://kmiza27.com/redes?competicao=30",
+    "SP:santos": "https://kmiza27.com/redes?competicao=30",
+    "SP:palmeiras": "https://kmiza27.com/redes?competicao=30",
+    "SP:sao paulo": "https://kmiza27.com/redes?competicao=30",
+    "RJ:vasco da gama": "https://kmiza27.com/redes?competicao=30",
+    "RS:gremio": "https://kmiza27.com/redes?competicao=30",
+    "MG:cruzeiro": "https://kmiza27.com/redes?competicao=30",
+    "MG:atletico": "https://kmiza27.com/redes?competicao=30",
+    "RJ:fluminense": "https://kmiza27.com/redes?competicao=30",
+    "RS:internacional": "https://kmiza27.com/redes?competicao=30",
+    "BA:bahia": "https://kmiza27.com/redes?competicao=30",
+    "RJ:botafogo": "https://kmiza27.com/redes?competicao=30",
+    "BA:vitoria": "https://kmiza27.com/redes?competicao=30",
+    "SC:chapecoense": "https://kmiza27.com/redes?competicao=30",
+    "PA:remo": "https://kmiza27.com/redes?competicao=30",
+    "PR:athletico": "https://kmiza27.com/redes?competicao=30",
+    "SP:red bull bragantino": "https://kmiza27.com/redes?competicao=30",
+    "SP:mirassol": "https://kmiza27.com/redes?competicao=30",
+    "PR:coritiba": "https://kmiza27.com/redes?competicao=30",
+    "PE:sport": "https://kmiza27.com/redes?competicao=40",
+    "CE:fortaleza": "https://kmiza27.com/redes?competicao=40",
+    "CE:ceara": "https://kmiza27.com/redes?competicao=40",
+    "GO:goias": "https://kmiza27.com/redes?competicao=40",
+    "MT:cuiaba": "https://kmiza27.com/redes?competicao=40",
+    "GO:vila nova": "https://kmiza27.com/redes?competicao=40",
+    "AL:crb": "https://kmiza27.com/redes?competicao=40",
+    "SC:criciuma": "https://kmiza27.com/redes?competicao=40",
+    "PE:nautico": "https://kmiza27.com/redes?competicao=40",
+    "RS:juventude": "https://kmiza27.com/redes?competicao=40",
+    "MG:america": "https://kmiza27.com/redes?competicao=40",
+    "GO:atletico": "https://kmiza27.com/redes?competicao=40",
+    "SC:avai": "https://kmiza27.com/redes?competicao=40",
+    "SP:novorizontino": "https://kmiza27.com/redes?competicao=40",
+    "SP:ponte preta": "https://kmiza27.com/redes?competicao=40",
+    "PR:londrina": "https://kmiza27.com/redes?competicao=40",
+    "MG:athletic": "https://kmiza27.com/redes?competicao=40",
+    "PR:operario": "https://kmiza27.com/redes?competicao=40",
+    "SP:botafogo": "https://kmiza27.com/redes?competicao=40",
+    "SP:sao bernardo": "https://kmiza27.com/redes?competicao=40",
+    "CE:iguatu": "https://www.anuariodoceara.com.br/futebol-cearense/clubes-filiados-a-fcf/",
+    "CE:ferroviario": "https://www.anuariodoceara.com.br/futebol-cearense/clubes-filiados-a-fcf/",
+    "CE:floresta": "https://www.anuariodoceara.com.br/futebol-cearense/clubes-filiados-a-fcf/",
+    "CE:horizonte": "https://www.anuariodoceara.com.br/futebol-cearense/clubes-filiados-a-fcf/",
+    "CE:maracana": "https://www.anuariodoceara.com.br/futebol-cearense/clubes-filiados-a-fcf/",
+    "CE:maranguape": "https://www.anuariodoceara.com.br/futebol-cearense/clubes-filiados-a-fcf/",
+    "CE:tirol": "https://www.anuariodoceara.com.br/futebol-cearense/clubes-filiados-a-fcf/",
+    "SE:confianca": "https://redatorchefe.com.br/93sports-lista-os-dez-clubes-do-sergipano-a1-2027-com-mais-seguidores-no-instagram/",
+    "SE:sergipe": "https://redatorchefe.com.br/93sports-lista-os-dez-clubes-do-sergipano-a1-2027-com-mais-seguidores-no-instagram/",
+    "SE:itabaiana": "https://redatorchefe.com.br/93sports-lista-os-dez-clubes-do-sergipano-a1-2027-com-mais-seguidores-no-instagram/",
+    "SE:lagarto": "https://redatorchefe.com.br/93sports-lista-os-dez-clubes-do-sergipano-a1-2027-com-mais-seguidores-no-instagram/",
+    "SE:falcon": "https://redatorchefe.com.br/93sports-lista-os-dez-clubes-do-sergipano-a1-2027-com-mais-seguidores-no-instagram/",
+    "SE:atletico gloriense": "https://redatorchefe.com.br/93sports-lista-os-dez-clubes-do-sergipano-a1-2027-com-mais-seguidores-no-instagram/",
+    "SE:america": "https://redatorchefe.com.br/93sports-lista-os-dez-clubes-do-sergipano-a1-2027-com-mais-seguidores-no-instagram/",
+    "SE:frei paulistano": "https://redatorchefe.com.br/93sports-lista-os-dez-clubes-do-sergipano-a1-2027-com-mais-seguidores-no-instagram/",
+    "SE:guarany": "https://redatorchefe.com.br/93sports-lista-os-dez-clubes-do-sergipano-a1-2027-com-mais-seguidores-no-instagram/",
+    "SP:capivariano": "https://www.futebolmundial.com.br/brasil/clubes/capivariano/",
+    "SP:ferroviaria": "https://futebolmundial.com.br/brasil/clubes/ferroviaria/",
+    "SP:juventus": "https://www.futebolmundial.com.br/brasil/clubes/juventus-sp/",
+    "SP:portuguesa": "https://futebolmundial.com.br/brasil/clubes/portuguesa-sp/",
+    "SP:noroeste": "https://futebolmundial.com.br/brasil/clubes/noroeste/",
+    "SP:primavera": "https://futebolmundial.com.br/brasil/clubes/primavera-sp/",
+    "SP:guarani": "https://guaranifc.com.br/comunicados/guarani-figura-entre-os-clubes-que-mais-cresceram-digitalmente-no-brasil/",
+    "PR:maringa": "https://www.futebolmundial.com.br/brasil/clubes/maringa/",
+    "AL:asa": "https://www.futebolmundial.com.br/brasil/clubes/asa/",
+    "DF:gama": "https://www.futebolmundial.com.br/brasil/clubes/gama/",
+    "SP:linense": "https://www.futebolmundial.com.br/brasil/clubes/linense/",
+    "SP:paulista": "https://www.futebolmundial.com.br/brasil/clubes/paulista-sp/",
+    "SP:xv de piracicaba": "https://www.linkedin.com/company/esporte-clube-xv-de-piracicaba",
+    "SP:votuporanguense": "https://esporte.ig.com.br/colunas/luizademar/2026-11-26/votuporanguense-segue-a-moda-de-viola-para-buscar-o-acesso-no-paulistao-a2-de-2027.html",
+    "MG:uberlandia": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/09/13/uberlandia-asa-arapiraca-final-brasileiro-serie-d.ghtm",
+    "AM:nacional": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/09/03/nacional-am-segura-empate-com-o-csa-e-retorna-a-serie-c-apos-20-anos.htm",
+    "ES:desportiva": "https://futebolcapixaba.com/time/a-desportiva-ferroviaria-v-r-d/",
+    "SP:bandeirante": "https://instastatistics.com/bandeirantebec",
+    "RJ:volta redonda": "TEAMSPY V12 (cadastro anterior; não revalidado)",
+    "RJ:americano": "TEAMSPY V12 (cadastro anterior; não revalidado)",
+    "RJ:bangu": "TEAMSPY V12 (cadastro anterior; não revalidado)",
+    "RJ:boavista": "TEAMSPY V12 (cadastro anterior; não revalidado)",
+    "RJ:madureira": "TEAMSPY V12 (cadastro anterior; não revalidado)",
+    "RJ:nova iguacu": "TEAMSPY V12 (cadastro anterior; não revalidado)",
+    "RJ:portuguesa": "TEAMSPY V12 (cadastro anterior; não revalidado)",
+    "RJ:sampaio correa": "TEAMSPY V12 (cadastro anterior; não revalidado)",
+    "PE:santa cruz": "https://instastatistics.com/pt-br/santacruzfc",
+    "SP:inter de limeira": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/08/31/internacional-de-limeira-aprova-criacao-de-saf-e-preve-venda-de-80.ghtm",
+    "AM:amazonas": "https://www.fafamazonas.com.br/site/clubes/amazonas-f.-c./",
+    "GO:anapolis": "https://www.youtube.com/watch?v=1E4ahWAngwE",
+    "GO:goiatuba": "https://www.faroldabahia.com.br/noticia/clube-goiano-que-disputara-serie-c-fecha-patrocinio-com-virginia",
+    "MA:maranhao": "https://maranhaoatleticoclubebr.com.br/torcedor",
+    "PA:paysandu": "https://viralist.ai/instagram/creators/paysandu",
+    "PB:botafogo": "https://paraibainforma.com.br/2024/12/25/veja-as-mensagens-de-natal-dos-principais-clubes-da-paraiba/",
+    "RN:abc": "https://abcfc.com.br/noticias/abc-quer-ouvir-a-frasqueira-no-censo-nosso-povo",
+    "RS:ypiranga": "https://www.econodata.com.br/consulta-empresa/90170010000168-ypiranga-futebol-clube",
+    "RS:caxias": "https://linktr.ee/SERCaxiasdoSul",
+    "SC:brusque": "https://www.scclubes.com.br/brusque/",
+    "SC:figueirense": "https://visite.museus.gov.br/instituicoes/memorial-do-figueirense-futebol-clube/",
+    "SC:barra": "https://imginn.com/barrafc_oficial/",
+    "SP:ituano": "https://viralist.ai/instagram/creators/ituanofc",
+    "MG:tombense": "https://www.econodata.com.br/consulta-empresa/18113217000173-tombense-futebol-clube",
+    "MG:pouso alegre": "https://instme.com/profile/pousoalegreoficial",
+    "PB:esporte de patos": "https://paraibainforma.com.br/2024/12/25/veja-as-mensagens-de-natal-dos-principais-clubes-da-paraiba/",
+    "INT-AR:boca juniors": "https://footballnerd.com.br/clube/boca-juniors",
+    "INT-AR:river plate": "https://footballnerd.com.br/clube/river-plate",
+    "INT-AR:belgrano": "https://footballnerd.com.br/clube/belgrano",
+    "INT-AR:rosario central": "https://footballnerd.com.br/clube/rosario-central",
+    "INT-AR:argentinos juniors": "https://footballnerd.com.br/clube/argentinos-juniors",
+    "INT-AR:estudiantes": "https://footballnerd.com.br/clube/estudiantes",
+    "INT-AR:velez sarsfield": "https://footballnerd.com.br/clube/velez-sarsfield",
+    "INT-AR:lanus": "https://footballnerd.com.br/clube/lanus",
+    "SP:agua santa": "https://www.youtube.com/channel/UCaC9YpTBz55lKVXS6atW77g",
+    "SP:sertaozinho": "https://www.speakrj.com/audit/report/fcsertaozinho/instagram/summary",
+    "SP:taubate": "https://taubate.net.br/taubate-esporte-clube/",
+    "SP:monte azul": "https://br.linkedin.com/company/atleticomonteazul",
+    "SP:marilia": "https://marilianoticia.com.br/mac/page/4/",
+    "SP:portuguesa santista": "https://www.futebolinterior.com.br/portuguesa-santista-anuncia-junpe/",
+    "SP:velo clube": "https://socialblade.com/instagram/user/veloclubeoficial/realtime",
+    "SP:santo andre": "https://www.futebolmundial.com.br/brasil/clubes/santo-andre/",
+    "SP:sao jose": "https://saojoseec.com.br/",
+    "SP:oeste": "https://www.footballkitarchive.com/osasco-sporting-2026-third-kit-448129/",
+    "SP:gremio prudente": "https://www.futebolmundial.com.br/brasil/clubes/gremio-prudente/",
+    "SP:sao bento": "https://www.ecsaobento.com.br/site/contact",
+    "SP:catanduva": "https://tudosobrepaulista.com.br/materia/catanduva-anuncia-uniformes-para-o-paulistao-a3/",
+    "SP:ec sao bernardo": "https://jolygram.com/en/profile/ecsaobernardo/5441995781",
+    "SP:francana": "https://www.jornaldafranca.com.br/francana-com-time-em-alta-no-paulista-faz-promocao-para-venda-de-camisas-da-equipe/",
+    "SP:itapirense": "https://tudosobrepaulista.com.br/materia/itapirense-tecnico-anderson-marcio-fala-da-semana-de-trabalho-de-olho-na-estreia-na-serie-a3-assista/",
+    "SP:rio branco": "https://viralist.ai/instagram/creators/riobrancoecamericana",
+    "SP:rio claro": "https://viralist.ai/instagram/creators/rioclarofco",
+    "SP:uniao barbarense": "https://viralist.ai/instagram/creators/uniaobarbarense_oficial",
+    "SP:uniao sao joao": "https://www.uniaosaojoao.com.br/",
+    "SP:xv de jau": "https://viralist.ai/instagram/creators/xvdejau_oficial",
+    "SP:penapolense": "https://www.bahianoticias.com.br/esportes/bahia/31481-plagio-clube-da-4a-divisao-paulista-lanca-uniformes-identicos-aos-do-bahia-para-2025"
+  },
+  "v13_candidates": {
+    "AM:manaus": "manausfc",
+    "AM:manauara": "manauaraec",
+    "AL:csa": "csaoficial",
+    "PB:treze": "trezefcoficial",
+    "PB:campinense": "campinenseclube",
+    "PE:retro": "retrofcbrasil",
+    "RN:america": "americafcnatal",
+    "MA:sampaio correa": "sampaiocorrea",
+    "MA:imperatriz": "imperatriz.oficial",
+    "MA:moto club": "motocluboficial",
+    "GO:aparecidense": "aparecidense",
+    "RS:sao jose": "saojosepoa",
+    "RS:brasil": "gebrasil",
+    "SC:joinville": "joinvilleec",
+    "SC:marcilio dias": "cnmarciliodias",
+    "INT-AR:gimnasia la plata": "gimnasia_oficial",
+    "INT-UY:penarol": "oficialcap",
+    "INT-UY:nacional": "nacional",
+    "INT-UY:montevideo city torque": "montevideocitytorque",
+    "INT-CO:atletico nacional": "nacionaloficial",
+    "INT-CO:junior": "juniorclubsa",
+    "INT-CO:santa fe": "santafe_oficial",
+    "INT-CO:deportivo cali": "deportivocalioficial",
+    "INT-EC:independiente del valle": "independientedelvalle",
+    "INT-EC:barcelona": "barcelonasc",
+    "INT-CL:colo colo": "colocolooficial",
+    "INT-CL:universidad de chile": "udechileoficial",
+    "INT-PY:olimpia": "elclubolimpia",
+    "INT-PY:cerro porteno": "cerroporteno",
+    "INT-BO:bolivar": "clubbolivaroficial",
+    "INT-PE-INT:alianza lima": "alianzalima",
+    "INT-PE-INT:universitario": "universitario1924",
+    "INT-PE-INT:sporting cristal": "clubsportingcristal",
+    "INT-PE-INT:melgar": "fbc_melgar",
+    "INT-VE:deportivo tachira": "dvotachira",
+    "SP:inter de bebedouro": "interbebedourooficial"
+  }
 }

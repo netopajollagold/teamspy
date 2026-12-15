@@ -23,7 +23,7 @@ social_priority={}
 social_retry={}
 social_pause=0
 SOCIAL_STEP=30
-APP_VERSION='12.0'
+APP_VERSION='13.0'
 social_next_request=0
 social_turn=0
 CATALOG=json.loads((ROOT/'catalogo.json').read_text(encoding='utf-8'))
@@ -80,6 +80,7 @@ def init():
         if not c.execute("SELECT 1 FROM meta WHERE key='instagram_carioca_v12'").fetchone():
             c.executemany("UPDATE teams SET instagram=? WHERE catalog_key=? AND instagram=''",[(v,k) for k,v in ig.CARIOCA_SEED.items()])
             c.execute("INSERT INTO meta VALUES ('instagram_carioca_v12')")
+        apply_catalog_v13(c)
         c.execute('CREATE INDEX IF NOT EXISTS news_channel_date ON news(channel,published)')
         if 'relevance_ok' not in {r[1] for r in c.execute('PRAGMA table_info(news)')}:
             c.execute('ALTER TABLE news ADD COLUMN relevance_ok INTEGER NOT NULL DEFAULT 1')
@@ -106,6 +107,29 @@ def seed_catalog(c):
         else:
             c.execute('INSERT INTO teams(name,query,competitions,catalog_key,kind,uf,logo,aliases) VALUES (?,?,?,?,?,?,?,?)',(t['name'],t['query'],comps,t['key'],t.get('kind','club'),t['uf'],t['logo'],aliases))
     c.execute("INSERT INTO meta VALUES ('catalog_v6_2027')")
+
+def apply_catalog_v13(c):
+    if c.execute("SELECT 1 FROM meta WHERE key='catalog_v13_2027'").fetchone(): return
+    new=set(CATALOG.get('v13_new_keys',[]))
+    for t in CATALOG['teams']:
+        k=t['key']
+        row=c.execute('SELECT * FROM teams WHERE catalog_key=? OR name=?',(k,t['name'])).fetchone()
+        if row is None and k in new:
+            c.execute('INSERT INTO teams(name,query,competitions,catalog_key,kind,uf,logo,aliases) VALUES (?,?,?,?,?,?,?,?)',(t['name'],t['query'],', '.join(t['competitions']),k,t.get('kind','club'),t['uf'],t['logo'],json.dumps(t['aliases'],ensure_ascii=False)))
+        elif row:
+            if not row['catalog_key'] and k in new:
+                c.execute('UPDATE teams SET catalog_key=?,uf=?,aliases=? WHERE id=?',(k,t['uf'],json.dumps(t['aliases'],ensure_ascii=False),row['id']))
+            extra=CATALOG.get('v13_competitions',{}).get(k,[])
+            if extra:
+                merged=', '.join(dict.fromkeys([x.strip() for x in row['competitions'].split(',') if x.strip()]+extra))
+                c.execute('UPDATE teams SET competitions=? WHERE id=?',(merged,row['id']))
+            if k=='SP:oeste' and row['name']=='Oeste' and not c.execute('SELECT 1 FROM teams WHERE name=?',(t['name'],)).fetchone():
+                c.execute('UPDATE teams SET name=?,aliases=? WHERE id=?',(t['name'],json.dumps(t['aliases'],ensure_ascii=False),row['id']))
+                if row['query']=='("Oeste") futebol': c.execute('UPDATE teams SET query=? WHERE id=?',(t['query'],row['id']))
+    for k,handle in CATALOG.get('v13_instagram',{}).items():
+        if not c.execute("SELECT 1 FROM teams WHERE lower(instagram)=? AND catalog_key<>?",(handle,k)).fetchone():
+            c.execute("UPDATE teams SET instagram=? WHERE catalog_key=? AND kind='club' AND instagram=''",(handle,k))
+    c.execute("INSERT INTO meta VALUES ('catalog_v13_2027')")
 
 # Club identity, not a substring match. Ambiguous names are intentionally conservative.
 EXPLICIT={
@@ -697,6 +721,8 @@ class Handler(BaseHTTPRequestHandler):
                         if len(hits)==1 and hits[0]['logo']: n['crest']=hits[0]['logo']; n['crest_name']=hits[0]['name']
             with lock: status=json.loads(json.dumps(state)); social=json.loads(json.dumps(social_state))
             social.update({"configured":ig.ready(),"configuration":ig.config_status(),"profiles":sum(bool(t["instagram"]) for t in teams),"interval":ig.INTERVAL,"request_step":SOCIAL_STEP,"paused_until":social_pause,"scope_profiles":sum(bool(t["instagram"]) for t in scope if t["kind"]=="club"),"scope_posts":sum(n["channel"]=="instagram" for n in news)})
+            for t in teams:
+                t['instagram_suggestion']=CATALOG.get('v13_candidates',{}).get(t['catalog_key'],'') if not t['instagram'] else ''
             self.send_json({'teams':teams,'news':news,'state':status,'interval':INTERVAL,'brand':brand,'boot':BOOT,'server_time':time.time(),'competitions':CATALOG['competitions'],'season':CATALOG['season'],'batch':BATCH,'panel_interval':PANEL_INTERVAL,'history_start':CUTOFF,'scope_ids':chosen,'scope_channel':channel,'instagram':social,'version':APP_VERSION}); return
         self.send_json({'error':'Não encontrado'},404)
     def do_POST(self):
@@ -706,8 +732,9 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if self.headers.get_content_type()!='application/json': return self.send_json({'error':'JSON necessário'},415)
             length=int(self.headers.get('Content-Length','0'))
-            if length<0 or length>(360000 if self.path=='/api/brand' else 12000): return self.send_json({'error':'Dados muito grandes'},413)
+            if length<0 or length>(360000 if self.path=='/api/brand' else 100000 if self.path=='/api/instagram_bulk' else 12000): return self.send_json({'error':'Dados muito grandes'},413)
             data=json.loads(self.rfile.read(length) or b'{}')
+            result={'ok':True}
             with db() as c:
                 if self.path=='/api/brand':
                     title=str(data.get('title','')).strip()
@@ -736,6 +763,20 @@ class Handler(BaseHTTPRequestHandler):
                         c.execute("DELETE FROM news WHERE team_id=? AND channel='instagram'",(tid,))
                         c.execute('UPDATE teams SET instagram=? WHERE id=?',(handle,tid))
                         with lock: social_attempt.pop(tid,None); social_retry.pop(tid,None); social_priority.pop(tid,None); social_state['status'].pop(tid,None)
+                elif self.path=='/api/instagram_bulk':
+                    profiles=data.get('profiles')
+                    if not isinstance(profiles,list) or not 1<=len(profiles)<=850: raise ValueError('Informe de 1 a 850 perfis.')
+                    added=0; skipped=[]
+                    for item in profiles:
+                        if not isinstance(item,dict): raise ValueError('Formato inválido.')
+                        k=str(item.get('key','')).strip(); handle=ig.username(item.get('instagram',''))
+                        if not k or not handle: raise ValueError('Informe chave e perfil em cada linha.')
+                        row=c.execute("SELECT id,instagram FROM teams WHERE catalog_key=? AND kind='club'",(k,)).fetchone()
+                        if not row: skipped.append(k+': clube não encontrado'); continue
+                        if row['instagram']: skipped.append(k+': já cadastrado'); continue
+                        if c.execute('SELECT 1 FROM teams WHERE lower(instagram)=?',(handle,)).fetchone(): skipped.append(k+': perfil já vinculado a outro clube'); continue
+                        c.execute('UPDATE teams SET instagram=? WHERE id=?',(handle,row['id'])); added+=1
+                    result.update(added=added,skipped=skipped)
                 elif self.path=='/api/team_logo':
                     tid=int(data['id']); logo=str(data.get('logo','')).strip()
                     parsed=urllib.parse.urlsplit(logo)
@@ -751,7 +792,7 @@ class Handler(BaseHTTPRequestHandler):
                 if not start_refresh() and self.path=='/api/team':
                     # Next regular cycle will include the new team.
                     pass
-            self.send_json({'ok':True})
+            self.send_json(result)
         except sqlite3.IntegrityError: self.send_json({'error':'Esta equipe já está cadastrada.'},400)
         except Exception as e: self.send_json({'error':str(e)},400)
 

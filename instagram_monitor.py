@@ -87,7 +87,7 @@ validated=set()
 def request_profile(handle,fields,limit,include_count=False):
     selection='business_discovery.username('+handle+'){username,'+('media_count,' if include_count else '')+'media.limit('+str(limit)+'){'+fields+'}}'
     url='https://graph.facebook.com/'+VERSION+'/'+IG_ID+'?'+urllib.parse.urlencode({'fields':selection})
-    req=urllib.request.Request(url,headers={'Authorization':'Bearer '+TOKEN,'Accept':'application/json','User-Agent':'TEAMSPY/12.0'})
+    req=urllib.request.Request(url,headers={'Authorization':'Bearer '+TOKEN,'Accept':'application/json','User-Agent':'TEAMSPY/13.0'})
     try:
         with urllib.request.build_opener(NoRedirect()).open(req,timeout=20) as r: raw=json.loads(r.read(3_000_000))
     except urllib.error.HTTPError as e:
