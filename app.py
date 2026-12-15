@@ -1,6 +1,7 @@
 import base64, binascii, hmac, json, sqlite3, threading, time, re, unicodedata, hashlib, urllib.request, urllib.parse, xml.etree.ElementTree as ET, webbrowser, os
 import socket, ipaddress, http.client, html as html_lib
 import instagram_monitor as ig
+import storage
 from pathlib import Path
 from html.parser import HTMLParser
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -23,7 +24,7 @@ social_priority={}
 social_retry={}
 social_pause=0
 SOCIAL_STEP=30
-APP_VERSION='14.0'
+APP_VERSION='15.0'
 social_next_request=0
 social_turn=0
 CATALOG=json.loads((ROOT/'catalogo.json').read_text(encoding='utf-8'))
@@ -49,11 +50,13 @@ ICONS={'TS','⚽','🎯','📡','📊','🏆','🛡️','🦅'}
 MAX_ICON=250*1024
 
 def db():
-    c=sqlite3.connect(DB,timeout=15); c.row_factory=sqlite3.Row; return c
+    return storage.connection(DB)
 
 def init():
-    DB.parent.mkdir(parents=True,exist_ok=True)
+    if not storage.REMOTE: DB.parent.mkdir(parents=True,exist_ok=True)
+    storage.prepare()
     with db() as c:
+        if storage.REMOTE: c.execute("SELECT pg_advisory_xact_lock(15915001)")
         c.executescript('''CREATE TABLE IF NOT EXISTS teams(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT UNIQUE,query TEXT NOT NULL); CREATE TABLE IF NOT EXISTS news(id TEXT PRIMARY KEY,team_id INTEGER,title TEXT,source TEXT,url TEXT,published TEXT,found TEXT,category TEXT,seen INTEGER DEFAULT 0);''')
         if 'competitions' not in {r[1] for r in c.execute('PRAGMA table_info(teams)')}: c.execute("ALTER TABLE teams ADD COLUMN competitions TEXT NOT NULL DEFAULT ''")
         if 'image' not in {r[1] for r in c.execute('PRAGMA table_info(news)')}: c.execute("ALTER TABLE news ADD COLUMN image TEXT NOT NULL DEFAULT ''")
@@ -65,15 +68,18 @@ def init():
         # Seed only on the first initialization, not after user removes all teams.
         c.execute('CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY)')
         c.execute('CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL)')
+        if 'instagram' not in {r[1] for r in c.execute('PRAGMA table_info(teams)')}:
+            c.execute("ALTER TABLE teams ADD COLUMN instagram TEXT NOT NULL DEFAULT ''")
+        for column,definition in [('channel',"TEXT NOT NULL DEFAULT 'news'"),('caption',"TEXT NOT NULL DEFAULT ''"),('media_type',"TEXT NOT NULL DEFAULT ''"),('gallery',"TEXT NOT NULL DEFAULT '[]'"),('instagram_user',"TEXT NOT NULL DEFAULT ''")]:
+            if column not in {r[1] for r in c.execute('PRAGMA table_info(news)')}: c.execute(f'ALTER TABLE news ADD COLUMN {column} {definition}')
+        if 'relevance_ok' not in {r[1] for r in c.execute('PRAGMA table_info(news)')}:
+            c.execute('ALTER TABLE news ADD COLUMN relevance_ok INTEGER NOT NULL DEFAULT 1')
+        storage.migrate_local(c,DB)
         if not c.execute("SELECT 1 FROM meta WHERE key='initialized'").fetchone():
             c.execute('INSERT INTO teams(name,query) VALUES (?,?)',('Volta Redonda','"Volta Redonda" futebol OR "Voltaço"'))
             c.execute("INSERT INTO meta VALUES ('initialized')")
 
         seed_catalog(c)
-        if 'instagram' not in {r[1] for r in c.execute('PRAGMA table_info(teams)')}:
-            c.execute("ALTER TABLE teams ADD COLUMN instagram TEXT NOT NULL DEFAULT ''")
-        for column,definition in [('channel',"TEXT NOT NULL DEFAULT 'news'"),('caption',"TEXT NOT NULL DEFAULT ''"),('media_type',"TEXT NOT NULL DEFAULT ''"),('gallery',"TEXT NOT NULL DEFAULT '[]'"),('instagram_user',"TEXT NOT NULL DEFAULT ''")]:
-            if column not in {r[1] for r in c.execute('PRAGMA table_info(news)')}: c.execute(f'ALTER TABLE news ADD COLUMN {column} {definition}')
         if not c.execute("SELECT 1 FROM meta WHERE key='instagram_v7'").fetchone():
             c.executemany("UPDATE teams SET instagram=? WHERE catalog_key=? AND instagram=''",[(v,k) for k,v in ig.SEED.items()])
             c.execute("INSERT INTO meta VALUES ('instagram_v7')")
@@ -683,9 +689,16 @@ class Handler(BaseHTTPRequestHandler):
     def send_json(self,data,code=200):
         raw=json.dumps(data,ensure_ascii=False).encode(); self.send_response(code); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw)
     def do_GET(self):
+        try: return self._get()
+        except storage.StorageError: return self.send_json({'error':'Banco indisponível. Tente novamente.'},503)
+    def _get(self):
         if self.path in ('/','/tv','/admin'):
             raw=(ROOT/('tv.html' if self.path=='/tv' else 'index.html')).read_bytes(); self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Cache-Control','no-cache'); self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw); return
-        if self.path=='/health': return self.send_json({'ok':True})
+        if self.path=='/health':
+            try:
+                with db() as c: c.execute('SELECT 1').fetchone()
+                return self.send_json({'ok':True,'storage':'postgresql' if storage.REMOTE else 'sqlite'})
+            except Exception: return self.send_json({'ok':False,'error':'Banco indisponível'},503)
         if urllib.parse.urlsplit(self.path).path=='/api/brand-icon':
             with db() as c: value=get_brand(c)['custom']
             if not value: return self.send_json({'error':'Sem imagem personalizada'},404)
@@ -723,7 +736,7 @@ class Handler(BaseHTTPRequestHandler):
             social.update({"configured":ig.ready(),"configuration":ig.config_status(),"profiles":sum(bool(t["instagram"]) for t in teams),"interval":ig.INTERVAL,"request_step":SOCIAL_STEP,"paused_until":social_pause,"scope_profiles":sum(bool(t["instagram"]) for t in scope if t["kind"]=="club"),"scope_posts":sum(n["channel"]=="instagram" for n in news)})
             for t in teams:
                 t['instagram_suggestion']=CATALOG.get('v13_candidates',{}).get(t['catalog_key'],'') if not t['instagram'] else ''
-            self.send_json({'teams':teams,'news':news,'state':status,'interval':INTERVAL,'brand':brand,'boot':BOOT,'server_time':time.time(),'competitions':CATALOG['competitions'],'season':CATALOG['season'],'batch':BATCH,'panel_interval':PANEL_INTERVAL,'history_start':CUTOFF,'scope_ids':chosen,'scope_channel':channel,'instagram':social,'version':APP_VERSION}); return
+            self.send_json({'teams':teams,'news':news,'state':status,'interval':INTERVAL,'brand':brand,'boot':BOOT,'server_time':time.time(),'competitions':CATALOG['competitions'],'season':CATALOG['season'],'batch':BATCH,'panel_interval':PANEL_INTERVAL,'history_start':CUTOFF,'scope_ids':chosen,'scope_channel':channel,'instagram':social,'version':APP_VERSION,'storage':'postgresql' if storage.REMOTE else 'sqlite'}); return
         self.send_json({'error':'Não encontrado'},404)
     def do_POST(self):
         # All mutations require the server-side secret; read endpoints remain public.
@@ -793,11 +806,14 @@ class Handler(BaseHTTPRequestHandler):
                     # Next regular cycle will include the new team.
                     pass
             self.send_json(result)
+        except storage.StorageError: self.send_json({'error':'Banco indisponível. Alteração não confirmada; tente novamente.'},503)
         except sqlite3.IntegrityError: self.send_json({'error':'Esta equipe já está cadastrada.'},400)
         except Exception as e: self.send_json({'error':str(e)},400)
 
 if __name__=='__main__':
-    init(); server=ThreadingHTTPServer((HOST,PORT),Handler); threading.Thread(target=loop,daemon=True).start(); threading.Thread(target=image_loop,daemon=True).start(); threading.Thread(target=logo_loop,daemon=True).start(); threading.Thread(target=social_loop,daemon=True).start()
+    if os.environ.get('RENDER')=='true' and not storage.REMOTE:
+        raise SystemExit('Configure TEAMSPY_DATABASE_URL no Render antes de publicar a V15.')
+    init(); print('Armazenamento: '+('PostgreSQL externo' if storage.REMOTE else 'SQLite local'),flush=True); server=ThreadingHTTPServer((HOST,PORT),Handler); threading.Thread(target=loop,daemon=True).start(); threading.Thread(target=image_loop,daemon=True).start(); threading.Thread(target=logo_loop,daemon=True).start(); threading.Thread(target=social_loop,daemon=True).start()
     print(f'RADAR FUTEBOL | porta {PORT}',flush=True)
     if HOST=='127.0.0.1' and os.environ.get('RADAR_OPEN_BROWSER')=='1': threading.Timer(0.8,lambda:webbrowser.open(f'http://127.0.0.1:{PORT}')).start()
     try: server.serve_forever()
