@@ -1,9 +1,14 @@
 """V18: conservative BID ingestion, no invented private endpoints or CAPTCHA bypass."""
-import csv, io, re, unicodedata, hashlib, urllib.request, urllib.error, urllib.parse
+import csv, io, re, unicodedata, hashlib, urllib.request, urllib.error, urllib.parse, socket, ssl
 from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
 
 SOURCE='https://bid.cbf.com.br/home'
+ROOT_SOURCE='https://bid.cbf.com.br/'
+
+class BIDError(ValueError):
+    def __init__(self, code, detail):
+        super().__init__(detail); self.code=code
 BR=timezone(timedelta(hours=-3))
 CUTOFF=datetime(2026,12,1,tzinfo=BR)
 INTERVAL=300
@@ -68,7 +73,14 @@ def parse_html(html):
     for table in p.tables:
         try: result.extend(records(table[0],table[1:])); matched=True
         except ValueError: continue
-    if not matched: raise ValueError('O portal não disponibilizou tabela pública compatível (pode exigir interação no navegador).')
+    if not matched:
+        if not p.tables: raise BIDError('sem_tabela','HTTP respondeu, mas não trouxe tabela HTML. O portal pode exigir JavaScript ou seleção de data.')
+        found=set()
+        for table in p.tables:
+            for h in table[0]:
+                found.update(k for k,v in FIELDS.items() if norm(h) in v)
+        missing=', '.join(sorted(REQUIRED-found)) or 'cabeçalhos ambíguos ou distribuídos em tabelas diferentes'
+        raise BIDError('colunas_incompativeis',f'{len(p.tables)} tabela(s) HTML; campos não reconhecidos: {missing}.')
     return result
 
 class OfficialRedirect(urllib.request.HTTPRedirectHandler):
@@ -79,12 +91,26 @@ class OfficialRedirect(urllib.request.HTTPRedirectHandler):
 
 def fetch():
     opener=urllib.request.build_opener(OfficialRedirect())
-    req=urllib.request.Request(SOURCE,headers={'User-Agent':'TeamSpy/18 (consulta publica BID; intervalo 5 minutos)','Accept':'text/html'})
-    with opener.open(req,timeout=15) as r:
-        if r.headers.get_content_type()!='text/html': raise ValueError('Formato da fonte não reconhecido.')
-        data=r.read(MAX_BYTES+1)
-        if len(data)>MAX_BYTES: raise ValueError('Resposta do BID acima do limite.')
-        return parse_html(data.decode(r.headers.get_content_charset() or 'utf-8',errors='replace'))
+    for url in (SOURCE,ROOT_SOURCE):
+        req=urllib.request.Request(url,headers={'User-Agent':'TeamSpy/18.1 (consulta publica BID; intervalo 5 minutos)','Accept':'text/html,application/xhtml+xml'})
+        try:
+            with opener.open(req,timeout=15) as r:
+                if r.headers.get_content_type() not in ('text/html','application/xhtml+xml'): raise BIDError('formato','O servidor respondeu com formato diferente de HTML.')
+                data=r.read(MAX_BYTES+1)
+                if len(data)>MAX_BYTES: raise BIDError('tamanho','Resposta do BID acima do limite de leitura.')
+                return parse_html(data.decode(r.headers.get_content_charset() or 'utf-8',errors='replace'))
+        except urllib.error.HTTPError as e:
+            if e.code in (404,410) and url==SOURCE: continue
+            hint={401:'Acesso exige autenticação.',403:'Acesso recusado pelo servidor.',429:'Limite de consultas atingido.',404:'Página não encontrada.'}.get(e.code,'Servidor retornou erro HTTP.')
+            raise BIDError('http_'+str(e.code),f'HTTP {e.code} — {hint}') from e
+        except urllib.error.URLError as e:
+            reason=e.reason
+            if isinstance(reason,socket.gaierror): raise BIDError('dns','Falha de DNS: servidor não resolveu bid.cbf.com.br.') from e
+            if isinstance(reason,ssl.SSLError): raise BIDError('tls','Falha de conexão HTTPS/TLS com o BID.') from e
+            if isinstance(reason,TimeoutError): raise BIDError('timeout','BID não respondeu dentro do tempo limite.') from e
+            raise BIDError('conexao','Não foi possível estabelecer conexão com o BID.') from e
+        except TimeoutError as e: raise BIDError('timeout','BID não respondeu dentro do tempo limite.') from e
+        except ssl.SSLError as e: raise BIDError('tls','Falha de conexão HTTPS/TLS com o BID.') from e
 
 def movement(kind):
     n=norm(kind)

@@ -28,7 +28,9 @@ social_priority={}
 social_retry={}
 social_pause=0
 SOCIAL_STEP=30
-APP_VERSION='18.0'
+APP_VERSION='18.1'
+bid_run_lock=threading.Lock()
+bid_last_attempt=0.0
 bid_enabled=os.environ.get('TEAMSPY_BID_ENABLED','1').strip()!='0'
 bid_state={'enabled':bid_enabled,'ok':None,'message':'Aguardando primeira consulta ao BID oficial' if bid_enabled else 'Coleta automática desativada','last':None,'count':0,'interval':bid.INTERVAL}
 press_attempt={}
@@ -953,15 +955,31 @@ def social_loop():
         time.sleep(2)
 
 def bid_once():
+    global bid_last_attempt
+    if not bid_run_lock.acquire(blocking=False): return False
     try:
-        records=bid.fetch()
-        with db() as c:
-            teams=[dict(t) for t in c.execute("SELECT * FROM teams WHERE kind='club'")]
-            rows,stats=bid.make_rows(records,teams)
-            added=bid.store(c,rows)
-        with lock: bid_state.update(ok=True,last=now(),count=added,stats=stats,message='Consulta da tabela pública concluída; cobertura limitada aos registros retornados.')
-    except Exception as e:
-        with lock: bid_state.update(ok=False,last=now(),message='BID indisponível ou formato não compatível. Importação manual disponível.',detail=str(e)[:180] if isinstance(e,ValueError) else type(e).__name__)
+        # Share the cooldown between scheduled and administrator requests.
+        if time.monotonic()-bid_last_attempt<60 and bid_last_attempt: return False
+        bid_last_attempt=time.monotonic()
+        with lock: bid_state.update(running=True)
+        stage='consulta'
+        try:
+            records=bid.fetch()
+            stage='armazenamento'
+            with db() as c:
+                teams=[dict(t) for t in c.execute("SELECT * FROM teams WHERE kind='club'")]
+                rows,stats=bid.make_rows(records,teams)
+                added=bid.store(c,rows)
+            with lock: bid_state.update(ok=True,last=now(),count=added,stats=stats,code='ok',detail='',message='Consulta da tabela pública concluída; cobertura limitada aos registros retornados.')
+        except Exception as e:
+            code=e.code if isinstance(e,bid.BIDError) else ('banco' if stage=='armazenamento' else 'falha_consulta')
+            detail=str(e)[:220] if isinstance(e,bid.BIDError) else ('Falha ao processar ou armazenar registros.' if stage=='armazenamento' else 'Falha de consulta: '+type(e).__name__)
+            with lock: bid_state.update(ok=False,last=now(),code=code,message='BID indisponível. Importação manual disponível.',detail=detail)
+            print('BID CBF: '+code+' — '+detail,flush=True)
+        finally:
+            with lock: bid_state.update(running=False)
+        return True
+    finally: bid_run_lock.release()
 
 def bid_loop():
     time.sleep(12)
@@ -1001,6 +1019,9 @@ class Handler(BaseHTTPRequestHandler):
             with db() as c: value=get_brand(c)['custom']
             if not value: return self.send_json({'error':'Sem imagem personalizada'},404)
             head,encoded=value.split(',',1); raw=base64.b64decode(encoded); self.send_response(200); self.send_header('Content-Type',head[5:].split(';')[0]); self.send_header('X-Content-Type-Options','nosniff'); self.send_header('Cache-Control','no-cache'); self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw); return
+        if path=='/api/bid_status':
+            with lock: snapshot=dict(bid_state)
+            return self.send_json(snapshot)
         if path=='/api/data':
             with db() as c:
                 brand=public_brand(get_brand(c)); teams=[dict(x) for x in c.execute('SELECT * FROM teams ORDER BY kind,name')]
@@ -1046,6 +1067,11 @@ class Handler(BaseHTTPRequestHandler):
             length=int(self.headers.get('Content-Length','0'))
             if length<0 or length>(360000 if self.path=='/api/brand' else 100000 if self.path in ('/api/instagram_bulk','/api/bid_import') else 12000): return self.send_json({'error':'Dados muito grandes'},413)
             data=json.loads(self.rfile.read(length) or b'{}')
+            if self.path=='/api/bid_retry':
+                if not bid_enabled: return self.send_json({'error':'Coleta automática desativada.'},409)
+                if not bid_once(): return self.send_json({'error':'Consulta em andamento ou realizada há menos de 60 segundos.'},429)
+                with lock: snapshot=dict(bid_state)
+                return self.send_json(snapshot)
             if self.path=='/api/bid_import':
                 if data.get('confirmed') is not True: raise ValueError('Confirme a conferência com o BID oficial.')
                 records=bid.parse_csv(str(data.get('text','')))
