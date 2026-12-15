@@ -27,7 +27,10 @@ social_priority={}
 social_retry={}
 social_pause=0
 SOCIAL_STEP=30
-APP_VERSION='16.9'
+APP_VERSION='17.0'
+press_attempt={}
+press_status={}
+PRESS_EVERY=3 # One of every three slots; share the existing Meta rate budget.
 social_next_request=0
 social_turn=0
 CATALOG=json.loads((ROOT/'catalogo.json').read_text(encoding='utf-8'))
@@ -91,7 +94,14 @@ def init():
             c.execute("INSERT INTO meta VALUES ('instagram_carioca_v12')")
         apply_catalog_v13(c)
         migrate_independente(c)
+        for row in c.execute("SELECT key,value FROM settings WHERE key LIKE ?",('press_status:%',)):
+            handle=row['key'].split(':',1)[1]
+            if handle not in ig.PRESS_HANDLES: continue
+            try:
+                saved=json.loads(row['value']); press_attempt[handle]=float(saved['attempt']); press_status[handle]=saved['result']
+            except (KeyError,ValueError,TypeError): pass
         c.execute('CREATE INDEX IF NOT EXISTS news_channel_date ON news(channel,published)')
+        c.execute('CREATE INDEX IF NOT EXISTS news_ig_source_url ON news(instagram_user,url)')
         if 'relevance_ok' not in {r[1] for r in c.execute('PRAGMA table_info(news)')}:
             c.execute('ALTER TABLE news ADD COLUMN relevance_ok INTEGER NOT NULL DEFAULT 1')
         if not c.execute("SELECT 1 FROM meta WHERE key='relevance_v10'").fetchone():
@@ -809,32 +819,98 @@ def loop():
         if due: start_refresh()
         time.sleep(2)
 
+def store_social(c,rows):
+    for r in rows:
+        c.execute("""INSERT INTO news(id,team_id,title,source,url,published,found,category,image,caption,media_type,gallery,instagram_user,channel) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'instagram') ON CONFLICT(id) DO UPDATE SET title=excluded.title,caption=excluded.caption,category=excluded.category,image=CASE WHEN excluded.image<>'' THEN excluded.image ELSE news.image END,gallery=CASE WHEN excluded.gallery<>'[]' THEN excluded.gallery ELSE news.gallery END,media_type=excluded.media_type,relevance_ok=1""",r)
+
+# Restrict media-source attribution to clubs explicitly identified in the caption.
+# A newsroom's identity is never sufficient to assign a post to a club.
+def press_matches(clubs, caption):
+    if ig.blocked_caption(caption): return []
+    text=key_name(html_lib.unescape(caption)); mentions=set(re.findall(r'(?<![\w@])@([a-zA-Z0-9_.]{1,30})',caption.lower()))
+    # Exact official handles only, uniquely linked in the existing catalog.
+    handles={}
+    for t in clubs:
+        if t.get('instagram'): handles.setdefault(t['instagram'].lower(),[]).append(t['id'])
+    explicit={ids[0] for h,ids in handles.items() if len(ids)==1 and h in mentions}
+    hits=[]
+    for t in clubs:
+        if t['id'] in explicit or team_matches(t,text): hits.append(t)
+    return hits
+
+def press_rows(items,clubs,handle):
+    rows=[]; accepted=0
+    for post in items:
+        if not isinstance(post,dict): continue
+        caption=str(post.get('caption') or '')
+        if not caption or ig.blocked_caption(caption): continue
+        matched=press_matches(clubs,caption)
+        count=0
+        for t in matched:
+            mapped=dict(t,instagram=handle)
+            rr=ig.normalize_posts([post],mapped,category)
+            rows.extend(rr); count+=len(rr)
+        if count: accepted+=1
+    return rows,accepted
+
+def poll_press(handle,stamp):
+    global social_pause
+    result={'ok':False,'error':'Falha temporária','at':now(),'user':handle}
+    try:
+        items=ig.fetch_press(handle)
+        with db() as c:
+            clubs=[dict(t) for t in c.execute("SELECT id,name,instagram,kind,uf,catalog_key,aliases FROM teams WHERE kind='club'")]
+            rows,accepted=press_rows(items,clubs,handle)
+            # Re-evaluate recent posts from this source: edited or now unrelated captions
+            # must not keep stale team assignments. Preserve rows and seen state.
+            mids={str(p.get('id','')) for p in items if isinstance(p,dict) and re.fullmatch(r'\d{1,40}',str(p.get('id','')))}
+            # Existing post IDs are team-scoped; update only actual source rows via permalink.
+            links={ig.https_url(p.get('permalink'),True) for p in items if isinstance(p,dict) and str(p.get('id','')) in mids}; links.discard('')
+            if links:
+                c.executemany("UPDATE news SET relevance_ok=0 WHERE channel='instagram' AND instagram_user=? AND url=?",[(handle,u) for u in links])
+            store_social(c,rows)
+        result={'ok':True,'count':accepted,'received':len(items),'blocked':len(items)-accepted,'associations':len(rows),'at':now(),'user':handle}
+    except ig.MetaError as e:
+        result={'ok':False,'error':e.label(),'code':e.code,'http':e.http,'subcode':e.subcode,'at':now(),'user':handle}
+        if e.code in (4,17,32,613,80004) or e.http==429: social_pause=time.time()+3600
+        elif e.code==190 or e.http==401: social_pause=time.time()+900
+    except Exception as e:
+        result={'ok':False,'error':'Falha local ao salvar publicações ('+type(e).__name__+')','at':now(),'user':handle}
+    try:
+        with db() as c:
+            c.execute('INSERT INTO settings(key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value',('press_status:'+handle,json.dumps({'attempt':stamp,'result':result},ensure_ascii=False)))
+    except Exception: pass
+    message='Imprensa @'+handle+': '+(str(result['count'])+' publicações associadas' if result['ok'] else result['error'])
+    print(message,flush=True)
+    with lock:
+        press_status[handle]=result; social_state['running']=False; social_state['last']=now(); social_state['next']=max(social_next_request,social_pause); social_state['message']=message
+
 def social_once():
     global social_pause,social_next_request,social_turn
     if not ig.ready():
         with lock: social_state['message']=ig.config_status()
         return
     with db() as c: teams=[dict(t) for t in c.execute("SELECT id,name,instagram FROM teams WHERE kind='club' AND instagram<>''")]
-    if not teams:
-        with lock: social_state['message']='Nenhum perfil cadastrado'
-        return
-    stamp=time.time()
+    stamp=time.time(); press=None; team=None
     with lock:
         if social_state['running'] or stamp<max(social_pause,social_next_request): return
         for k in list(social_priority):
             if social_priority[k]<stamp: social_priority.pop(k,None)
         ordered=sorted((t for t in teams if stamp>=social_retry.get(t['id'],0) and stamp-social_attempt.get(t['id'],0)>=ig.INTERVAL),key=lambda t:(social_attempt.get(t['id'],0),t['id']))
-        if not ordered: return
-        explicit=[t for t in ordered if social_priority.get(t['id'],0)>stamp]
-        preferred=explicit or [t for t in ordered if priority.get(t['id'],0)>stamp]
-        # A newly selected Instagram scope wins over background requests until all its
-        # due profiles have been attempted. A regular request interval remains enforced.
-        pool=preferred or ordered
-        # Within a selection, start with the profile already validated manually in Explorer,
-        # then serve the other never-queried profiles before revisiting successful ones.
-        team=next((t for t in pool if t['instagram']=='flamengo' and t['id'] not in social_attempt),pool[0]); social_turn+=1
-        social_attempt[team['id']]=stamp; social_next_request=stamp+SOCIAL_STEP
-        social_state['running']=True; social_state['message']='Consultando @'+team['instagram']
+        press_due=sorted((h for h in ig.PRESS_HANDLES if ig.PRESS_ENABLED and stamp-press_attempt.get(h,0)>=ig.INTERVAL),key=lambda h:press_attempt.get(h,0))
+        if press_due and (not ordered or social_turn%PRESS_EVERY==PRESS_EVERY-1):
+            press=press_due[0]; press_attempt[press]=stamp; handle=press
+        elif ordered:
+            explicit=[t for t in ordered if social_priority.get(t['id'],0)>stamp]
+            preferred=explicit or [t for t in ordered if priority.get(t['id'],0)>stamp]
+            pool=preferred or ordered
+            team=next((t for t in pool if t['instagram']=='flamengo' and t['id'] not in social_attempt),pool[0])
+            social_attempt[team['id']]=stamp; handle=team['instagram']
+        else: return
+        social_turn+=1; social_next_request=stamp+SOCIAL_STEP
+        social_state['running']=True; social_state['message']='Consultando @'+handle
+    if press:
+        poll_press(press,stamp); return
     result={'ok':False,'error':'Falha ao processar publicações','at':now(),'user':team['instagram']}; message=result['error']
     try:
         items=ig.fetch_profile(team['instagram'])
@@ -844,8 +920,7 @@ def social_once():
             current=c.execute('SELECT instagram FROM teams WHERE id=?',(team['id'],)).fetchone()
             if current and current[0]==team['instagram']:
                 c.executemany("UPDATE news SET relevance_ok=0 WHERE channel='instagram' AND id=?",blocked_ids)
-                for r in rows:
-                    c.execute("""INSERT INTO news(id,team_id,title,source,url,published,found,category,image,caption,media_type,gallery,instagram_user,channel) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'instagram') ON CONFLICT(id) DO UPDATE SET title=excluded.title,caption=excluded.caption,category=excluded.category,image=CASE WHEN excluded.image<>'' THEN excluded.image ELSE news.image END,gallery=CASE WHEN excluded.gallery<>'[]' THEN excluded.gallery ELSE news.gallery END,media_type=excluded.media_type,relevance_ok=1""",r)
+                store_social(c,rows)
         result={'ok':True,'count':len(rows),'received':len(items),'blocked':len(blocked_ids),'at':now(),'user':team['instagram']}
         message='@'+team['instagram']+': '+str(len(rows))+' publicações válidas de '+str(len(items))+' recebidas · '+str(len(blocked_ids))+' bloqueadas por conteúdo/palavras-chave'
     except ig.MetaError as e:
@@ -936,8 +1011,9 @@ class Handler(BaseHTTPRequestHandler):
                     if t['kind']=='competition':
                         hits=[club for club in club_logos if comp in club['competitions'].split(', ') and team_matches(club,n['title'])] if comp else []
                         if len(hits)==1 and hits[0]['logo']: n['crest']=hits[0]['logo']; n['crest_name']=hits[0]['name']
-            with lock: status=json.loads(json.dumps(state)); social=json.loads(json.dumps(social_state))
+            with lock: status=json.loads(json.dumps(state)); social=json.loads(json.dumps(social_state)); press_snapshot=json.loads(json.dumps(press_status))
             social.update({"configured":ig.ready(),"configuration":ig.config_status(),"profiles":sum(bool(t["instagram"]) for t in teams),"interval":ig.INTERVAL,"request_step":SOCIAL_STEP,"paused_until":social_pause,"scope_profiles":sum(bool(t["instagram"]) for t in scope if t["kind"]=="club"),"scope_posts":sum(n["channel"]=="instagram" for n in news)})
+            social['press']={'enabled':ig.PRESS_ENABLED,'profiles':list(ig.PRESS_HANDLES),'status':press_snapshot,'scope_posts':sum(n['channel']=='instagram' and n['instagram_user'] in ig.PRESS_HANDLES for n in news)}
             for t in teams:
                 t['instagram_suggestion']=CATALOG.get('v13_candidates',{}).get(t['catalog_key'],'') if not t['instagram'] else ''
             self.send_json({'teams':teams,'news':news,'state':status,'interval':INTERVAL,'brand':brand,'boot':BOOT,'server_time':time.time(),'competitions':CATALOG['competitions'],'season':CATALOG['season'],'batch':BATCH,'panel_interval':PANEL_INTERVAL,'history_start':CUTOFF,'scope_ids':chosen,'scope_channel':channel,'instagram':social,'version':APP_VERSION,'storage':'postgresql' if storage.REMOTE else 'sqlite'}); return
@@ -990,7 +1066,7 @@ class Handler(BaseHTTPRequestHandler):
                     current=c.execute("SELECT instagram FROM teams WHERE id=? AND kind='club'",(tid,)).fetchone()
                     if not current: raise ValueError('Clube não encontrado.')
                     if current[0]!=handle:
-                        c.execute("DELETE FROM news WHERE team_id=? AND channel='instagram'",(tid,))
+                        c.execute("DELETE FROM news WHERE team_id=? AND channel='instagram' AND instagram_user=?",(tid,current[0]))
                         c.execute('UPDATE teams SET instagram=? WHERE id=?',(handle,tid))
                         with lock: social_attempt.pop(tid,None); social_retry.pop(tid,None); social_priority.pop(tid,None); social_state['status'].pop(tid,None)
                 elif self.path=='/api/instagram_bulk':

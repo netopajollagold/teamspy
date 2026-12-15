@@ -153,3 +153,40 @@ def normalize_posts(items,team,category):
         if len(' '.join(caption.split()))>180: title+='…'
         out.append((post_key(team['id'],mid),team['id'],title,'Instagram @'+team['instagram'],link,published,datetime.now(timezone.utc).isoformat(),category(caption),cover,caption,label,json.dumps(gallery,ensure_ascii=False),team['instagram']))
     return out
+
+# V17: fontes jornalísticas fornecidas pelo administrador (não são clubes).
+PRESS_HANDLES=tuple("""
+centraldoforaam ge.globo andrehernan venecasagrande fabriziorom uolesporte espnbrasil
+jorgenicola futebolinterior ne45minutos lancenet tntsportsbr portalenm goalbrasil
+revistaplacar gazetaesportiva trivela mercadodofutebol bolavipbrasil diariodetorcedor goleada_info
+umdoisesportes nadjapm tretisoficial itatiaiaoficial falagalo13 canalbicagalo ecbahiapontocom
+barabahea meubraga meutimao samircarvalho_jornalista vessoni identidadecorinthiana coxanautas
+instacoritiba samuelvenancio centraldatocaoficial sitenoataque colunadofla paparazzorubronegro fabriciolopes
+netflu victorlessa explosaotricolor esportesopovo futeboles gzhdigital radiogaucha
+jbfilhoreporter portaldogremista radiocaxias jornalpioneiro diariodaregiao onossopalestra pvc
+canalpdeporco podporco diariodopeixe deolhonopeixe atribunasantos alinnefanelli arqtricolor
+arnaldoetironi giovannichacon_ avascainos canaldopedrosa newscolina canaldogarone esportegoiano
+sagresonline maisgoias arenarubronegra bahianoticias fogaonet canaldotf falafogao
+acidadeonribeirao nsctotal radiochapeco ndmais cadaminuto gazetaweb radioeldorado
+4oito olhardireto midianews rdnews portalmorada gazetadelimeira revistacolorada
+vozesdogigante cbnmaringa maringapost jc_pe diariodepernambuco dcmais arede.info
+doloficial oliberal rclubepara podcast45 dgabc eupraticosport portalabcfc
+tribunadonorte acritica portalamazonia jaenoticia rodrigofaraco vozdatorcida jornaldaparaiba
+esportesc omunicipio divisaodeacesso dfesportes metropoles cbncampinas jornalperiscopio
+folhadelondrina cbnlondrina imirante oimparcial diariodeuberlandia diariodovale focoregional
+radioerechim
+""".split())
+PRESS_ENABLED=os.getenv('META_PRESS_ENABLED','1').strip().lower() in ('1','true','yes','on')
+
+def fetch_press(handle):
+    """Same Business Discovery, bounded latest batch. Keep media previews when supported."""
+    if not ready(): raise MetaError()
+    handle=username(handle)
+    if handle not in PRESS_HANDLES: raise ValueError('Fonte não cadastrada')
+    if handle in basic_only: return request_profile(handle,BASIC,20,True)
+    try: return request_profile(handle,EXTENDED,20)
+    except MetaError as e:
+        if e.code!=100 or e.http in (401,403,429): raise
+        data=request_profile(handle,BASIC,20,True)
+        basic_only.add(handle)
+        return data
