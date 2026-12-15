@@ -1,5 +1,6 @@
 import base64, binascii, hmac, json, sqlite3, threading, time, re, unicodedata, hashlib, urllib.request, urllib.parse, xml.etree.ElementTree as ET, webbrowser, os
 import socket, ipaddress, http.client, html as html_lib
+import urllib.error
 import instagram_monitor as ig
 import storage
 from pathlib import Path
@@ -24,7 +25,7 @@ social_priority={}
 social_retry={}
 social_pause=0
 SOCIAL_STEP=30
-APP_VERSION='15.0'
+APP_VERSION='15.2'
 social_next_request=0
 social_turn=0
 CATALOG=json.loads((ROOT/'catalogo.json').read_text(encoding='utf-8'))
@@ -322,9 +323,11 @@ def parse_feed(raw,tid,default_source='Não informado'):
 
 def store_rows(c,rows):
     rows=[r for r in rows if in_history(r[5])]
-    before=c.total_changes
-    c.executemany('INSERT OR IGNORE INTO news(id,team_id,title,source,url,published,found,category,image,source_home) VALUES (?,?,?,?,?,?,?,?,?,?)',rows)
-    added=c.total_changes-before
+    if not rows: return 0
+    # DB-API rowcount works for both sqlite3 and psycopg executemany.
+    # total_changes is specific to sqlite3 and breaks PostgreSQL RSS ingestion.
+    cursor=c.executemany('INSERT OR IGNORE INTO news(id,team_id,title,source,url,published,found,category,image,source_home) VALUES (?,?,?,?,?,?,?,?,?,?)',rows)
+    added=max(0,cursor.rowcount)
     c.executemany("UPDATE news SET image=? WHERE id=? AND image=''",[(r[8],r[0]) for r in rows if r[8]])
     c.executemany("UPDATE news SET source_home=? WHERE id=? AND source_home=''",[(r[9],r[0]) for r in rows if r[9]])
     return added
@@ -554,7 +557,14 @@ def fetch(team):
             if not c.execute('SELECT 1 FROM teams WHERE id=?',(tid,)).fetchone(): return tid,{'ok':True,'count':0,'new':0}
             new=store_rows(c,rows)
         return tid,{'ok':True,'count':len(rows),'new':new,'at':now()}
-    except Exception as e: return tid,{'ok':False,'error':'Falha na consulta RSS ('+type(e).__name__+')','at':now()}
+    except storage.StorageError:
+        print('RSS: falha de armazenamento para equipe '+str(tid),flush=True)
+        return tid,{'ok':False,'error':'RSS: banco de dados indisponível ou operação recusada','at':now()}
+    except urllib.error.HTTPError as e:
+        return tid,{'ok':False,'error':'RSS: HTTP '+str(e.code),'at':now()}
+    except Exception as e:
+        print('RSS: falha para equipe '+str(tid)+' ('+type(e).__name__+')',flush=True)
+        return tid,{'ok':False,'error':'Falha na consulta RSS ('+type(e).__name__+')','at':now()}
 
 def choose_batch(teams, ts):
     """Called under lock. Selected sources due now go first, oldest first."""
@@ -692,18 +702,21 @@ class Handler(BaseHTTPRequestHandler):
         try: return self._get()
         except storage.StorageError: return self.send_json({'error':'Banco indisponível. Tente novamente.'},503)
     def _get(self):
-        if self.path in ('/','/tv','/admin'):
-            raw=(ROOT/('tv.html' if self.path=='/tv' else 'index.html')).read_bytes(); self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Cache-Control','no-cache'); self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw); return
-        if self.path=='/health':
+        path=urllib.parse.urlsplit(self.path).path
+        if path in ('/tv/','/admin/','/health/'):
+            path=path.rstrip('/')
+        if path in ('/','/tv','/admin'):
+            raw=(ROOT/('tv.html' if path=='/tv' else 'index.html')).read_bytes(); self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Cache-Control','no-cache'); self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw); return
+        if path=='/health':
             try:
                 with db() as c: c.execute('SELECT 1').fetchone()
                 return self.send_json({'ok':True,'storage':'postgresql' if storage.REMOTE else 'sqlite'})
             except Exception: return self.send_json({'ok':False,'error':'Banco indisponível'},503)
-        if urllib.parse.urlsplit(self.path).path=='/api/brand-icon':
+        if path=='/api/brand-icon':
             with db() as c: value=get_brand(c)['custom']
             if not value: return self.send_json({'error':'Sem imagem personalizada'},404)
             head,encoded=value.split(',',1); raw=base64.b64decode(encoded); self.send_response(200); self.send_header('Content-Type',head[5:].split(';')[0]); self.send_header('X-Content-Type-Options','nosniff'); self.send_header('Cache-Control','no-cache'); self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw); return
-        if urllib.parse.urlsplit(self.path).path=='/api/data':
+        if path=='/api/data':
             with db() as c:
                 brand=public_brand(get_brand(c)); teams=[dict(x) for x in c.execute('SELECT * FROM teams ORDER BY kind,name')]
                 q=urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
