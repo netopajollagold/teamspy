@@ -20,10 +20,27 @@ BOOT=time.time()
 social_state={"status":{},"last":None,"next":None,"running":False,"message":ig.config_status()}
 social_attempt={}
 social_pause=0
+SOCIAL_STEP=30
+social_next_request=0
+social_turn=0
 CATALOG=json.loads((ROOT/'catalogo.json').read_text(encoding='utf-8'))
 priority={}
 last_attempt={}
-BATCH=12
+BATCH=14
+PANEL_INTERVAL=50
+# 01/12/2026 00:00 no horário de Brasília = 03:00 UTC.
+CUTOFF="2026-12-01T03:00:00+00:00"
+CUTOFF_DT=datetime.fromisoformat(CUTOFF)
+def in_history(value):
+    try:
+        dt=datetime.fromisoformat(value.replace("Z","+00:00"))
+        return dt.tzinfo is not None and dt>=CUTOFF_DT
+    except (AttributeError,TypeError,ValueError):
+        return False
+PRIORITY_TTL=180
+BACKGROUND_BATCH=2
+background_next=0
+maintenance_next=0
 DEFAULT_BRAND={'title':'TEAMSPY · RADAR FUTEBOL','icon':'TS','custom':''}
 ICONS={'TS','⚽','🎯','📡','📊','🏆','🛡️','🦅'}
 MAX_ICON=250*1024
@@ -58,6 +75,16 @@ def init():
             c.executemany("UPDATE teams SET instagram=? WHERE catalog_key=? AND instagram=''",[(v,k) for k,v in ig.SEED.items()])
             c.execute("INSERT INTO meta VALUES ('instagram_v7')")
         c.execute('CREATE INDEX IF NOT EXISTS news_channel_date ON news(channel,published)')
+        if 'relevance_ok' not in {r[1] for r in c.execute('PRAGMA table_info(news)')}:
+            c.execute('ALTER TABLE news ADD COLUMN relevance_ok INTEGER NOT NULL DEFAULT 1')
+        if not c.execute("SELECT 1 FROM meta WHERE key='relevance_v10'").fetchone():
+            clubs={t['id']:dict(t) for t in c.execute("SELECT * FROM teams WHERE kind='club'")}
+            rejected=[(n['id'],) for n in c.execute("SELECT id,team_id,title FROM news WHERE channel='news'") if n['team_id'] in clubs and not team_matches(clubs[n['team_id']],n['title'])]
+            c.executemany('UPDATE news SET relevance_ok=0 WHERE id=?',rejected)
+            c.execute("INSERT INTO meta VALUES ('relevance_v10')")
+            print('Filtro V10: '+str(len(rejected))+' notícias anteriores ocultadas por falta de vínculo claro com o clube.',flush=True)
+
+def norm(s): return ''.join(x for x in unicodedata.normalize('NFKD',s.lower()) if not unicodedata.combining(x))
 
 def key_name(s): return re.sub(r'[^a-z0-9]+',' ',norm(s)).strip()
 
@@ -74,10 +101,83 @@ def seed_catalog(c):
             c.execute('INSERT INTO teams(name,query,competitions,catalog_key,kind,uf,logo,aliases) VALUES (?,?,?,?,?,?,?,?)',(t['name'],t['query'],comps,t['key'],t.get('kind','club'),t['uf'],t['logo'],aliases))
     c.execute("INSERT INTO meta VALUES ('catalog_v6_2027')")
 
+# Club identity, not a substring match. Ambiguous names are intentionally conservative.
+EXPLICIT={
+ 'RJ:americano':['Americano FC','Americano Futebol Clube','Americano de Campos','Americano de Campos dos Goytacazes','Americano RJ','Americano campista'],
+ 'RJ:volta redonda':['Volta Redonda FC','Volta Redonda Futebol Clube','Voltaço'],
+ 'RJ:madureira':['Madureira EC','Madureira Esporte Clube','Madureira RJ'],
+ 'RJ:bangu':['Bangu AC','Bangu Atlético Clube','Bangu RJ'],
+ 'RJ:boavista':['Boavista SC','Boavista Sport Club','Boavista RJ','Boavista de Saquarema'],
+ 'RJ:nova iguacu':['Nova Iguaçu FC','Nova Iguaçu Futebol Clube','Nova Iguaçu RJ'],
+ 'SP:sao paulo':['São Paulo FC','São Paulo Futebol Clube','SPFC','Tricolor Paulista'],
+ 'SP:santos':['Santos FC','Santos Futebol Clube','Peixe'],
+ 'RJ:flamengo':['CR Flamengo','Clube de Regatas do Flamengo','Flamengo RJ','Mengão'],
+ 'RJ:fluminense':['Fluminense FC','Fluminense Football Club','Fluminense RJ'],
+ 'RJ:botafogo':['Botafogo RJ','Botafogo de Futebol e Regatas','Glorioso'],
+ 'RJ:vasco da gama':['Vasco da Gama','CR Vasco da Gama','Vasco SAF','Vasco RJ'],
+ 'BA:vitoria':['EC Vitória','Esporte Clube Vitória','Vitória da Bahia','Vitória BA'],
+ 'BA:bahia':['EC Bahia','Esporte Clube Bahia','Bahia BA'],
+ 'CE:fortaleza':['Fortaleza EC','Fortaleza Esporte Clube'],
+ 'CE:ceara':['Ceará SC','Ceará Sporting Club'],
+}
+# These bare names also denote places, ordinary words or different sports.
+AMBIGUOUS=set(key_name(x) for x in "Americano|Volta Redonda|Nova Iguaçu|Madureira|Bangu|Boavista|São Paulo|Santos|Bahia|Ceará|Fortaleza|Amazonas|Manaus|Goiás|Paraná|Maranhão|Piauí|Sergipe|Rio Branco|São Francisco|Vitória|Floresta|Ferroviário|Maracanã|Horizonte|Gama|Serra|Imperatriz|Athletic|Betim|Costa Rica|Ação|Bragantino|Sousa|Treze|Decisão|Altos|River|Globo|GAS|ASA|Avenida|Glória|Confiança|Lagarto|Falcon|União|Nacional|Capital|Porto|Barcelona|Primavera|Independente|Independência|Trem|Oratório|Real|América|Atlético|Juventude|Operário|Santa Cruz|Cruzeiro|Botafogo|Fluminense|Flamengo|Vasco|Flu|Peixe|Glorioso|Tricolor".split('|'))
+SHORT_BY_KEY={t['key']:key_name(t['short']) for t in CATALOG['teams'] if t.get('kind')!='competition'}
+COLLISIONS={a:{k for k,v in SHORT_BY_KEY.items() if v==a} for a in set(SHORT_BY_KEY.values())}
+# Nationally used unqualified names, allowed only in a football-specific subject context.
+PRIMARY={'RJ:flamengo','RJ:fluminense','RJ:botafogo','RJ:vasco da gama','SP:santos','BA:vitoria','MG:cruzeiro','RS:juventude','PE:nautico','PE:santa cruz'}
+ACTION=r'(?:vence|venceu|perde|perdeu|empata|empatou|enfrenta|enfrentara|recebe|visita|anuncia|anunciou|contrata|contratou|renova|renovou|dispensa|demite|apresenta|oficializa|lanca|estreia|estreara|treina|treinou|acerta|define|divulga|confirma|disputa|avanca|elimina|classifica|se classifica|se prepara|se reapresenta|fecha|busca|reforca|inicia|conquista|marca|goleia|sofre|tem|mira|volta|vai|joga|jogara|segue|e eliminado|e campeao|e derrotado|x|vs|contra)\b'
+FOOTBALL=re.compile(r'\b(?:futebol|clube|time|equipe|elenco|jogador(?:es)?|atleta(?:s)?|treinador|tecnico|goleiro|zagueiro|atacante|volante|lateral|meia|reforco(?:s)?|contratacao|contratacoes|pre temporada|treino(?:s)?|campeonato|carioca|brasileirao|libertadores|sul americana|serie [abcd]|copa do brasil|rodada|estadio|partida|gol|gols|placar|torcida|classificacao|saf|escala(?:cao|coes)|uniforme(?:s)?|patrocinador|patrocinio|relacionados)\b')
+NON_FOOTBALL=re.compile(r'\b(?:futebol americano|nfl|super bowl|flag football|rugby|basquete|nba|volei|futsal|beisebol|hockey|hoquei)\b')
+
+def aliases_for(t):
+    try: aliases=json.loads(t.get('aliases') or '[]')
+    except (TypeError,ValueError): aliases=[]
+    return list(dict.fromkeys([t['name']]+aliases+EXPLICIT.get(t.get('catalog_key',''),[])))
+
 def team_matches(t,title):
-    words=' '+key_name(title)+' '
-    aliases=json.loads(t.get('aliases') or '[]')
-    return any(' '+key_name(a)+' ' in words for a in aliases if key_name(a))
+    if t.get('kind')=='competition': return True
+    text=key_name(html_lib.unescape(title or '')); key=t.get('catalog_key',''); uf=key_name(t.get('uf',''))
+    base=SHORT_BY_KEY.get(key,key_name(t['name']))
+    if not text or NON_FOOTBALL.search(text): return False
+    if key=='RJ:americano':
+        if any(re.search(r'\b'+re.escape(key_name(a))+r'\b',text) for a in EXPLICIT[key]): return True
+        if not re.search(r'\b(?:carioca|campista|campos dos goytacazes|ferj|serie a2 do rio)\b',text): return False
+    aliases=sorted({key_name(a) for a in aliases_for(t) if key_name(a)},key=len,reverse=True)
+    for a in aliases:
+        if not re.search(r'(?<!\w)'+re.escape(a)+r'(?!\w)',text): continue
+        # Ignore explicit qualifiers for another state/club even if bare name appears.
+        if a==base or a in AMBIGUOUS or len(a)<=3:
+            tail=re.findall(r'\b'+re.escape(a)+r' ([a-z]{2})(?:\b)',text)
+            states={'ac','al','ap','am','ba','ce','df','es','go','ma','mt','ms','mg','pa','pb','pr','pe','pi','rj','rn','rs','ro','rr','sc','sp','se','to'}
+            if any(x in states-{'se'} and x!=uf for x in tail): continue
+            if len(COLLISIONS.get(a,()))>1 and key not in PRIMARY: continue
+            # Reject bare name when embedded in another catalogued club name.
+            other_aliases=[n for k,n in SHORT_BY_KEY.items() if k!=key and n!=a and (' '+a+' ') in (' '+n+' ')]
+            if any(re.search(r'\b'+re.escape(n)+r'\b',text) for n in other_aliases): continue
+            # A location mention is not a club mention (e.g. "gol em Volta Redonda").
+            if re.search(r'\b(?:em|na cidade de|no municipio de) '+re.escape(a)+r'\b',text) and not re.search(r'\b'+re.escape(a)+r' '+ACTION,text): continue
+            direct=re.search(r'(?<!\w)'+re.escape(a)+r' '+ACTION,text)
+            role=re.search(r'\b(?:elenco|time|clube|equipe|jogadores?|tecnico|treinador|torcida|goleiro|atacante|zagueiro|volante|reforcos?|contratacoes|diretoria|presidente|treino|pre temporada|uniforme|saf) (?:d[oa]s?|para o|para a) '+re.escape(a)+r'\b',text)
+            match=re.search(r'\b(?:x|vs|contra) (?:o |a )?'+re.escape(a)+r'\b',text)
+            if (direct or role or match) and (a not in AMBIGUOUS or FOOTBALL.search(text) or key.startswith('RJ:') and a in {'americano','flamengo','vasco da gama','fluminense','bangu','boavista','madureira','volta redonda'} or a in {'botafogo','vasco','santos','sao paulo'} and bool(match)):
+                return True
+            # Acronyms and distinctive names can match in a clear football headline;
+            # names of locations/common words cannot pass via generic context alone.
+            if a not in AMBIGUOUS and len(COLLISIONS.get(a,()))<=1 and FOOTBALL.search(text) and not re.search(r'\b(?:em|na cidade de|no municipio de) '+re.escape(a)+r'\b',text): return True
+            continue
+        if a in {'peixe','flu','glorioso','tricolor'}: continue
+        # Qualified alias or distinctive full name; a place-only mention is rejected.
+        if re.search(r'\b(?:em|na cidade de|no municipio de) '+re.escape(a)+r'\b',text) and not re.search(r'\b'+re.escape(a)+r' '+ACTION,text): continue
+        if a in {key_name(t['name']),base} and not FOOTBALL.search(text) and not re.search(r'\b'+re.escape(a)+r' '+ACTION,text): continue
+        return True
+    return False
+
+def club_query(t):
+    key=t.get('catalog_key','')
+    if key=='RJ:americano': return '("Americano FC" OR "Americano Futebol Clube" OR "Americano de Campos" OR "Americano campista" OR ("Americano" "Carioca")) -"futebol americano" -NFL'
+    if key=='RJ:volta redonda': return '("Volta Redonda FC" OR "Volta Redonda Futebol Clube" OR "Voltaço" OR ("Volta Redonda" futebol)) -"futebol americano"'
+    return t['query']+' -"futebol americano" -NFL' if t.get('kind')=='club' else t['query']
 
 def logo_loop():
     # Exact name/alias matches only; do not guess between homonyms.
@@ -127,7 +227,6 @@ def checked_icon(value):
     if not ((kind=='png' and raw.startswith(b'\x89PNG\r\n\x1a\n')) or (kind=='jpeg' and raw.startswith(b'\xff\xd8\xff')) or (kind=='webp' and raw.startswith(b'RIFF') and raw[8:12]==b'WEBP')): raise ValueError('Formato de imagem inválido.')
     return value
 
-def norm(s): return ''.join(x for x in unicodedata.normalize('NFKD',s.lower()) if not unicodedata.combining(x))
 def category(title):
     t=norm(title)
     for name,words in [('Lesões e desfalques',['lesao','lesion','desfalque','machuc','departamento medico','suspens','fora do jogo']),('Mercado',['contrat','reforco','mercado','negocia','transfer','renova','emprestimo','sondagem','rescisao']),('Escalação e treino',['escalac','escalado','treino','treinamento','provavel time','preparacao','coletivo']),('Comissão técnica',['treinador','tecnico','comissao tecnica','demit','auxiliar']),('Jogos e resultados',['vence','venceu','derrota','empate','placar','confronto','rodada','estreia','jogo','partida','classifica'])]:
@@ -135,7 +234,7 @@ def category(title):
     return 'Geral'
 
 def now(): return datetime.now(timezone.utc).isoformat()
-def feed_url(query): return 'https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':query+' when:7d','hl':'pt-BR','gl':'BR','ceid':'BR:pt-419'})
+def feed_url(query): return 'https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':'('+query+') after:2026-11-30','hl':'pt-BR','gl':'BR','ceid':'BR:pt-419'})
 class ImgParser(HTMLParser):
     def __init__(self): super().__init__(); self.urls=[]
     def handle_starttag(self,tag,attrs):
@@ -179,12 +278,14 @@ def parse_feed(raw,tid,default_source='Não informado'):
         if title.endswith(suffix): title=title[:-len(suffix)]
         try: published=parsedate_to_datetime(item.findtext('pubDate')).astimezone(timezone.utc).isoformat()
         except Exception: published=None
+        if not in_history(published): continue
         # Stable per team and publisher/title even when Google changes the redirect.
         ident=hashlib.sha256(f'{tid}|{norm(source)}|{norm(title)}'.encode()).hexdigest()
         result.append((ident,tid,title,source,url,published,now(),category(title),item_image(item),item.find('source').get('url','') if item.find('source') is not None else ''))
     return result
 
 def store_rows(c,rows):
+    rows=[r for r in rows if in_history(r[5])]
     before=c.total_changes
     c.executemany('INSERT OR IGNORE INTO news(id,team_id,title,source,url,published,found,category,image,source_home) VALUES (?,?,?,?,?,?,?,?,?,?)',rows)
     added=c.total_changes-before
@@ -199,7 +300,7 @@ def ge_enrich():
         with urllib.request.urlopen(req,timeout=12) as r: raw=r.read(4_000_000)
         images={norm(r[2]):r[8] for r in parse_feed(raw,0,'ge') if r[8]}
         with db() as c:
-            updates=[(images[norm(r['title'])],r['id']) for r in c.execute("SELECT id,title,source FROM news WHERE image='' ORDER BY found DESC LIMIT 2500") if norm(r['title']) in images and (norm(r['source']) in ('ge','ge.globo','ge.globo.com','globo esporte','globoesporte.com') or norm(r['source']).startswith('ge -'))]
+            updates=[(images[norm(r['title'])],r['id']) for r in c.execute("SELECT id,title,source FROM news WHERE image='' AND julianday(published)>=julianday(?) ORDER BY found DESC LIMIT 2500",(CUTOFF,)) if norm(r['title']) in images and (norm(r['source']) in ('ge','ge.globo','ge.globo.com','globo esporte','globoesporte.com') or norm(r['source']).startswith('ge -'))]
             c.executemany('UPDATE news SET image=? WHERE id=?',updates)
         return {'ok':True,'count':len(updates)}
     except Exception as e: return {'ok':False,'error':str(e)}
@@ -390,7 +491,7 @@ def image_loop():
         try:
             with db() as c:
                 # Rotate by oldest attempt; prioritize fresh stories with no attempt.
-                row=c.execute("SELECT id,title,url,source_home,article_url FROM news WHERE channel='news' AND image='' AND image_retry<=? ORDER BY COALESCE(published,found) DESC LIMIT 1",(time.time(),)).fetchone()
+                row=c.execute("SELECT id,title,url,source_home,article_url FROM news WHERE channel='news' AND image='' AND relevance_ok=1 AND image_retry<=? AND julianday(published)>=julianday(?) ORDER BY julianday(published) DESC LIMIT 1",(time.time(),CUTOFF)).fetchone()
             if not row: time.sleep(15); continue
             row=dict(row)
             image,article,result=enrich_one(row)
@@ -408,39 +509,63 @@ def image_loop():
 def fetch(team):
     tid=team['id']
     try:
-        req=urllib.request.Request(feed_url(team['query']),headers={'User-Agent':'Mozilla/5.0 (compatible; RadarFutebol/1.0)','Accept':'application/rss+xml, application/xml, text/xml'})
+        req=urllib.request.Request(feed_url(club_query(team)),headers={'User-Agent':'Mozilla/5.0 (compatible; RadarFutebol/1.0)','Accept':'application/rss+xml, application/xml, text/xml'})
         with urllib.request.urlopen(req,timeout=18) as r: data=r.read(4_000_000)
         rows=parse_feed(data,tid)
-        if team.get('kind')=='club' and team.get('catalog_key'):
+        if team.get('kind')=='club':
             rows=[r for r in rows if team_matches(team,r[2])]
         with db() as c:
             if not c.execute('SELECT 1 FROM teams WHERE id=?',(tid,)).fetchone(): return tid,{'ok':True,'count':0,'new':0}
             new=store_rows(c,rows)
         return tid,{'ok':True,'count':len(rows),'new':new,'at':now()}
-    except Exception as e: return tid,{'ok':False,'error':str(e),'at':now()}
+    except Exception as e: return tid,{'ok':False,'error':'Falha na consulta RSS ('+type(e).__name__+')','at':now()}
+
+def choose_batch(teams, ts):
+    """Called under lock. Selected sources due now go first, oldest first."""
+    for k in list(priority):
+        if priority[k]<ts: priority.pop(k,None)
+    ordered=sorted(teams,key=lambda t:(last_attempt.get(t['id'],0),t['id']))
+    preferred=[t for t in ordered if t['id'] in priority and ts-last_attempt.get(t['id'],0)>=INTERVAL]
+    background=[t for t in ordered if t['id'] not in priority and ts-last_attempt.get(t['id'],0)>=INTERVAL]
+    batch=preferred[:BATCH]
+    if ts>=background_next:
+        # Reserve the selected scope its full capacity; background still gets a small turn.
+        batch+=background[:BACKGROUND_BATCH if priority else BATCH]
+    return batch
 
 def refresh():
+    global background_next, maintenance_next
     try:
         with db() as c: teams=[dict(x) for x in c.execute('SELECT * FROM teams')]
         with lock:
-            ts=time.time()
-            for k in list(priority):
-                if priority[k]<ts: priority.pop(k,None)
-            ordered=sorted(teams,key=lambda t:(last_attempt.get(t['id'],0),t['id']))
-            preferred=[t for t in ordered if t['id'] in priority]
-            background=[t for t in ordered if t['id'] not in priority]
-            batch=preferred[:8]+background[:BATCH-min(8,len(preferred))]
-            used={t['id'] for t in batch}
-            batch+=( [t for t in ordered if t['id'] not in used][:BATCH-len(batch)] )
+            ts=time.time(); batch=choose_batch(teams,ts)
+            if ts>=background_next: background_next=ts+INTERVAL
             for t in batch: last_attempt[t['id']]=ts
-        with ThreadPoolExecutor(max_workers=5) as pool: results=dict(pool.map(fetch,batch))
-        with db() as c: c.execute('DELETE FROM news WHERE found < ?',(datetime.fromtimestamp(time.time()-14*86400,timezone.utc).isoformat(),))
-        images=ge_enrich() if teams else {'ok':True,'count':0}
-        with lock: state['images']=images; state['status'].update(results); state['batch_status']=results; state['last']=now(); state['next']=time.time()+INTERVAL; state['error']=None
+            state['active_batch']=[t['id'] for t in batch]
+        if not batch: return
+        # Collect independently. A slow source must not discard results from other clubs.
+        from concurrent.futures import as_completed
+        results={}
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            futures=[pool.submit(fetch,t) for t in batch]
+            for f in as_completed(futures):
+                tid,result=f.result(); results[tid]=result
+                with lock:
+                    state['status'][tid]=result
+                    last_attempt[tid]=time.time()
+        if time.time()>=maintenance_next:
+            maintenance_next=time.time()+900
+            # Histórico fixo desde 01/12/2026; não excluir por idade de coleta.
+            # Do not hold the priority collector while the extra GE image feed is fetched.
+            threading.Thread(target=ge_enrich,daemon=True).start()
+        with lock: state['batch_status']=results; state['last']=now(); state['error']=None
     except Exception as e:
-        with lock: state['error']=str(e); state['next']=time.time()+INTERVAL
+        with lock: state['error']=str(e); background_next=max(background_next,time.time()+30)
     finally:
-        with lock: state['running']=False
+        with lock:
+            ts=time.time()
+            state['next']=max(ts,min([background_next or ts]+[last_attempt.get(k,0)+INTERVAL for k,v in priority.items() if v>ts]))
+            state['active_batch']=[]; state['running']=False
 
 def start_refresh():
     with lock:
@@ -449,13 +574,17 @@ def start_refresh():
     threading.Thread(target=refresh,daemon=True).start(); return True
 
 def loop():
+    # Give the initial browser request a chance to register its selection on cold start.
+    time.sleep(3)
     while True:
-        with lock: due=not state['running'] and (state['next'] is None or time.time()>=state['next'])
+        with lock:
+            ts=time.time()
+            due=not state['running'] and (ts>=background_next or any(exp>ts and ts-last_attempt.get(k,0)>=INTERVAL for k,exp in priority.items()))
         if due: start_refresh()
         time.sleep(2)
 
 def social_once():
-    global social_pause
+    global social_pause,social_next_request,social_turn
     if not ig.ready(): return
     with db() as c: teams=[dict(t) for t in c.execute("SELECT id,name,instagram FROM teams WHERE kind='club' AND instagram<>''")]
     if not teams:
@@ -463,39 +592,46 @@ def social_once():
         return
     stamp=time.time()
     with lock:
-        if stamp<social_pause: return
-        # Oldest checked profile first; alternate priority and other profiles to avoid starvation.
-        ordered=sorted(teams,key=lambda t:(social_attempt.get(t['id'],0),t['id']))
+        if stamp<max(social_pause,social_next_request): return
+        ordered=sorted((t for t in teams if stamp-social_attempt.get(t['id'],0)>=ig.INTERVAL),key=lambda t:(social_attempt.get(t['id'],0),t['id']))
+        if not ordered: return
         preferred=[t for t in ordered if priority.get(t['id'],0)>stamp]
-        use_priority=len(social_attempt)==0 or int(stamp/ig.INTERVAL)%2==0
-        team=(preferred or ordered)[0] if use_priority else ordered[0]
-        social_attempt[team['id']]=stamp; social_state['running']=True; social_state['message']='Consultando @'+team['instagram']
+        background=[t for t in ordered if t not in preferred]
+        # Prioritize active selection immediately; reserve every fifth request for other profiles.
+        team=(background[0] if social_turn%5==4 and background else (preferred or ordered)[0]); social_turn+=1
+        social_attempt[team['id']]=stamp; social_next_request=stamp+SOCIAL_STEP
+        social_state['running']=True; social_state['message']='Consultando @'+team['instagram']
+    result={'ok':False,'error':'Falha ao processar publicações','at':now(),'user':team['instagram']}; message=result['error']
     try:
-        rows=ig.normalize_posts(ig.fetch_profile(team['instagram']),team,category)
+        items=ig.fetch_profile(team['instagram'])
+        rows=[r for r in ig.normalize_posts(items,team,category) if in_history(r[5])]
         with db() as c:
             current=c.execute('SELECT instagram FROM teams WHERE id=?',(team['id'],)).fetchone()
             if current and current[0]==team['instagram']:
                 for r in rows:
-                    c.execute("""INSERT INTO news(id,team_id,title,source,url,published,found,category,image,caption,media_type,gallery,instagram_user,channel) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'instagram') ON CONFLICT(id) DO UPDATE SET title=excluded.title,caption=excluded.caption,category=excluded.category,image=excluded.image,gallery=excluded.gallery,media_type=excluded.media_type""",r)
-        result={'ok':True,'count':len(rows),'at':now(),'user':team['instagram']}
-        message='Instagram: última consulta concluída'
+                    c.execute("""INSERT INTO news(id,team_id,title,source,url,published,found,category,image,caption,media_type,gallery,instagram_user,channel) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'instagram') ON CONFLICT(id) DO UPDATE SET title=excluded.title,caption=excluded.caption,category=excluded.category,image=CASE WHEN excluded.image<>'' THEN excluded.image ELSE news.image END,gallery=CASE WHEN excluded.gallery<>'[]' THEN excluded.gallery ELSE news.gallery END,media_type=excluded.media_type""",r)
+        result={'ok':True,'count':len(rows),'received':len(items),'at':now(),'user':team['instagram']}
+        message='@'+team['instagram']+': '+str(len(rows))+' publicações válidas de '+str(len(items))+' recebidas'
     except ig.MetaError as e:
-        result={'ok':False,'error':e.label(),'at':now(),'user':team['instagram']}; message=e.label()
+        result={'ok':False,'error':e.label(),'code':e.code,'http':e.http,'at':now(),'user':team['instagram']}; message=e.label()
         if e.code in (4,17,32,613,80004) or e.http==429: social_pause=time.time()+3600
         elif e.code in (190,10,200,299) or e.http in (401,403): social_pause=time.time()+900
     except Exception:
-        result={'ok':False,'error':'Falha ao processar publicações','at':now(),'user':team['instagram']}; message=result['error']
+        pass
     finally:
+        print('Instagram @'+team['instagram']+': '+message,flush=True)
         with lock:
-            social_state['running']=False; social_state['last']=now(); social_state['next']=max(time.time()+ig.INTERVAL,social_pause); social_state['message']=message; social_state['status'][team['id']]=result
+            social_state['running']=False; social_state['last']=now(); social_state['next']=max(social_next_request,social_pause); social_state['message']=message; social_state['status'][team['id']]=result
 
 def social_loop():
+    time.sleep(3)
+    print('Instagram: '+ig.config_status(),flush=True)
     while True:
         try:
             if ig.ready(): social_once()
         except Exception:
             with lock: social_state['message']='Falha temporária na coleta Instagram'; social_state['running']=False
-        time.sleep(ig.INTERVAL)
+        time.sleep(2)
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -518,9 +654,15 @@ class Handler(BaseHTTPRequestHandler):
                 scope=[t for t in teams if (not comp or comp in [x.strip() for x in t['competitions'].split(',')]) and (not ids or t['id'] in ids)]
                 if comp or ids:
                     with lock:
-                        for t in scope: priority[t['id']]=time.time()+45
-                chosen=[t['id'] for t in scope]
-                news=[dict(x) for x in c.execute('SELECT * FROM news WHERE team_id IN ('+','.join('?' for _ in chosen)+')'+(' AND channel=?' if channel else '')+' ORDER BY COALESCE(published,found) DESC LIMIT 700',chosen+([channel] if channel else []))] if chosen else []
+                        for t in scope:
+                            if t['kind']=='club' or not any(x['kind']=='club' for x in scope): priority[t['id']]=time.time()+PRIORITY_TTL
+                chosen=[t['id'] for t in scope if not (t['kind']=='competition' and any(x['kind']=='club' for x in scope))]
+                news=[]
+                if chosen:
+                    args=chosen+[CUTOFF]+([channel] if channel else [])
+                    # Return the full collected history of this scope, strictly by publication date.
+                    sql="SELECT * FROM news WHERE team_id IN ("+','.join('?' for _ in chosen)+") AND relevance_ok=1 AND julianday(published)>=julianday(?)"+(' AND channel=?' if channel else '')+" ORDER BY julianday(published) DESC,id ASC"
+                    news=[dict(x) for x in c.execute(sql,args)]
                 club_logos=[t for t in teams if t['kind']=='club']
                 lookup={t['id']:t for t in teams}
                 # For a generic tournament story use a crest only on a unique club match.
@@ -531,8 +673,8 @@ class Handler(BaseHTTPRequestHandler):
                         hits=[club for club in club_logos if comp in club['competitions'].split(', ') and team_matches(club,n['title'])] if comp else []
                         if len(hits)==1 and hits[0]['logo']: n['crest']=hits[0]['logo']; n['crest_name']=hits[0]['name']
             with lock: status=json.loads(json.dumps(state)); social=json.loads(json.dumps(social_state))
-            social.update({"configured":ig.ready(),"configuration":ig.config_status(),"profiles":sum(bool(t["instagram"]) for t in teams),"interval":ig.INTERVAL})
-            self.send_json({'teams':teams,'news':news,'state':status,'interval':INTERVAL,'brand':brand,'boot':BOOT,'server_time':time.time(),'competitions':CATALOG['competitions'],'season':CATALOG['season'],'batch':BATCH,'instagram':social}); return
+            social.update({"configured":ig.ready(),"configuration":ig.config_status(),"profiles":sum(bool(t["instagram"]) for t in teams),"interval":ig.INTERVAL,"request_step":SOCIAL_STEP,"paused_until":social_pause})
+            self.send_json({'teams':teams,'news':news,'state':status,'interval':INTERVAL,'brand':brand,'boot':BOOT,'server_time':time.time(),'competitions':CATALOG['competitions'],'season':CATALOG['season'],'batch':BATCH,'panel_interval':PANEL_INTERVAL,'history_start':CUTOFF,'scope_ids':chosen,'instagram':social}); return
         self.send_json({'error':'Não encontrado'},404)
     def do_POST(self):
         # All mutations require the server-side secret; read endpoints remain public.
@@ -578,6 +720,7 @@ class Handler(BaseHTTPRequestHandler):
                     if not c.execute("UPDATE teams SET logo=?,logo_manual=? WHERE id=? AND kind='club'",(logo,1 if logo else 0,tid)).rowcount: raise ValueError('Clube não encontrado.')
                 elif self.path=='/api/delete':
                     tid=int(data['id']); c.execute('DELETE FROM news WHERE team_id=?',(tid,)); c.execute('DELETE FROM teams WHERE id=?',(tid,))
+                    with lock: priority.pop(tid,None); last_attempt.pop(tid,None); state['status'].pop(tid,None); social_attempt.pop(tid,None); social_state['status'].pop(tid,None)
                 elif self.path=='/api/seen': c.execute('UPDATE news SET seen=1 WHERE id=?',(str(data['id']),))
                 elif self.path=='/api/seen_all': c.execute('UPDATE news SET seen=1')
                 elif self.path!='/api/refresh': return self.send_json({'error':'Não encontrado'},404)

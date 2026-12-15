@@ -20,7 +20,13 @@ class MetaError(Exception):
         return 'Falha de comunicação com a Meta. Nova tentativa automática.'
 
 def ready(): return ENABLED and bool(TOKEN and re.fullmatch(r'\d+',IG_ID) and re.fullmatch(r'v\d+\.\d+',VERSION))
-def config_status(): return 'desativado' if not ENABLED else 'aguardando configuração' if not ready() else 'configurado'
+def config_status():
+    if not ENABLED: return 'Instagram desativado: META_INSTAGRAM_ENABLED deve ser 1'
+    missing=[]
+    if not TOKEN: missing.append('META_ACCESS_TOKEN')
+    if not re.fullmatch(r'\d+',IG_ID): missing.append('META_IG_USER_ID')
+    if not re.fullmatch(r'v\d+\.\d+',VERSION): missing.append('META_GRAPH_VERSION')
+    return 'Instagram: verifique '+', '.join(missing) if missing else 'Instagram configurado; aguardando consulta' 
 
 def username(value):
     s=str(value or '').strip()
@@ -45,12 +51,16 @@ def https_url(s,post=False):
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
 
-def fetch_profile(handle):
-    if not ready(): raise MetaError()
-    handle=username(handle)
-    fields='business_discovery.username('+handle+'){username,media.limit(20){id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url,thumbnail_url}}}'
-    url='https://graph.facebook.com/'+VERSION+'/'+IG_ID+'?'+urllib.parse.urlencode({'fields':fields})
-    req=urllib.request.Request(url,headers={'Authorization':'Bearer '+TOKEN,'Accept':'application/json','User-Agent':'TEAMSPY/7.0'})
+# On an unsupported field, retry with the same minimal fields used in the
+# successful Graph API Explorer test. No token or raw Meta payload in logs.
+BASIC='id,caption,media_type,media_url,permalink,timestamp'
+EXTENDED=BASIC+',media_product_type,thumbnail_url,children{media_type,media_url,thumbnail_url}'
+basic_only=set()
+
+def request_profile(handle,fields,limit,include_count=False):
+    selection='business_discovery.username('+handle+'){username,'+('media_count,' if include_count else '')+'media.limit('+str(limit)+'){'+fields+'}}'
+    url='https://graph.facebook.com/'+VERSION+'/'+IG_ID+'?'+urllib.parse.urlencode({'fields':selection})
+    req=urllib.request.Request(url,headers={'Authorization':'Bearer '+TOKEN,'Accept':'application/json','User-Agent':'TEAMSPY/10.0'})
     try:
         with urllib.request.build_opener(NoRedirect()).open(req,timeout=20) as r: raw=json.loads(r.read(3_000_000))
     except urllib.error.HTTPError as e:
@@ -63,6 +73,17 @@ def fetch_profile(handle):
     if p.get('username','').lower()!=handle or not isinstance(p.get('media',{}).get('data'),list): raise MetaError(100)
     return p['media']['data']
 
+def fetch_profile(handle):
+    if not ready(): raise MetaError()
+    handle=username(handle)
+    if handle in basic_only: return request_profile(handle,BASIC,5,True)
+    try: return request_profile(handle,EXTENDED,20)
+    except MetaError as e:
+        if e.code!=100 or e.http in (401,403,429): raise
+        data=request_profile(handle,BASIC,5,True)
+        basic_only.add(handle)
+        return data
+
 def normalize_posts(items,team,category):
     out=[]
     for p in items:
@@ -72,10 +93,10 @@ def normalize_posts(items,team,category):
         try:
             published=datetime.fromisoformat(p['timestamp'].replace('Z','+00:00')).astimezone(timezone.utc).isoformat()
         except (ValueError,TypeError,KeyError): continue
-        if time.time()-datetime.fromisoformat(published).timestamp()>14*86400: continue
+        if datetime.fromisoformat(published)<datetime(2026,12,1,3,tzinfo=timezone.utc): continue
         caption=str(p.get('caption') or '').strip()[:2200]
         kind=p.get('media_type',''); product=p.get('media_product_type','')
-        label='Reel' if product=='REELS' else {'VIDEO':'Vídeo','CAROUSEL_ALBUM':'Carrossel','IMAGE':'Foto'}.get(kind,'Publicação')
+        label='Reel' if product=='REELS' or '/reel/' in link else {'VIDEO':'Vídeo','CAROUSEL_ALBUM':'Carrossel','IMAGE':'Foto'}.get(kind,'Publicação')
         gallery=[]
         for m in ([p] if kind!='CAROUSEL_ALBUM' else (p.get('children') or {}).get('data',[])[:20]):
             typ=m.get('media_type'); url=https_url(m.get('media_url')); poster=https_url(m.get('thumbnail_url')) if typ=='VIDEO' else url
