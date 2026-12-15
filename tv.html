@@ -60,7 +60,7 @@ function crestUrls(team,extra){
   const saved=team?.logo||'';
   const key=ogolCrestKey(team),reference=key?OGOL_CRESTS[key]:'';
   const alternatives=team?.catalog_key?CREST_FALLBACKS[team.catalog_key]||[]:[];
-  return [...new Set([saved,extra,reference,...alternatives].filter(x=>typeof x==='string'&&/^https:\/\//i.test(x)))];
+  return [...new Set([saved,extra,reference,...alternatives].filter(x=>typeof x==='string'&&(/^https:\/\//i.test(x)||/^\/api\/team-crest\?id=\d+&v=[0-9a-f]{24}$/.test(x))))];
 }
 function homeCrest(team){return team?.catalog_key==='RJ:volta redonda'||(team?.uf==='RJ'&&/^volta redonda(?: f\.?c\.?)?$/i.test(team.name||''))}
 function crestToken(name,urls,home=false){

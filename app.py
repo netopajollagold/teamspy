@@ -25,7 +25,7 @@ social_priority={}
 social_retry={}
 social_pause=0
 SOCIAL_STEP=30
-APP_VERSION='16.5'
+APP_VERSION='16.6'
 social_next_request=0
 social_turn=0
 CATALOG=json.loads((ROOT/'catalogo.json').read_text(encoding='utf-8'))
@@ -426,6 +426,93 @@ def page_request(url, body=None, headers=None, google_only=False):
         finally: conn.close()
     raise ValueError('Muitos redirecionamentos')
 
+# V16.6: import only publicly accessible oGol club crests, with explicit preview.
+OGOL_PAGE_HOSTS={'www.ogol.com.br','ogol.com.br'}
+OGOL_IMAGE_HOSTS=OGOL_PAGE_HOSTS|{'cdn-img.staticzz.com','staticzz.com','www.zerozero.pt','zerozero.pt'}
+CREST_MAX=250*1024
+crest_previews={}
+crest_preview_lock=threading.Lock()
+
+def ogol_page(value):
+    u=urllib.parse.urlsplit(str(value).strip())
+    m=re.fullmatch(r'/equipe/[a-zA-Z0-9_-]+/(\d{1,9})/?',u.path)
+    if u.scheme!='https' or u.hostname not in OGOL_PAGE_HOSTS or u.username or u.password or u.port not in (None,443) or not m:
+        raise ValueError('Cole o link HTTPS da página de uma equipe no oGol (ex.: /equipe/nome/1234).')
+    return 'https://www.ogol.com.br'+u.path.rstrip('/'),m[1]
+
+def ogol_fetch(url,hosts,limit,accept):
+    for _ in range(4):
+        url=public_url(url); u=urllib.parse.urlsplit(url)
+        if u.hostname not in hosts: raise ValueError('O endereço redirecionou para uma fonte não autorizada.')
+        conn=PublicHTTPS(u.hostname,timeout=8)
+        try:
+            conn.request('GET',urllib.parse.urlunsplit(('', '', u.path or '/',u.query,'')),headers={'User-Agent':'TEAMSPY/16.6 (club crest preview)','Accept':accept,'Accept-Language':'pt-BR','Accept-Encoding':'identity'})
+            r=conn.getresponse()
+            if r.status in (301,302,303,307,308):
+                loc=r.getheader('Location')
+                if not loc: raise ValueError('Redirecionamento sem destino.')
+                url=urllib.parse.urljoin(url,loc); continue
+            if r.status!=200: raise ValueError('A fonte recusou ou não disponibilizou o arquivo (HTTP '+str(r.status)+').')
+            raw=r.read(limit+1)
+            if len(raw)>limit: raise ValueError('Arquivo da fonte acima do limite permitido.')
+            return url,(r.getheader('Content-Type') or '').split(';')[0].lower().strip(),raw
+        finally: conn.close()
+    raise ValueError('Muitos redirecionamentos.')
+
+class OgolCrestParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True); self.images=[]; self.title=''; self.in_title=False
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=='title': self.in_title=True
+        if tag=='meta' and (a.get('property') or a.get('name') or '').lower() in ('og:image','og:image:secure_url','twitter:image'):
+            self.images.append((0,a.get('content','')))
+        if tag=='img':
+            for k in ('src','data-src','data-original','data-lazy-src'):
+                if a.get(k): self.images.append((1,a[k]))
+            for k in ('srcset','data-srcset'):
+                for v in (a.get(k) or '').split(','):
+                    if v.strip(): self.images.append((2,v.strip().split()[0]))
+    def handle_endtag(self,tag):
+        if tag=='title': self.in_title=False
+    def handle_data(self,data):
+        if self.in_title: self.title+=data
+
+def ogol_candidates(page,club_id,markup):
+    parser=OgolCrestParser(); parser.feed(markup)
+    out=[]
+    for rank,src in sorted(parser.images,key=lambda x:x[0]):
+        url=urllib.parse.urljoin(page,src); u=urllib.parse.urlsplit(url)
+        if u.scheme!='https' or u.hostname not in OGOL_IMAGE_HOSTS or u.username or u.password or u.port not in (None,443): continue
+        # Never select the opposing team, site brand, player photograph, or ad.
+        if not re.search(r'/logos/(?:equipas|equipes|teams)/',u.path,re.I): continue
+        if not re.search(r'(?:^|/)'+re.escape(club_id)+r'(?:[_\-.]|/)',u.path): continue
+        if url not in out: out.append(url)
+    return parser.title.strip()[:180],out[:4]
+
+def crest_mime(raw):
+    if raw.startswith(b'\x89PNG\r\n\x1a\n'): return 'image/png'
+    if raw.startswith(b'\xff\xd8\xff'): return 'image/jpeg'
+    if raw[:4]==b'RIFF' and raw[8:12]==b'WEBP': return 'image/webp'
+    return ''
+
+def fetch_ogol_crest(value):
+    page,club_id=ogol_page(value)
+    final,typ,raw=ogol_fetch(page,OGOL_PAGE_HOSTS,2_000_000,'text/html')
+    if typ not in ('text/html','application/xhtml+xml') or ogol_page(final)[1]!=club_id: raise ValueError('A página retornada não corresponde ao clube informado.')
+    title,candidates=ogol_candidates(final,club_id,raw.decode('utf-8','replace'))
+    for candidate in candidates:
+        try:
+            url,typ,raw=ogol_fetch(candidate,OGOL_IMAGE_HOSTS,CREST_MAX,'image/png,image/jpeg,image/webp')
+            # Redirects must still identify the same club, and the bytes must be raster image data.
+            _,verified=ogol_candidates(final,club_id,'<img src="'+html_lib.escape(url,quote=True)+'">')
+            mime=crest_mime(raw)
+            if verified and mime and typ==mime:
+                return {'page':page,'title':title,'source':url,'mime':mime,'data':base64.b64encode(raw).decode('ascii'),'hash':hashlib.sha256(raw).hexdigest()[:24]}
+        except (ValueError,OSError,http.client.HTTPException): continue
+    raise ValueError('Não consegui obter um escudo identificável desta página. O oGol pode bloquear a consulta ou ter alterado o formato. Use a URL direta da imagem no cadastro manual do clube.')
+
+
 class ArticleParser(HTMLParser):
     def __init__(self):
         super().__init__(); self.meta={}; self.scripts=[]; self.inside=False; self.buf=[]; self.signature=''; self.timestamp=''
@@ -739,6 +826,17 @@ class Handler(BaseHTTPRequestHandler):
                 with db() as c: c.execute('SELECT 1').fetchone()
                 return self.send_json({'ok':True,'storage':'postgresql' if storage.REMOTE else 'sqlite'})
             except Exception: return self.send_json({'ok':False,'error':'Banco indisponível'},503)
+        if path=='/api/team-crest':
+            q=urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            tid=q.get('id',[''])[0]; version=q.get('v',[''])[0]
+            if not re.fullmatch(r'\d{1,12}',tid) or not re.fullmatch(r'[0-9a-f]{24}',version): return self.send_json({'error':'Escudo não encontrado'},404)
+            with db() as c:
+                row=c.execute('SELECT value FROM settings WHERE key=?',('crest:'+tid,)).fetchone()
+                team=c.execute("SELECT logo FROM teams WHERE id=? AND kind='club'",(int(tid),)).fetchone()
+            if not row or not team: return self.send_json({'error':'Escudo não encontrado'},404)
+            record=json.loads(row[0]); expected='/api/team-crest?id='+tid+'&v='+version
+            if record['hash']!=version or team[0]!=expected: return self.send_json({'error':'Escudo não encontrado'},404)
+            raw=base64.b64decode(record['data']); self.send_response(200); self.send_header('Content-Type',record['mime']); self.send_header('X-Content-Type-Options','nosniff'); self.send_header('Cache-Control','public, max-age=86400'); self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw); return
         if path=='/api/brand-icon':
             with db() as c: value=get_brand(c)['custom']
             if not value: return self.send_json({'error':'Sem imagem personalizada'},404)
@@ -787,6 +885,19 @@ class Handler(BaseHTTPRequestHandler):
             length=int(self.headers.get('Content-Length','0'))
             if length<0 or length>(360000 if self.path=='/api/brand' else 100000 if self.path=='/api/instagram_bulk' else 12000): return self.send_json({'error':'Dados muito grandes'},413)
             data=json.loads(self.rfile.read(length) or b'{}')
+            if self.path=='/api/ogol_crest_preview':
+                tid=int(data['id'])
+                with db() as c: team=c.execute("SELECT name FROM teams WHERE id=? AND kind='club'",(tid,)).fetchone()
+                if not team: raise ValueError('Clube não encontrado.')
+                try: record=fetch_ogol_crest(data.get('url',''))
+                except (OSError,http.client.HTTPException): raise ValueError('Não foi possível conectar ao oGol. Tente novamente ou use a URL direta da imagem.') from None
+                token=os.urandom(24).hex()
+                with crest_preview_lock:
+                    for k,v in list(crest_previews.items()):
+                        if v[0]<time.time(): crest_previews.pop(k,None)
+                    while len(crest_previews)>=16: crest_previews.pop(next(iter(crest_previews)))
+                    crest_previews[token]=(time.time()+600,tid,record)
+                return self.send_json({'ok':True,'token':token,'title':record['title'],'source':record['source'],'preview':'data:'+record['mime']+';base64,'+record['data']})
             result={'ok':True}
             with db() as c:
                 if self.path=='/api/brand':
@@ -830,13 +941,22 @@ class Handler(BaseHTTPRequestHandler):
                         if c.execute('SELECT 1 FROM teams WHERE lower(instagram)=?',(handle,)).fetchone(): skipped.append(k+': perfil já vinculado a outro clube'); continue
                         c.execute('UPDATE teams SET instagram=? WHERE id=?',(handle,row['id'])); added+=1
                     result.update(added=added,skipped=skipped)
+                elif self.path=='/api/ogol_crest_save':
+                    tid=int(data['id']); token=str(data.get('token',''))
+                    with crest_preview_lock: pending=crest_previews.get(token)
+                    if not pending or pending[0]<time.time() or pending[1]!=tid: raise ValueError('Prévia expirada ou clube alterado. Busque novamente.')
+                    record=pending[2]; logo='/api/team-crest?id='+str(tid)+'&v='+record['hash']
+                    if not c.execute("UPDATE teams SET logo=?,logo_manual=1 WHERE id=? AND kind='club'",(logo,tid)).rowcount: raise ValueError('Clube não encontrado.')
+                    c.execute('INSERT INTO settings(key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value',('crest:'+str(tid),json.dumps(record,ensure_ascii=False)))
+                    result.update(logo=logo)
                 elif self.path=='/api/team_logo':
                     tid=int(data['id']); logo=str(data.get('logo','')).strip()
                     parsed=urllib.parse.urlsplit(logo)
                     if logo and (len(logo)>1000 or parsed.scheme!='https' or not parsed.hostname or parsed.username or parsed.password): raise ValueError('Use uma URL HTTPS pública de imagem.')
                     if not c.execute("UPDATE teams SET logo=?,logo_manual=? WHERE id=? AND kind='club'",(logo,1 if logo else 0,tid)).rowcount: raise ValueError('Clube não encontrado.')
+                    c.execute('DELETE FROM settings WHERE key=?',('crest:'+str(tid),))
                 elif self.path=='/api/delete':
-                    tid=int(data['id']); c.execute('DELETE FROM news WHERE team_id=?',(tid,)); c.execute('DELETE FROM teams WHERE id=?',(tid,))
+                    tid=int(data['id']); c.execute('DELETE FROM settings WHERE key=?',('crest:'+str(tid),)); c.execute('DELETE FROM news WHERE team_id=?',(tid,)); c.execute('DELETE FROM teams WHERE id=?',(tid,))
                     with lock: priority.pop(tid,None); last_attempt.pop(tid,None); state['status'].pop(tid,None); social_attempt.pop(tid,None); social_retry.pop(tid,None); social_priority.pop(tid,None); social_state['status'].pop(tid,None)
                 elif self.path=='/api/seen': c.execute('UPDATE news SET seen=1 WHERE id=?',(str(data['id']),))
                 elif self.path=='/api/seen_all': c.execute('UPDATE news SET seen=1')
