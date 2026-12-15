@@ -25,7 +25,7 @@ social_priority={}
 social_retry={}
 social_pause=0
 SOCIAL_STEP=30
-APP_VERSION='15.2'
+APP_VERSION='16.5'
 social_next_request=0
 social_turn=0
 CATALOG=json.loads((ROOT/'catalogo.json').read_text(encoding='utf-8'))
@@ -88,6 +88,7 @@ def init():
             c.executemany("UPDATE teams SET instagram=? WHERE catalog_key=? AND instagram=''",[(v,k) for k,v in ig.CARIOCA_SEED.items()])
             c.execute("INSERT INTO meta VALUES ('instagram_carioca_v12')")
         apply_catalog_v13(c)
+        migrate_independente(c)
         c.execute('CREATE INDEX IF NOT EXISTS news_channel_date ON news(channel,published)')
         if 'relevance_ok' not in {r[1] for r in c.execute('PRAGMA table_info(news)')}:
             c.execute('ALTER TABLE news ADD COLUMN relevance_ok INTEGER NOT NULL DEFAULT 1')
@@ -138,6 +139,27 @@ def apply_catalog_v13(c):
             c.execute("UPDATE teams SET instagram=? WHERE catalog_key=? AND kind='club' AND instagram=''",(handle,k))
     c.execute("INSERT INTO meta VALUES ('catalog_v13_2027')")
 
+# V16.5: distinguish homonymous clubs and migrate the user-confirmed article only.
+LIMEIRA_KEY='SP:independente de limeira'
+LIMEIRA_HEADLINE='lateral esquerdo e o 11o reforco do independente'
+def limeira_confirmed(title,source):
+    return key_name(title or '')==LIMEIRA_HEADLINE and key_name(source or '')=='rapido no ar'
+
+def migrate_independente(c):
+    if c.execute("SELECT 1 FROM meta WHERE key='independente_v165'").fetchone(): return
+    t=next(x for x in CATALOG['teams'] if x['key']==LIMEIRA_KEY)
+    row=c.execute('SELECT id FROM teams WHERE catalog_key=?',(LIMEIRA_KEY,)).fetchone()
+    if not row:
+        row=c.execute("SELECT id FROM teams WHERE name=? AND (uf=? OR uf='')",(t['name'],'SP')).fetchone()
+        if row:
+            c.execute("UPDATE teams SET catalog_key=?,uf=?,aliases=?,logo=CASE WHEN logo_manual=1 OR logo<>'' THEN logo ELSE ? END WHERE id=?",(LIMEIRA_KEY,'SP',json.dumps(t['aliases'],ensure_ascii=False),t['logo'],row['id']))
+        else:
+            c.execute('INSERT INTO teams(name,query,competitions,catalog_key,kind,uf,logo,aliases) VALUES (?,?,?,?,?,?,?,?)',(t['name'],t['query'],', '.join(t['competitions']),LIMEIRA_KEY,'club','SP',t['logo'],json.dumps(t['aliases'],ensure_ascii=False)))
+    dest=c.execute('SELECT id FROM teams WHERE catalog_key=?',(LIMEIRA_KEY,)).fetchone()['id']
+    for n in c.execute("SELECT n.id,n.title,n.source FROM news n JOIN teams t ON t.id=n.team_id WHERE n.channel='news' AND t.catalog_key='AP:independente'").fetchall():
+        if limeira_confirmed(n['title'],n['source']): c.execute('UPDATE news SET team_id=?,relevance_ok=1 WHERE id=?',(dest,n['id']))
+    c.execute("INSERT INTO meta VALUES ('independente_v165')")
+
 # Club identity, not a substring match. Ambiguous names are intentionally conservative.
 EXPLICIT={
  'RJ:americano':['Americano FC','Americano Futebol Clube','Americano de Campos','Americano de Campos dos Goytacazes','Americano RJ','Americano campista'],
@@ -177,6 +199,10 @@ def team_matches(t,title):
     text=key_name(html_lib.unescape(title or '')); key=t.get('catalog_key',''); uf=key_name(t.get('uf',''))
     base=SHORT_BY_KEY.get(key,key_name(t['name']))
     if not text or NON_FOOTBALL.search(text): return False
+    if key=='AP:independente':
+        return bool(re.search(r'\bindependente\b',text) and re.search(r'\b(?:amapaense|amapa|santana|macapa)\b',text) and not re.search(r'\blimeira\b',text))
+    if key==LIMEIRA_KEY:
+        return bool(re.search(r'\bindependente\b',text) and re.search(r'\blimeira\b',text) and not re.search(r'\b(?:amapaense|amapa)\b',text))
     if key=='RJ:americano':
         if any(re.search(r'\b'+re.escape(key_name(a))+r'\b',text) for a in EXPLICIT[key]): return True
         if not re.search(r'\b(?:carioca|campista|campos dos goytacazes|ferj|serie a2 do rio)\b',text): return False
@@ -212,6 +238,7 @@ def team_matches(t,title):
 
 def club_query(t):
     key=t.get('catalog_key','')
+    if key=='AP:independente': return '"Independente" (Amapá OR Amapaense OR Santana OR Macapá) futebol -Limeira'
     if key=='RJ:americano': return '("Americano FC" OR "Americano Futebol Clube" OR "Americano de Campos" OR "Americano campista" OR ("Americano" "Carioca")) -"futebol americano" -NFL'
     if key=='RJ:volta redonda': return '("Volta Redonda FC" OR "Volta Redonda Futebol Clube" OR "Voltaço" OR ("Volta Redonda" futebol)) -"futebol americano"'
     return t['query']+' -"futebol americano" -NFL' if t.get('kind')=='club' else t['query']
@@ -552,7 +579,7 @@ def fetch(team):
         with urllib.request.urlopen(req,timeout=18) as r: data=r.read(4_000_000)
         rows=[r for r in parse_feed(data,tid) if ig.football_only(r[2])]
         if team.get('kind')=='club':
-            rows=[r for r in rows if team_matches(team,r[2])]
+            rows=[r for r in rows if team_matches(team,r[2]) or (team.get('catalog_key')==LIMEIRA_KEY and limeira_confirmed(r[2],r[3]))]
         with db() as c:
             if not c.execute('SELECT 1 FROM teams WHERE id=?',(tid,)).fetchone(): return tid,{'ok':True,'count':0,'new':0}
             new=store_rows(c,rows)
@@ -741,7 +768,7 @@ class Handler(BaseHTTPRequestHandler):
                 # For a generic tournament story use a crest only on a unique club match.
                 for n in news:
                     t=lookup[n['team_id']]
-                    if n['channel']!='instagram' and t['kind']=='club' and t['catalog_key'] and not team_matches(t,n['title']): n['crest_suppress']=True
+                    if n['channel']!='instagram' and t['kind']=='club' and t['catalog_key'] and not team_matches(t,n['title']) and not (t['catalog_key']==LIMEIRA_KEY and limeira_confirmed(n['title'],n['source'])): n['crest_suppress']=True
                     if t['kind']=='competition':
                         hits=[club for club in club_logos if comp in club['competitions'].split(', ') and team_matches(club,n['title'])] if comp else []
                         if len(hits)==1 and hits[0]['logo']: n['crest']=hits[0]['logo']; n['crest_name']=hits[0]['name']

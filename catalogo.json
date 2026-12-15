@@ -8470,6 +8470,22 @@
         "Copa Sul-Americana"
       ],
       "country": "Venezuela"
+    },
+    {
+      "key": "SP:independente de limeira",
+      "uf": "SP",
+      "short": "Independente",
+      "competitions": [
+        "Clubes da UF · SP"
+      ],
+      "name": "Independente de Limeira",
+      "aliases": [
+        "Independente de Limeira",
+        "Independente Limeira",
+        "Independente Futebol Clube de Limeira"
+      ],
+      "query": "(\"Independente de Limeira\" OR (\"Independente\" \"Limeira\") OR (\"Independente\" site:rapidonoar.com.br)) futebol",
+      "logo": "https://images.seeklogo.com/logo-png/19/1/independente-futebol-clube-limeira-logo-png_seeklogo-191374.png"
     }
   ],
   "v13_new_keys": [
