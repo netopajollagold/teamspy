@@ -25,7 +25,7 @@ social_priority={}
 social_retry={}
 social_pause=0
 SOCIAL_STEP=30
-APP_VERSION='16.6'
+APP_VERSION='16.8'
 social_next_request=0
 social_turn=0
 CATALOG=json.loads((ROOT/'catalogo.json').read_text(encoding='utf-8'))
@@ -426,7 +426,7 @@ def page_request(url, body=None, headers=None, google_only=False):
         finally: conn.close()
     raise ValueError('Muitos redirecionamentos')
 
-# V16.6: import only publicly accessible oGol club crests, with explicit preview.
+# V16.8: import club crests from oGol pages or direct raster URLs on the approved image hosts.
 OGOL_PAGE_HOSTS={'www.ogol.com.br','ogol.com.br'}
 OGOL_IMAGE_HOSTS=OGOL_PAGE_HOSTS|{'cdn-img.staticzz.com','staticzz.com','www.zerozero.pt','zerozero.pt'}
 CREST_MAX=250*1024
@@ -446,7 +446,7 @@ def ogol_fetch(url,hosts,limit,accept):
         if u.hostname not in hosts: raise ValueError('O endereço redirecionou para uma fonte não autorizada.')
         conn=PublicHTTPS(u.hostname,timeout=8)
         try:
-            conn.request('GET',urllib.parse.urlunsplit(('', '', u.path or '/',u.query,'')),headers={'User-Agent':'TEAMSPY/16.6 (club crest preview)','Accept':accept,'Accept-Language':'pt-BR','Accept-Encoding':'identity'})
+            conn.request('GET',urllib.parse.urlunsplit(('', '', u.path or '/',u.query,'')),headers={'User-Agent':'TEAMSPY/16.8 (club crest preview)','Accept':accept,'Accept-Language':'pt-BR','Accept-Encoding':'identity'})
             r=conn.getresponse()
             if r.status in (301,302,303,307,308):
                 loc=r.getheader('Location')
@@ -496,7 +496,30 @@ def crest_mime(raw):
     if raw[:4]==b'RIFF' and raw[8:12]==b'WEBP': return 'image/webp'
     return ''
 
+def ogol_direct_image(value):
+    # Direct URLs must point to a club crest, not an arbitrary image or page.
+    url=str(value).strip()
+    u=urllib.parse.urlsplit(url)
+    if len(url)>1000 or u.scheme!='https' or u.hostname not in OGOL_IMAGE_HOSTS or u.username or u.password or u.port not in (None,443):
+        raise ValueError('Use um link HTTPS da página do clube ou da imagem do escudo no oGol/CDN autorizado.')
+    m=re.fullmatch(r'/img/logos/(?:equipas|equipes|teams)/(?:[a-zA-Z0-9_-]+/)*(\d{1,9})(?:[_-][a-zA-Z0-9_.-]+)?\.(?:png|jpe?g|webp)',u.path,re.I)
+    if not m:
+        raise ValueError('Informe uma página de equipe do oGol ou um link direto do escudo (PNG, JPG ou WEBP).')
+    return u._replace(fragment='').geturl(),m[1]
+
+def crest_record(page,title,url,mime,raw):
+    return {'page':page,'title':title,'source':url,'mime':mime,'data':base64.b64encode(raw).decode('ascii'),'hash':hashlib.sha256(raw).hexdigest()[:24]}
+
 def fetch_ogol_crest(value):
+    value=str(value).strip()
+    if len(value)>1000: raise ValueError('Link muito longo.')
+    if not urllib.parse.urlsplit(value).path.startswith('/equipe/'):
+        direct,club_id=ogol_direct_image(value)
+        final,typ,raw=ogol_fetch(direct,OGOL_IMAGE_HOSTS,CREST_MAX,'image/png,image/jpeg,image/webp')
+        if ogol_direct_image(final)[1]!=club_id: raise ValueError('A imagem redirecionou para outro clube.')
+        mime=crest_mime(raw)
+        if not mime or typ!=mime: raise ValueError('O link não retornou uma imagem PNG, JPG ou WEBP válida.')
+        return crest_record('', 'Escudo por link direto · ID oGol '+club_id, final,mime,raw)
     page,club_id=ogol_page(value)
     final,typ,raw=ogol_fetch(page,OGOL_PAGE_HOSTS,2_000_000,'text/html')
     if typ not in ('text/html','application/xhtml+xml') or ogol_page(final)[1]!=club_id: raise ValueError('A página retornada não corresponde ao clube informado.')
@@ -508,9 +531,9 @@ def fetch_ogol_crest(value):
             _,verified=ogol_candidates(final,club_id,'<img src="'+html_lib.escape(url,quote=True)+'">')
             mime=crest_mime(raw)
             if verified and mime and typ==mime:
-                return {'page':page,'title':title,'source':url,'mime':mime,'data':base64.b64encode(raw).decode('ascii'),'hash':hashlib.sha256(raw).hexdigest()[:24]}
+                return crest_record(page,title,url,mime,raw)
         except (ValueError,OSError,http.client.HTTPException): continue
-    raise ValueError('Não consegui obter um escudo identificável desta página. O oGol pode bloquear a consulta ou ter alterado o formato. Use a URL direta da imagem no cadastro manual do clube.')
+    raise ValueError('Não consegui obter um escudo identificável desta página. O oGol pode bloquear a consulta ou ter alterado o formato. Tente o link direto da imagem neste mesmo formulário.')
 
 
 class ArticleParser(HTMLParser):
@@ -890,7 +913,7 @@ class Handler(BaseHTTPRequestHandler):
                 with db() as c: team=c.execute("SELECT name FROM teams WHERE id=? AND kind='club'",(tid,)).fetchone()
                 if not team: raise ValueError('Clube não encontrado.')
                 try: record=fetch_ogol_crest(data.get('url',''))
-                except (OSError,http.client.HTTPException): raise ValueError('Não foi possível conectar ao oGol. Tente novamente ou use a URL direta da imagem.') from None
+                except (OSError,http.client.HTTPException): raise ValueError('Não foi possível conectar à fonte do escudo. Tente novamente.') from None
                 token=os.urandom(24).hex()
                 with crest_preview_lock:
                     for k,v in list(crest_previews.items()):
