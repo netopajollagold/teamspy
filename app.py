@@ -1,5 +1,7 @@
 import base64, binascii, hmac, json, sqlite3, threading, time, re, unicodedata, hashlib, urllib.request, urllib.parse, xml.etree.ElementTree as ET, webbrowser, os
 import socket, ipaddress, http.client, html as html_lib
+import io
+from PIL import Image, UnidentifiedImageError
 import urllib.error
 import instagram_monitor as ig
 import storage
@@ -25,7 +27,7 @@ social_priority={}
 social_retry={}
 social_pause=0
 SOCIAL_STEP=30
-APP_VERSION='16.8'
+APP_VERSION='16.9'
 social_next_request=0
 social_turn=0
 CATALOG=json.loads((ROOT/'catalogo.json').read_text(encoding='utf-8'))
@@ -426,10 +428,13 @@ def page_request(url, body=None, headers=None, google_only=False):
         finally: conn.close()
     raise ValueError('Muitos redirecionamentos')
 
-# V16.8: import club crests from oGol pages or direct raster URLs on the approved image hosts.
+# V16.9: bounded source download, decoded raster validation and compact PNG storage.
 OGOL_PAGE_HOSTS={'www.ogol.com.br','ogol.com.br'}
 OGOL_IMAGE_HOSTS=OGOL_PAGE_HOSTS|{'cdn-img.staticzz.com','staticzz.com','www.zerozero.pt','zerozero.pt'}
 CREST_MAX=250*1024
+CREST_DOWNLOAD_MAX=5*1024*1024
+CREST_PIXEL_MAX=8_000_000
+crest_decode_slots=threading.BoundedSemaphore(2)
 crest_previews={}
 crest_preview_lock=threading.Lock()
 
@@ -446,7 +451,7 @@ def ogol_fetch(url,hosts,limit,accept):
         if u.hostname not in hosts: raise ValueError('O endereço redirecionou para uma fonte não autorizada.')
         conn=PublicHTTPS(u.hostname,timeout=8)
         try:
-            conn.request('GET',urllib.parse.urlunsplit(('', '', u.path or '/',u.query,'')),headers={'User-Agent':'TEAMSPY/16.8 (club crest preview)','Accept':accept,'Accept-Language':'pt-BR','Accept-Encoding':'identity'})
+            conn.request('GET',urllib.parse.urlunsplit(('', '', u.path or '/',u.query,'')),headers={'User-Agent':'TEAMSPY/16.9 (club crest preview)','Accept':accept,'Accept-Language':'pt-BR','Accept-Encoding':'identity'})
             r=conn.getresponse()
             if r.status in (301,302,303,307,308):
                 loc=r.getheader('Location')
@@ -454,7 +459,9 @@ def ogol_fetch(url,hosts,limit,accept):
                 url=urllib.parse.urljoin(url,loc); continue
             if r.status!=200: raise ValueError('A fonte recusou ou não disponibilizou o arquivo (HTTP '+str(r.status)+').')
             raw=r.read(limit+1)
-            if len(raw)>limit: raise ValueError('Arquivo da fonte acima do limite permitido.')
+            if len(raw)>limit:
+                if limit==CREST_DOWNLOAD_MAX: raise ValueError('Imagem da fonte acima de 5 MB. Escolha uma versão menor do escudo.')
+                raise ValueError('Página da fonte acima do limite permitido. Tente o link direto da imagem.')
             return url,(r.getheader('Content-Type') or '').split(';')[0].lower().strip(),raw
         finally: conn.close()
     raise ValueError('Muitos redirecionamentos.')
@@ -507,7 +514,43 @@ def ogol_direct_image(value):
         raise ValueError('Informe uma página de equipe do oGol ou um link direto do escudo (PNG, JPG ou WEBP).')
     return u._replace(fragment='').geturl(),m[1]
 
+def optimize_crest(raw,mime):
+    # Re-encode only verified raster pixels, never save untrusted metadata.
+    # Limit dimensions before decoding and keep the existing database size budget.
+    if not raw or len(raw)>CREST_DOWNLOAD_MAX:
+        raise ValueError('Imagem da fonte acima de 5 MB.')
+    formats={'image/png':'PNG','image/jpeg':'JPEG','image/webp':'WEBP'}
+    expected=formats.get(mime)
+    if not expected or crest_mime(raw)!=mime:
+        raise ValueError('Formato de escudo inválido.')
+    with crest_decode_slots:
+        try:
+            with Image.open(io.BytesIO(raw),formats=[expected]) as im:
+                w,h=im.size
+                if not (0<w<=4096 and 0<h<=4096 and w*h<=CREST_PIXEL_MAX):
+                    raise ValueError('Imagem com resolução muito alta. Escolha uma versão menor do escudo.')
+                im.verify()
+            with Image.open(io.BytesIO(raw),formats=[expected]) as im:
+                im.seek(0)
+                im.load()
+                # RGBA retains the original transparent background. Do not stretch or upscale.
+                im=im.convert('RGBA')
+                for side in (512,384,256,192,128):
+                    scaled=im.copy() if max(im.size)<=side else im.resize(tuple(max(1,round(d*side/max(im.size))) for d in im.size),Image.Resampling.LANCZOS)
+                    # Create a new pixel-only image to avoid propagating metadata.
+                    clean=Image.new('RGBA',scaled.size)
+                    clean.paste(scaled)
+                    with io.BytesIO() as buf:
+                        clean.save(buf,format='PNG',optimize=True)
+                        out=buf.getvalue()
+                    if len(out)<=CREST_MAX: return 'image/png',out
+            raise ValueError('Não foi possível compactar o escudo.')
+        except (UnidentifiedImageError,OSError,Image.DecompressionBombError,SyntaxError) as exc:
+            raise ValueError('A fonte não retornou uma imagem válida ou está corrompida.') from exc
+
+
 def crest_record(page,title,url,mime,raw):
+    mime,raw=optimize_crest(raw,mime)
     return {'page':page,'title':title,'source':url,'mime':mime,'data':base64.b64encode(raw).decode('ascii'),'hash':hashlib.sha256(raw).hexdigest()[:24]}
 
 def fetch_ogol_crest(value):
@@ -515,7 +558,7 @@ def fetch_ogol_crest(value):
     if len(value)>1000: raise ValueError('Link muito longo.')
     if not urllib.parse.urlsplit(value).path.startswith('/equipe/'):
         direct,club_id=ogol_direct_image(value)
-        final,typ,raw=ogol_fetch(direct,OGOL_IMAGE_HOSTS,CREST_MAX,'image/png,image/jpeg,image/webp')
+        final,typ,raw=ogol_fetch(direct,OGOL_IMAGE_HOSTS,CREST_DOWNLOAD_MAX,'image/png,image/jpeg,image/webp')
         if ogol_direct_image(final)[1]!=club_id: raise ValueError('A imagem redirecionou para outro clube.')
         mime=crest_mime(raw)
         if not mime or typ!=mime: raise ValueError('O link não retornou uma imagem PNG, JPG ou WEBP válida.')
@@ -526,7 +569,7 @@ def fetch_ogol_crest(value):
     title,candidates=ogol_candidates(final,club_id,raw.decode('utf-8','replace'))
     for candidate in candidates:
         try:
-            url,typ,raw=ogol_fetch(candidate,OGOL_IMAGE_HOSTS,CREST_MAX,'image/png,image/jpeg,image/webp')
+            url,typ,raw=ogol_fetch(candidate,OGOL_IMAGE_HOSTS,CREST_DOWNLOAD_MAX,'image/png,image/jpeg,image/webp')
             # Redirects must still identify the same club, and the bytes must be raster image data.
             _,verified=ogol_candidates(final,club_id,'<img src="'+html_lib.escape(url,quote=True)+'">')
             mime=crest_mime(raw)
