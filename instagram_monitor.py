@@ -1,5 +1,5 @@
 """Read-only Meta Business Discovery integration. No scraping or credentials in browser."""
-import os, re, json, time, hashlib, urllib.request, urllib.parse, urllib.error
+import os, re, json, time, hashlib, unicodedata, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timezone
 
 TOKEN=os.getenv('META_ACCESS_TOKEN','').strip()
@@ -9,6 +9,32 @@ ENABLED=os.getenv('META_INSTAGRAM_ENABLED','0').strip().lower() in ('1','true','
 try: INTERVAL=max(120,min(3600,int(os.getenv('META_POLL_SECONDS','120'))))
 except ValueError: INTERVAL=120
 SEED={'RJ:volta redonda':'voltacofc','RJ:flamengo':'flamengo','RJ:fluminense':'fluminensefc','RJ:vasco da gama':'vascodagama','RJ:botafogo':'botafogo','SP:sao paulo':'saopaulofc','SP:corinthians':'corinthians','SP:palmeiras':'palmeiras','SP:santos':'santosfc'}
+
+# V12: seven additional Carioca 2027 club accounts, plus the five existing ones.
+CARIOCA_SEED={
+    'RJ:americano':'americano_futebolclube', 'RJ:bangu':'banguoficial',
+    'RJ:boavista':'boavistasc', 'RJ:botafogo':'botafogo',
+    'RJ:flamengo':'flamengo', 'RJ:fluminense':'fluminensefc',
+    'RJ:madureira':'madureiraec', 'RJ:nova iguacu':'oficialnifc',
+    'RJ:portuguesa':'portuguesarioofc', 'RJ:sampaio correa':'sampaiocorrearj',
+    'RJ:vasco da gama':'vascodagama', 'RJ:volta redonda':'voltacofc',
+}
+SEED.update(CARIOCA_SEED)
+# Only Instagram captions; word boundaries avoid matching unrelated substrings.
+# "masculino" alone is deliberately not excluded (professional men's football).
+BLOCKED_TERMS=('modelo masculino','modelos masculino','modelos masculinos','modelo masculinos',
+    'feminino','feminina','femininos','femininas','infantil','infantis',
+    'loja','lojas','shop','shops','compre','comprem','comprar',
+    'mlksdexerem','promoção','promoções','samba','sambas')
+def caption_key(value):
+    text=unicodedata.normalize('NFKD',str(value or '').casefold())
+    text=''.join(c for c in text if not unicodedata.combining(c))
+    return re.sub(r'[^a-z0-9]+',' ',text).strip()
+BLOCKED_PATTERN=re.compile(r'(?<![a-z0-9])(?:'+ '|'.join(re.escape(caption_key(t)) for t in BLOCKED_TERMS)+r')(?![a-z0-9])')
+def blocked_caption(value):
+    return bool(BLOCKED_PATTERN.search(caption_key(value)))
+def post_key(team_id,mid):
+    return hashlib.sha256(('ig:'+str(team_id)+':'+str(mid)).encode()).hexdigest()
 
 class MetaError(Exception):
     def __init__(self, code=0, http=0, subcode=0): self.code=code; self.http=http; self.subcode=subcode
@@ -61,7 +87,7 @@ validated=set()
 def request_profile(handle,fields,limit,include_count=False):
     selection='business_discovery.username('+handle+'){username,'+('media_count,' if include_count else '')+'media.limit('+str(limit)+'){'+fields+'}}'
     url='https://graph.facebook.com/'+VERSION+'/'+IG_ID+'?'+urllib.parse.urlencode({'fields':selection})
-    req=urllib.request.Request(url,headers={'Authorization':'Bearer '+TOKEN,'Accept':'application/json','User-Agent':'TEAMSPY/11.0'})
+    req=urllib.request.Request(url,headers={'Authorization':'Bearer '+TOKEN,'Accept':'application/json','User-Agent':'TEAMSPY/12.0'})
     try:
         with urllib.request.build_opener(NoRedirect()).open(req,timeout=20) as r: raw=json.loads(r.read(3_000_000))
     except urllib.error.HTTPError as e:
@@ -101,7 +127,9 @@ def normalize_posts(items,team,category):
             published=datetime.fromisoformat(p['timestamp'].replace('Z','+00:00')).astimezone(timezone.utc).isoformat()
         except (ValueError,TypeError,KeyError): continue
         if datetime.fromisoformat(published)<datetime(2026,12,1,3,tzinfo=timezone.utc): continue
-        caption=str(p.get('caption') or '').strip()[:2200]
+        full_caption=str(p.get('caption') or '').strip()
+        if blocked_caption(full_caption): continue
+        caption=full_caption[:2200]
         kind=p.get('media_type',''); product=p.get('media_product_type','')
         label='Reel' if product=='REELS' or '/reel/' in link else {'VIDEO':'Vídeo','CAROUSEL_ALBUM':'Carrossel','IMAGE':'Foto'}.get(kind,'Publicação')
         gallery=[]
@@ -112,5 +140,5 @@ def normalize_posts(items,team,category):
         cover=(gallery[0] if gallery else https_url(p.get('thumbnail_url') if kind=='VIDEO' else p.get('media_url')))
         title=' '.join(caption.split())[:180] or label+' de '+team['name']
         if len(' '.join(caption.split()))>180: title+='…'
-        out.append((hashlib.sha256(('ig:'+str(team['id'])+':'+mid).encode()).hexdigest(),team['id'],title,'Instagram @'+team['instagram'],link,published,datetime.now(timezone.utc).isoformat(),category(caption),cover,caption,label,json.dumps(gallery,ensure_ascii=False),team['instagram']))
+        out.append((post_key(team['id'],mid),team['id'],title,'Instagram @'+team['instagram'],link,published,datetime.now(timezone.utc).isoformat(),category(caption),cover,caption,label,json.dumps(gallery,ensure_ascii=False),team['instagram']))
     return out
