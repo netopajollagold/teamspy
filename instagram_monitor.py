@@ -5,13 +5,13 @@ from datetime import datetime, timezone
 TOKEN=os.getenv('META_ACCESS_TOKEN','').strip()
 IG_ID=os.getenv('META_IG_USER_ID','').strip()
 VERSION=os.getenv('META_GRAPH_VERSION','').strip()
-ENABLED=os.getenv('META_INSTAGRAM_ENABLED','0')=='1'
+ENABLED=os.getenv('META_INSTAGRAM_ENABLED','0').strip().lower() in ('1','true','yes','on')
 try: INTERVAL=max(120,min(3600,int(os.getenv('META_POLL_SECONDS','120'))))
 except ValueError: INTERVAL=120
 SEED={'RJ:volta redonda':'voltacofc','RJ:flamengo':'flamengo','RJ:fluminense':'fluminensefc','RJ:vasco da gama':'vascodagama','RJ:botafogo':'botafogo','SP:sao paulo':'saopaulofc','SP:corinthians':'corinthians','SP:palmeiras':'palmeiras','SP:santos':'santosfc'}
 
 class MetaError(Exception):
-    def __init__(self, code=0, http=0): self.code=code; self.http=http
+    def __init__(self, code=0, http=0, subcode=0): self.code=code; self.http=http; self.subcode=subcode
     def label(self):
         if self.code==190 or self.http==401: return 'Token inválido ou expirado. Verifique o Render.'
         if self.code in (4,17,32,613,80004) or self.http==429: return 'Limite da Meta atingido. Pausa automática.'
@@ -21,7 +21,7 @@ class MetaError(Exception):
 
 def ready(): return ENABLED and bool(TOKEN and re.fullmatch(r'\d+',IG_ID) and re.fullmatch(r'v\d+\.\d+',VERSION))
 def config_status():
-    if not ENABLED: return 'Instagram desativado: META_INSTAGRAM_ENABLED deve ser 1'
+    if not ENABLED: return 'Instagram desativado: configure META_INSTAGRAM_ENABLED=1 no Render'
     missing=[]
     if not TOKEN: missing.append('META_ACCESS_TOKEN')
     if not re.fullmatch(r'\d+',IG_ID): missing.append('META_IG_USER_ID')
@@ -56,19 +56,21 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 BASIC='id,caption,media_type,media_url,permalink,timestamp'
 EXTENDED=BASIC+',media_product_type,thumbnail_url,children{media_type,media_url,thumbnail_url}'
 basic_only=set()
+validated=set()
 
 def request_profile(handle,fields,limit,include_count=False):
     selection='business_discovery.username('+handle+'){username,'+('media_count,' if include_count else '')+'media.limit('+str(limit)+'){'+fields+'}}'
     url='https://graph.facebook.com/'+VERSION+'/'+IG_ID+'?'+urllib.parse.urlencode({'fields':selection})
-    req=urllib.request.Request(url,headers={'Authorization':'Bearer '+TOKEN,'Accept':'application/json','User-Agent':'TEAMSPY/10.0'})
+    req=urllib.request.Request(url,headers={'Authorization':'Bearer '+TOKEN,'Accept':'application/json','User-Agent':'TEAMSPY/11.0'})
     try:
         with urllib.request.build_opener(NoRedirect()).open(req,timeout=20) as r: raw=json.loads(r.read(3_000_000))
     except urllib.error.HTTPError as e:
-        try: code=int(json.loads(e.read(100000)).get('error',{}).get('code',0))
-        except Exception: code=0
-        raise MetaError(code,e.code) from None
+        try:
+            err=json.loads(e.read(100000)).get('error',{}); code=int(err.get('code',0)); subcode=int(err.get('error_subcode',0))
+        except Exception: code=0; subcode=0
+        raise MetaError(code,e.code,subcode) from None
     except Exception: raise MetaError() from None
-    if 'error' in raw: raise MetaError(raw['error'].get('code',0))
+    if 'error' in raw: raise MetaError(raw['error'].get('code',0),subcode=raw['error'].get('error_subcode',0))
     p=raw.get('business_discovery') or {}
     if p.get('username','').lower()!=handle or not isinstance(p.get('media',{}).get('data'),list): raise MetaError(100)
     return p['media']['data']
@@ -76,6 +78,11 @@ def request_profile(handle,fields,limit,include_count=False):
 def fetch_profile(handle):
     if not ready(): raise MetaError()
     handle=username(handle)
+    # First call uses the exact field set and limit verified in Graph API Explorer.
+    if handle not in validated:
+        data=request_profile(handle,BASIC,5,True)
+        validated.add(handle)
+        return data
     if handle in basic_only: return request_profile(handle,BASIC,5,True)
     try: return request_profile(handle,EXTENDED,20)
     except MetaError as e:
@@ -99,6 +106,7 @@ def normalize_posts(items,team,category):
         label='Reel' if product=='REELS' or '/reel/' in link else {'VIDEO':'Vídeo','CAROUSEL_ALBUM':'Carrossel','IMAGE':'Foto'}.get(kind,'Publicação')
         gallery=[]
         for m in ([p] if kind!='CAROUSEL_ALBUM' else (p.get('children') or {}).get('data',[])[:20]):
+            if not isinstance(m,dict): continue
             typ=m.get('media_type'); url=https_url(m.get('media_url')); poster=https_url(m.get('thumbnail_url')) if typ=='VIDEO' else url
             if poster: gallery.append(poster)
         cover=(gallery[0] if gallery else https_url(p.get('thumbnail_url') if kind=='VIDEO' else p.get('media_url')))

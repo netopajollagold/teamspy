@@ -19,8 +19,11 @@ state={'running':False,'last':None,'next':None,'status':{},'started':None,'error
 BOOT=time.time()
 social_state={"status":{},"last":None,"next":None,"running":False,"message":ig.config_status()}
 social_attempt={}
+social_priority={}
+social_retry={}
 social_pause=0
 SOCIAL_STEP=30
+APP_VERSION='11.0'
 social_next_request=0
 social_turn=0
 CATALOG=json.loads((ROOT/'catalogo.json').read_text(encoding='utf-8'))
@@ -585,20 +588,28 @@ def loop():
 
 def social_once():
     global social_pause,social_next_request,social_turn
-    if not ig.ready(): return
+    if not ig.ready():
+        with lock: social_state['message']=ig.config_status()
+        return
     with db() as c: teams=[dict(t) for t in c.execute("SELECT id,name,instagram FROM teams WHERE kind='club' AND instagram<>''")]
     if not teams:
         with lock: social_state['message']='Nenhum perfil cadastrado'
         return
     stamp=time.time()
     with lock:
-        if stamp<max(social_pause,social_next_request): return
-        ordered=sorted((t for t in teams if stamp-social_attempt.get(t['id'],0)>=ig.INTERVAL),key=lambda t:(social_attempt.get(t['id'],0),t['id']))
+        if social_state['running'] or stamp<max(social_pause,social_next_request): return
+        for k in list(social_priority):
+            if social_priority[k]<stamp: social_priority.pop(k,None)
+        ordered=sorted((t for t in teams if stamp>=social_retry.get(t['id'],0) and stamp-social_attempt.get(t['id'],0)>=ig.INTERVAL),key=lambda t:(social_attempt.get(t['id'],0),t['id']))
         if not ordered: return
-        preferred=[t for t in ordered if priority.get(t['id'],0)>stamp]
-        background=[t for t in ordered if t not in preferred]
-        # Prioritize active selection immediately; reserve every fifth request for other profiles.
-        team=(background[0] if social_turn%5==4 and background else (preferred or ordered)[0]); social_turn+=1
+        explicit=[t for t in ordered if social_priority.get(t['id'],0)>stamp]
+        preferred=explicit or [t for t in ordered if priority.get(t['id'],0)>stamp]
+        # A newly selected Instagram scope wins over background requests until all its
+        # due profiles have been attempted. A regular request interval remains enforced.
+        pool=preferred or ordered
+        # Within a selection, start with the profile already validated manually in Explorer,
+        # then serve the other never-queried profiles before revisiting successful ones.
+        team=next((t for t in pool if t['instagram']=='flamengo' and t['id'] not in social_attempt),pool[0]); social_turn+=1
         social_attempt[team['id']]=stamp; social_next_request=stamp+SOCIAL_STEP
         social_state['running']=True; social_state['message']='Consultando @'+team['instagram']
     result={'ok':False,'error':'Falha ao processar publicações','at':now(),'user':team['instagram']}; message=result['error']
@@ -613,11 +624,16 @@ def social_once():
         result={'ok':True,'count':len(rows),'received':len(items),'at':now(),'user':team['instagram']}
         message='@'+team['instagram']+': '+str(len(rows))+' publicações válidas de '+str(len(items))+' recebidas'
     except ig.MetaError as e:
-        result={'ok':False,'error':e.label(),'code':e.code,'http':e.http,'at':now(),'user':team['instagram']}; message=e.label()
+        result={'ok':False,'error':e.label(),'code':e.code,'http':e.http,'subcode':e.subcode,'at':now(),'user':team['instagram']}; message=e.label()
         if e.code in (4,17,32,613,80004) or e.http==429: social_pause=time.time()+3600
-        elif e.code in (190,10,200,299) or e.http in (401,403): social_pause=time.time()+900
-    except Exception:
-        pass
+        elif e.code==190 or e.http==401: social_pause=time.time()+900
+        else:
+            # One inaccessible profile must not stop Flamengo or other valid profiles.
+            with lock: social_retry[team['id']]=time.time()+300
+    except Exception as e:
+        message='Falha local ao salvar publicações ('+type(e).__name__+')'
+        result={'ok':False,'error':message,'at':now(),'user':team['instagram']}
+        with lock: social_retry[team['id']]=time.time()+120
     finally:
         print('Instagram @'+team['instagram']+': '+message,flush=True)
         with lock:
@@ -656,6 +672,7 @@ class Handler(BaseHTTPRequestHandler):
                     with lock:
                         for t in scope:
                             if t['kind']=='club' or not any(x['kind']=='club' for x in scope): priority[t['id']]=time.time()+PRIORITY_TTL
+                            if channel=='instagram' and t['kind']=='club' and t['instagram']: social_priority[t['id']]=time.time()+PRIORITY_TTL
                 chosen=[t['id'] for t in scope if not (t['kind']=='competition' and any(x['kind']=='club' for x in scope))]
                 news=[]
                 if chosen:
@@ -673,8 +690,8 @@ class Handler(BaseHTTPRequestHandler):
                         hits=[club for club in club_logos if comp in club['competitions'].split(', ') and team_matches(club,n['title'])] if comp else []
                         if len(hits)==1 and hits[0]['logo']: n['crest']=hits[0]['logo']; n['crest_name']=hits[0]['name']
             with lock: status=json.loads(json.dumps(state)); social=json.loads(json.dumps(social_state))
-            social.update({"configured":ig.ready(),"configuration":ig.config_status(),"profiles":sum(bool(t["instagram"]) for t in teams),"interval":ig.INTERVAL,"request_step":SOCIAL_STEP,"paused_until":social_pause})
-            self.send_json({'teams':teams,'news':news,'state':status,'interval':INTERVAL,'brand':brand,'boot':BOOT,'server_time':time.time(),'competitions':CATALOG['competitions'],'season':CATALOG['season'],'batch':BATCH,'panel_interval':PANEL_INTERVAL,'history_start':CUTOFF,'scope_ids':chosen,'instagram':social}); return
+            social.update({"configured":ig.ready(),"configuration":ig.config_status(),"profiles":sum(bool(t["instagram"]) for t in teams),"interval":ig.INTERVAL,"request_step":SOCIAL_STEP,"paused_until":social_pause,"scope_profiles":sum(bool(t["instagram"]) for t in scope if t["kind"]=="club"),"scope_posts":sum(n["channel"]=="instagram" for n in news)})
+            self.send_json({'teams':teams,'news':news,'state':status,'interval':INTERVAL,'brand':brand,'boot':BOOT,'server_time':time.time(),'competitions':CATALOG['competitions'],'season':CATALOG['season'],'batch':BATCH,'panel_interval':PANEL_INTERVAL,'history_start':CUTOFF,'scope_ids':chosen,'scope_channel':channel,'instagram':social,'version':APP_VERSION}); return
         self.send_json({'error':'Não encontrado'},404)
     def do_POST(self):
         # All mutations require the server-side secret; read endpoints remain public.
@@ -712,7 +729,7 @@ class Handler(BaseHTTPRequestHandler):
                     if current[0]!=handle:
                         c.execute("DELETE FROM news WHERE team_id=? AND channel='instagram'",(tid,))
                         c.execute('UPDATE teams SET instagram=? WHERE id=?',(handle,tid))
-                        with lock: social_attempt.pop(tid,None); social_state['status'].pop(tid,None)
+                        with lock: social_attempt.pop(tid,None); social_retry.pop(tid,None); social_priority.pop(tid,None); social_state['status'].pop(tid,None)
                 elif self.path=='/api/team_logo':
                     tid=int(data['id']); logo=str(data.get('logo','')).strip()
                     parsed=urllib.parse.urlsplit(logo)
@@ -720,7 +737,7 @@ class Handler(BaseHTTPRequestHandler):
                     if not c.execute("UPDATE teams SET logo=?,logo_manual=? WHERE id=? AND kind='club'",(logo,1 if logo else 0,tid)).rowcount: raise ValueError('Clube não encontrado.')
                 elif self.path=='/api/delete':
                     tid=int(data['id']); c.execute('DELETE FROM news WHERE team_id=?',(tid,)); c.execute('DELETE FROM teams WHERE id=?',(tid,))
-                    with lock: priority.pop(tid,None); last_attempt.pop(tid,None); state['status'].pop(tid,None); social_attempt.pop(tid,None); social_state['status'].pop(tid,None)
+                    with lock: priority.pop(tid,None); last_attempt.pop(tid,None); state['status'].pop(tid,None); social_attempt.pop(tid,None); social_retry.pop(tid,None); social_priority.pop(tid,None); social_state['status'].pop(tid,None)
                 elif self.path=='/api/seen': c.execute('UPDATE news SET seen=1 WHERE id=?',(str(data['id']),))
                 elif self.path=='/api/seen_all': c.execute('UPDATE news SET seen=1')
                 elif self.path!='/api/refresh': return self.send_json({'error':'Não encontrado'},404)
