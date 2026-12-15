@@ -5,6 +5,7 @@ from PIL import Image, UnidentifiedImageError
 import urllib.error
 import instagram_monitor as ig
 import storage
+import bid_monitor as bid
 from pathlib import Path
 from html.parser import HTMLParser
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -27,7 +28,9 @@ social_priority={}
 social_retry={}
 social_pause=0
 SOCIAL_STEP=30
-APP_VERSION='17.0'
+APP_VERSION='18.0'
+bid_enabled=os.environ.get('TEAMSPY_BID_ENABLED','1').strip()!='0'
+bid_state={'enabled':bid_enabled,'ok':None,'message':'Aguardando primeira consulta ao BID oficial' if bid_enabled else 'Coleta automática desativada','last':None,'count':0,'interval':bid.INTERVAL}
 press_attempt={}
 press_status={}
 PRESS_EVERY=3 # One of every three slots; share the existing Meta rate budget.
@@ -949,6 +952,22 @@ def social_loop():
             with lock: social_state['message']='Falha temporária na coleta Instagram'; social_state['running']=False
         time.sleep(2)
 
+def bid_once():
+    try:
+        records=bid.fetch()
+        with db() as c:
+            teams=[dict(t) for t in c.execute("SELECT * FROM teams WHERE kind='club'")]
+            rows,stats=bid.make_rows(records,teams)
+            added=bid.store(c,rows)
+        with lock: bid_state.update(ok=True,last=now(),count=added,stats=stats,message='Consulta da tabela pública concluída; cobertura limitada aos registros retornados.')
+    except Exception as e:
+        with lock: bid_state.update(ok=False,last=now(),message='BID indisponível ou formato não compatível. Importação manual disponível.',detail=str(e)[:180] if isinstance(e,ValueError) else type(e).__name__)
+
+def bid_loop():
+    time.sleep(12)
+    while bid_enabled:
+        bid_once(); time.sleep(bid.INTERVAL)
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
     def send_json(self,data,code=200):
@@ -986,7 +1005,7 @@ class Handler(BaseHTTPRequestHandler):
             with db() as c:
                 brand=public_brand(get_brand(c)); teams=[dict(x) for x in c.execute('SELECT * FROM teams ORDER BY kind,name')]
                 q=urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
-                comp=q.get('competition',[''])[0]; raw_ids=q.get('ids',[''])[0]; channel=q.get('channel',[''])[0]; channel=channel if channel in ('news','instagram') else ''
+                comp=q.get('competition',[''])[0]; raw_ids=q.get('ids',[''])[0]; channel=q.get('channel',[''])[0]; channel=channel if channel in ('news','instagram','bid') else ''
                 ids={int(x) for x in raw_ids.split(',')[:900] if x.isdigit() and len(x)<12}
                 scope=[t for t in teams if (not comp or comp in [x.strip() for x in t['competitions'].split(',')]) and (not ids or t['id'] in ids)]
                 if comp or ids:
@@ -1001,13 +1020,13 @@ class Handler(BaseHTTPRequestHandler):
                     # Return the full collected history of this scope, strictly by publication date.
                     sql="SELECT * FROM news WHERE team_id IN ("+','.join('?' for _ in chosen)+") AND relevance_ok=1 AND julianday(published)>=julianday(?)"+(' AND channel=?' if channel else '')+" ORDER BY julianday(published) DESC,id ASC"
                     news=[dict(x) for x in c.execute(sql,args)]
-                    news=[n for n in news if (not ig.blocked_caption(n['caption']) if n['channel']=='instagram' else ig.football_only(n['title']))]
+                    news=[n for n in news if (n['channel']=='bid' or (not ig.blocked_caption(n['caption']) if n['channel']=='instagram' else ig.football_only(n['title'])))]
                 club_logos=[t for t in teams if t['kind']=='club']
                 lookup={t['id']:t for t in teams}
                 # For a generic tournament story use a crest only on a unique club match.
                 for n in news:
                     t=lookup[n['team_id']]
-                    if n['channel']!='instagram' and t['kind']=='club' and t['catalog_key'] and not team_matches(t,n['title']) and not (t['catalog_key']==LIMEIRA_KEY and limeira_confirmed(n['title'],n['source'])): n['crest_suppress']=True
+                    if n['channel']=='news' and t['kind']=='club' and t['catalog_key'] and not team_matches(t,n['title']) and not (t['catalog_key']==LIMEIRA_KEY and limeira_confirmed(n['title'],n['source'])): n['crest_suppress']=True
                     if t['kind']=='competition':
                         hits=[club for club in club_logos if comp in club['competitions'].split(', ') and team_matches(club,n['title'])] if comp else []
                         if len(hits)==1 and hits[0]['logo']: n['crest']=hits[0]['logo']; n['crest_name']=hits[0]['name']
@@ -1016,7 +1035,7 @@ class Handler(BaseHTTPRequestHandler):
             social['press']={'enabled':ig.PRESS_ENABLED,'profiles':list(ig.PRESS_HANDLES),'status':press_snapshot,'scope_posts':sum(n['channel']=='instagram' and n['instagram_user'] in ig.PRESS_HANDLES for n in news)}
             for t in teams:
                 t['instagram_suggestion']=CATALOG.get('v13_candidates',{}).get(t['catalog_key'],'') if not t['instagram'] else ''
-            self.send_json({'teams':teams,'news':news,'state':status,'interval':INTERVAL,'brand':brand,'boot':BOOT,'server_time':time.time(),'competitions':CATALOG['competitions'],'season':CATALOG['season'],'batch':BATCH,'panel_interval':PANEL_INTERVAL,'history_start':CUTOFF,'scope_ids':chosen,'scope_channel':channel,'instagram':social,'version':APP_VERSION,'storage':'postgresql' if storage.REMOTE else 'sqlite'}); return
+            self.send_json({'teams':teams,'news':news,'state':status,'interval':INTERVAL,'brand':brand,'boot':BOOT,'server_time':time.time(),'competitions':CATALOG['competitions'],'season':CATALOG['season'],'batch':BATCH,'panel_interval':PANEL_INTERVAL,'history_start':CUTOFF,'scope_ids':chosen,'scope_channel':channel,'instagram':social,'bid':dict(bid_state),'version':APP_VERSION,'storage':'postgresql' if storage.REMOTE else 'sqlite'}); return
         self.send_json({'error':'Não encontrado'},404)
     def do_POST(self):
         # All mutations require the server-side secret; read endpoints remain public.
@@ -1025,8 +1044,16 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if self.headers.get_content_type()!='application/json': return self.send_json({'error':'JSON necessário'},415)
             length=int(self.headers.get('Content-Length','0'))
-            if length<0 or length>(360000 if self.path=='/api/brand' else 100000 if self.path=='/api/instagram_bulk' else 12000): return self.send_json({'error':'Dados muito grandes'},413)
+            if length<0 or length>(360000 if self.path=='/api/brand' else 100000 if self.path in ('/api/instagram_bulk','/api/bid_import') else 12000): return self.send_json({'error':'Dados muito grandes'},413)
             data=json.loads(self.rfile.read(length) or b'{}')
+            if self.path=='/api/bid_import':
+                if data.get('confirmed') is not True: raise ValueError('Confirme a conferência com o BID oficial.')
+                records=bid.parse_csv(str(data.get('text','')))
+                with db() as c:
+                    teams=[dict(t) for t in c.execute("SELECT * FROM teams WHERE kind='club'")]
+                    rows,stats=bid.make_rows(records,teams,manual=True)
+                    added=bid.store(c,rows)
+                return self.send_json({'ok':True,'added':added,**stats})
             if self.path=='/api/ogol_crest_preview':
                 tid=int(data['id'])
                 with db() as c: team=c.execute("SELECT name FROM teams WHERE id=? AND kind='club'",(tid,)).fetchone()
@@ -1115,7 +1142,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__=='__main__':
     if os.environ.get('RENDER')=='true' and not storage.REMOTE:
         raise SystemExit('Configure TEAMSPY_DATABASE_URL no Render antes de publicar a V15.')
-    init(); print('Armazenamento: '+('PostgreSQL externo' if storage.REMOTE else 'SQLite local'),flush=True); server=ThreadingHTTPServer((HOST,PORT),Handler); threading.Thread(target=loop,daemon=True).start(); threading.Thread(target=image_loop,daemon=True).start(); threading.Thread(target=logo_loop,daemon=True).start(); threading.Thread(target=social_loop,daemon=True).start()
+    init(); print('Armazenamento: '+('PostgreSQL externo' if storage.REMOTE else 'SQLite local'),flush=True); server=ThreadingHTTPServer((HOST,PORT),Handler); threading.Thread(target=loop,daemon=True).start(); threading.Thread(target=image_loop,daemon=True).start(); threading.Thread(target=logo_loop,daemon=True).start(); threading.Thread(target=social_loop,daemon=True).start(); threading.Thread(target=bid_loop,daemon=True).start()
     print(f'RADAR FUTEBOL | porta {PORT}',flush=True)
     if HOST=='127.0.0.1' and os.environ.get('RADAR_OPEN_BROWSER')=='1': threading.Timer(0.8,lambda:webbrowser.open(f'http://127.0.0.1:{PORT}')).start()
     try: server.serve_forever()
